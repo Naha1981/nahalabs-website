@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { CompanyChannels } from './CompanyChannels';
 
-export const LIVE_APPS: { path: string; name: string; url: string; notice?: string }[] = [
+export const LIVE_APPS: { path: string; name: string; url: string; notice?: string; linkOut?: boolean }[] = [
   { path: '/railwatch', name: 'RailWatch', url: 'https://railwatch.nahalabs.co.za/' },
-  { path: '/cargo-iq', name: 'CargoIQ', url: 'https://cargoiq.nahalabs.co.za/' },
+  { path: '/cargo-iq', name: 'CargoIQ', url: 'https://cargoiq.nahalabs.co.za/', linkOut: true },
   { path: '/nutri-tummies', name: 'Nutri Tummies', url: 'https://nutri.nahalabs.co.za/' },
   {
     path: '/netpulse',
@@ -45,11 +45,27 @@ export const AppFramePage: React.FC<{ app: LiveApp }> = ({ app }) => {
         </p>
       )}
       <div className="relative min-h-0 w-full flex-1 bg-white">
-        {!loaded && (
+        {!loaded && !app.linkOut && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-white text-sm text-[#33403a]">
             Loading {app.name}&hellip;
           </div>
         )}
+        {app.linkOut ? (
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-white px-6 text-center">
+            <h2 className="text-xl font-semibold">{app.name} opens in its own window</h2>
+            <p className="max-w-md text-sm text-[#33403a]">
+              For your security, {app.name} protects your sign-in and records by not running inside another page.
+            </p>
+            <a
+              href={app.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg bg-[#0B0E10] px-5 py-3 text-sm font-medium text-white"
+            >
+              Open {app.name}
+            </a>
+          </div>
+        ) : (
         <iframe
           src={app.url}
           title={app.name}
@@ -57,6 +73,7 @@ export const AppFramePage: React.FC<{ app: LiveApp }> = ({ app }) => {
           className="h-full w-full border-0 bg-white"
           allow="fullscreen; clipboard-write"
         />
+        )}
       </div>
     </main>
   );
