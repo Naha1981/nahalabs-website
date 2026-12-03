@@ -138,13 +138,10 @@ export default function App() {
   if (isContentMediaAdmin) return <Suspense fallback={routeFallback}><ContentMediaUploader /></Suspense>;
   const liveApp = LIVE_APPS.find(app => app.path === normalizedPath);
   if (liveApp && liveApp.path === '/nutri-tummies') {
-    // Nutri Tummies is served directly by an edge rewrite at this path. A client-side
-    // navigation never hits the edge, so force one document load for the proxied app.
-    if (typeof window !== 'undefined' && !window.sessionStorage.getItem('nt-direct-nav')) {
-      window.sessionStorage.setItem('nt-direct-nav', '1');
-      window.location.reload();
-      return null;
-    }
+    // Nutri Tummies lives full-screen on its own NahaLabs subdomain; send client-side
+    // navigations straight there too (no wrapper frame).
+    if (typeof window !== 'undefined') window.location.replace('https://nutri.nahalabs.co.za/');
+    return null;
   }
   if (liveApp) return <AppFramePage app={liveApp} />;
 
