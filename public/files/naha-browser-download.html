@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naha-browser 1.0.0 - Download - NahaLabs</title>
+<style>
+  :root {
+    --green: #355241;
+    --gold: #C8AE82;
+    --bg: #101613;
+    --surface: #182019;
+    --border: #2a362c;
+    --text: #eef2ee;
+    --muted: #b8c4ba;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
+  header img { height: 40px; width: auto; border-radius: 10px; }
+  header .brand { font-weight: 700; font-size: 20px; letter-spacing: 0.02em; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 10px 0 18px;
+    text-align: center;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--green);
+    color: var(--text);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 13px 30px;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn:hover { filter: brightness(1.12); }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .status { color: var(--gold); font-size: 15px; margin-bottom: 16px; }
+  ul { text-align: left; margin: 18px 0 0; padding-left: 22px; }
+  li { margin: 7px 0; }
+  footer {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  a { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="/nahalabs-logo.svg" alt="NahaLabs logo">
+    <span class="brand">NahaLabs</span>
+  </header>
+  <h1>Naha-browser 1.0.0</h1>
+  <p class="sub">First full delivery: the complete P0-P2 program</p>
+
+  <div class="card">
+    <p class="status" id="status">Your download starts automatically...</p>
+    <a class="btn" id="dl" href="/files/naha-browser-1.0.0.zip" download="naha-browser-1.0.0.zip">Download Naha-browser 1.0.0</a>
+    <p class="meta">Zip archive, 1.2 MB &middot; Chrome extension (load unpacked)</p>
+    <ul>
+      <li>Download the zip and unzip it.</li>
+      <li>Open <strong>chrome://extensions</strong>, switch on <strong>Developer mode</strong>.</li>
+      <li>Click <strong>Load unpacked</strong> and choose the unzipped folder.</li>
+    </ul>
+  </div>
+
+  <p><a href="/files/naha-browser-release-notes-1.0.0.html">Read the release notes</a> &middot; <a href="https://github.com/Naha1981/nanobrowser-scheduler/releases/latest">Also on GitHub</a></p>
+
+  <footer>NahaLabs (Pty) Ltd &middot; <a href="https://www.nahalabs.co.za">nahalabs.co.za</a></footer>
+</div>
+<script>
+  (function () {
+    var url = document.getElementById('dl').href;
+    var started = false;
+    function start() {
+      if (started) return;
+      started = true;
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'naha-browser-1.0.0.zip';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      document.getElementById('status').textContent =
+        'Your download has started. If it did not, use the button below.';
+    }
+    window.addEventListener('load', function () { setTimeout(start, 600); });
+  })();
+</script>
+</body>
+</html>
