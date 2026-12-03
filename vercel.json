@@ -53,72 +53,12 @@
       "destination": "/index.html"
     },
     {
-      "source": "/nutri-tummies",
-      "destination": "https://nutri.nahalabs.co.za/"
-    },
-    {
-      "source": "/nutri-tummies/:path*",
-      "destination": "https://nutri.nahalabs.co.za/:path*"
-    },
-    {
       "source": "/railwatch",
       "destination": "/index.html"
     },
     {
       "source": "/netpulse",
       "destination": "/index.html"
-    },
-    {
-      "source": "/signup",
-      "destination": "https://nutri.nahalabs.co.za/signup"
-    },
-    {
-      "source": "/signin",
-      "destination": "https://nutri.nahalabs.co.za/signin"
-    },
-    {
-      "source": "/onboarding",
-      "destination": "https://nutri.nahalabs.co.za/onboarding"
-    },
-    {
-      "source": "/planner",
-      "destination": "https://nutri.nahalabs.co.za/planner"
-    },
-    {
-      "source": "/dashboard",
-      "destination": "https://nutri.nahalabs.co.za/dashboard"
-    },
-    {
-      "source": "/reset-password",
-      "destination": "https://nutri.nahalabs.co.za/reset-password"
-    },
-    {
-      "source": "/assets/:path*",
-      "destination": "https://nutri.nahalabs.co.za/assets/:path*"
-    },
-    {
-      "source": "/logo-mark.png",
-      "destination": "https://nutri.nahalabs.co.za/logo-mark.png"
-    },
-    {
-      "source": "/favicon.ico",
-      "destination": "https://nutri.nahalabs.co.za/favicon.ico"
-    },
-    {
-      "source": "/favicon-16.png",
-      "destination": "https://nutri.nahalabs.co.za/favicon-16.png"
-    },
-    {
-      "source": "/favicon-32.png",
-      "destination": "https://nutri.nahalabs.co.za/favicon-32.png"
-    },
-    {
-      "source": "/apple-touch-icon.png",
-      "destination": "https://nutri.nahalabs.co.za/apple-touch-icon.png"
-    },
-    {
-      "source": "/manifest.webmanifest",
-      "destination": "https://nutri.nahalabs.co.za/manifest.webmanifest"
     }
   ],
   "redirects": [
@@ -156,6 +96,16 @@
       "source": "/services/lead-follow-up-automation-johannesburg",
       "destination": "/revup",
       "permanent": true
+    },
+    {
+      "source": "/nutri-tummies",
+      "destination": "https://nutri.nahalabs.co.za/",
+      "permanent": false
+    },
+    {
+      "source": "/nutri-tummies/:path*",
+      "destination": "https://nutri.nahalabs.co.za/:path*",
+      "permanent": false
     }
   ],
   "headers": [
