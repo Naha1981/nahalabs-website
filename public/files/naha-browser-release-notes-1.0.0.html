@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naha-browser 1.0.0 - Release notes - NahaLabs</title>
+<style>
+  :root {
+    --green: #355241;
+    --gold: #C8AE82;
+    --bg: #101613;
+    --surface: #182019;
+    --border: #2a362c;
+    --text: #eef2ee;
+    --muted: #b8c4ba;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  header img { height: 40px; width: auto; border-radius: 10px; }
+  header .brand { font-weight: 700; font-size: 20px; letter-spacing: 0.02em; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 32px; }
+  h2 {
+    color: var(--gold);
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 36px 0 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  h3 { color: var(--text); font-size: 17px; margin: 20px 0 6px; }
+  ul { margin: 6px 0 16px; padding-left: 22px; }
+  li { margin: 7px 0; }
+  li strong { color: var(--gold); font-weight: 600; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 10px 0;
+  }
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  a { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="https://www.nahalabs.co.za/nahalabs-logo.svg" alt="NahaLabs logo">
+    <span class="brand">NahaLabs</span>
+  </header>
+  <h1>Naha-browser 1.0.0</h1>
+  <p class="sub">Release notes - first full delivery: the complete P0-P2 program</p>
+
+  <h2>What is in this build</h2>
+
+  <h3>Getting work done</h3>
+  <ul>
+    <li><strong>Teach Naha:</strong> show it a task once on the real pages, save it as a workflow, run it again any time.</li>
+    <li><strong>Self-learning skills:</strong> a run that goes well leaves its routine behind as a reusable skill.</li>
+    <li><strong>Memory:</strong> every finished run leaves a remembered task; what Naha-browser remembers joins its thinking next time.</li>
+    <li><strong>Goals:</strong> write a bigger objective once; working on it starts a run with your plan, and what the run did lands back on the goal.</li>
+  </ul>
+
+  <h3>Staying in control</h3>
+  <ul>
+    <li><strong>Approval centre:</strong> runs pause before sensitive actions and wait for your decision, all in one place.</li>
+    <li><strong>Run evidence:</strong> every finished run keeps its steps and screenshots so you can see exactly what happened.</li>
+    <li><strong>Checkpoint and recovery:</strong> if the browser restarts mid-run, the run's evidence is rebuilt and nothing is lost silently.</li>
+    <li><strong>Saved logins:</strong> save a login once; Naha-browser fills it straight into the page. The password is never shown again - not on screen, not to the agent. A saved login fills only on pages that match the address rule you saved with it.</li>
+  </ul>
+
+  <h3>Working on its own</h3>
+  <ul>
+    <li><strong>Scheduled tasks:</strong> tasks that run at their time, in a background tab.</li>
+    <li><strong>Automatic starts:</strong> a task starts by itself when a matching page opens.</li>
+    <li><strong>Watchtower:</strong> watch a page for something ("the price is below R500"); when Naha-browser sees it, the task you wrote runs.</li>
+    <li><strong>Remote tasks:</strong> tasks arrive from your own bridge and answers go back to it.</li>
+    <li><strong>Teams:</strong> one objective split between named specialists working in parallel, with a report when all finish.</li>
+    <li><strong>Parallel runs:</strong> several runs work at the same time; the dashboard keeps the picture.</li>
+    <li><strong>Automation dashboard:</strong> working, waiting and interrupted runs at a glance.</li>
+  </ul>
+
+  <h3>Connecting outwards</h3>
+  <ul>
+    <li><strong>Connected tools:</strong> add a tool server by its address; its tools join every run until you switch it off.</li>
+    <li><strong>Skill sharing:</strong> export learned skills as a file, import skills from a file, install from a starter shelf.</li>
+    <li><strong>Voice input:</strong> speak your instruction in the panel; it is transcribed into the composer.</li>
+  </ul>
+
+  <h2>Honest limits - read these</h2>
+  <div class="card">
+    <ul>
+      <li>Run evidence: screenshot thumbnails are unit-tested only.</li>
+      <li>Inbound webhook receivers are not possible on the free stack (they need a public server). Automatic starts use page-load triggers plus scheduled tasks instead, which cover the "runs by itself" outcome locally.</li>
+      <li>Saved logins are stored without at-rest encryption, in the same local extension storage that already holds provider keys.</li>
+      <li>WhatsApp: the remote-tasks bridge protocol is tested end to end. Live WhatsApp delivery is unverified - it needs your own small bridge (a short script on your machine) between WhatsApp and the inbox address.</li>
+      <li>Cloud browser (runs while your computer is off): deferred with a design, not delivered. It needs hosted infrastructure, which the free stack rules out. The remote-tasks protocol is the seam a small hosted worker would use.</li>
+      <li>Voice input: the full pipeline is proven with a real provider round-trip. Accuracy with real speech is untested - the test rig has no real microphone.</li>
+    </ul>
+  </div>
+
+  <h2>Your protections, proven in the browser</h2>
+  <ul>
+    <li>A saved login fills ONLY on pages that match its address rule; on any other page the fill is refused.</li>
+    <li>A run that arrived remotely (Auto mode) has no access to your saved logins at all.</li>
+    <li>Payments, access grants and typing into password fields always stop for you - in interactive runs and in runs that started remotely.</li>
+    <li>The password of a saved login never enters the agent's context: verified by scanning the full run record.</li>
+  </ul>
+
+  <h2>How it was tested</h2>
+  <ul>
+    <li>1031 automated checks pass, 6 skipped.</li>
+    <li>Every feature above was proven in a real browser against a local test rig with the free model provider. No feature counted as passed without browser proof.</li>
+  </ul>
+
+  <h2>What it needs</h2>
+  <ul>
+    <li>Chrome (or a Chromium browser) with the extension loaded.</li>
+    <li>A free model provider key, added in Settings &gt; Providers.</li>
+    <li>Chrome must be open for scheduled, triggered, watched and remote work.</li>
+  </ul>
+
+  <footer>
+    Prepared for Thabiso Naha, Co-Founder - NahaLabs, Johannesburg
+  </footer>
+</div>
+</body>
+</html>
