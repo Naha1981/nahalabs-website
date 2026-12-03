@@ -75,7 +75,6 @@ async function main() {
     const routes = [
       ...[
         ['/cargo-iq', 'CargoIQ', 'Freight evidence and dispute intelligence.'],
-        ['/nutri-tummies', 'Nutri Tummies', 'Family meal planning for South African kitchens.'],
         ['/railwatch', 'RailWatch', 'Rail operations monitoring on fictional data.'],
         ['/netpulse', 'NetPulse', 'ISP customer, IP and equipment record checks. Sample data. Fictional records.'],
       ].map(([path, name, description]) => ({ path, title: `${name} | NahaLabs`, description })),
