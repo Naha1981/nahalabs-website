@@ -7,6 +7,7 @@ interface NavbarProps {
 }
 
 const LINKS = [
+  { id: 'industry', label: 'Your industry' },
   { id: 'solutions', label: 'Solutions' },
   { id: 'about', label: 'About' },
 ];
@@ -118,41 +119,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
               {l.label}
             </a>
           ))}
-          <div
-            ref={productsRef}
-            className="relative"
-            onMouseEnter={() => setProductsOpen(true)}
-            onMouseLeave={() => setProductsOpen(false)}
-          >
-            <button
-              type="button"
-              aria-haspopup="true"
-              aria-expanded={productsOpen}
-              onClick={() => setProductsOpen((v) => !v)}
-              className="min-h-12 inline-flex items-center gap-1 px-1 text-sm font-medium text-[#323A42] hover:text-[#0B0E10] transition-colors"
-            >
-              Our Products
-              <ChevronDown className={`w-4 h-4 transition-transform ${productsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-            </button>
-            {productsOpen && (
-              <div className="absolute left-1/2 top-full -translate-x-1/2 pt-1 z-50">
-                <ul className="w-72 rounded-xl border border-[#D1D5DB] bg-white p-2 shadow-lg">
-                  {PRODUCTS.map((p) => (
-                    <li key={p.label}>
-                      <a
-                        href={p.href}
-                        onClick={() => setProductsOpen(false)}
-                        className="block rounded-lg px-3 py-2.5 hover:bg-[#F2F4F7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#355241]"
-                      >
-                        <span className="block text-sm font-semibold text-[#0B0E10]">{p.label}</span>
-                        <span className="block text-xs text-[#4D5660]">{p.note}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
           {PAGES.map((p) => (
             <a key={p.href} href={p.href} className="min-h-12 inline-flex items-center px-1 text-sm font-medium text-[#323A42] hover:text-[#0B0E10] transition-colors">
               {p.label}
@@ -196,29 +162,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                 {l.label}
               </a>
             ))}
-            <button
-              type="button"
-              aria-expanded={mobileProductsOpen}
-              onClick={() => setMobileProductsOpen((v) => !v)}
-              className="min-h-12 flex items-center justify-between text-base text-[#0B0E10] border-b border-[#D1D5DB]"
-            >
-              Our Products
-              <ChevronDown className={`w-5 h-5 transition-transform ${mobileProductsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-            </button>
-            {mobileProductsOpen && (
-              <div className="flex flex-col border-b border-[#D1D5DB] bg-white/60">
-                {PRODUCTS.map((p) => (
-                  <a
-                    key={p.label}
-                    href={p.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="min-h-12 flex items-center pl-4 text-base text-[#0B0E10]"
-                  >
-                    {p.label}
-                  </a>
-                ))}
-              </div>
-            )}
             {PAGES.map((p) => (
               <a
                 key={p.href}

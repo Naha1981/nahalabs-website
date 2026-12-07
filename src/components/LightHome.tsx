@@ -12,6 +12,33 @@ import { Magnetic } from './magicui/magnetic';
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+
+const INDUSTRY_ORIGIN = 'https://nahalabs-industries.pages.dev';
+const IndustryChooser: React.FC = () => {
+  const [h, setH] = useState(460);
+  useEffect(() => {
+    const on = (e: MessageEvent) => {
+      if (e.origin !== INDUSTRY_ORIGIN) return;
+      const v = (e.data as { nlIndustryHeight?: unknown } | null)?.nlIndustryHeight;
+      if (typeof v === 'number' && v > 100 && v < 3000) setH(v + 2);
+    };
+    window.addEventListener('message', on);
+    return () => window.removeEventListener('message', on);
+  }, []);
+  return (
+    <section id="industry" className="nh-section nh-section-tight" data-tone="light" aria-label="Pick your industry">
+      <div className="wrap" style={{ maxWidth: 640 }}>
+        <iframe
+          title="Your industry? Pick one to see what NahaLabs offers and what is proven"
+          src={`${INDUSTRY_ORIGIN}/?embed=1`}
+          loading="lazy"
+          style={{ width: '100%', height: h, border: 0, display: 'block', background: 'transparent' }}
+        />
+      </div>
+    </section>
+  );
+};
+
 interface HomeProps {
   onStartConversation: () => void;
 }
@@ -269,11 +296,11 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: reduced ? 0 : 0.7, ease: EASE_OUT }}
               >
-                Intelligent systems for revenue &amp; operations
+                Intelligent systems for revenue protection &amp; recovery
               </motion.p>
               <h1 className="nh-display">
                 <TextAnimate as="span" className="nh-display-line" text="We engineer systems that " delay={reduced ? 0 : 0.12} />
-                <TextAnimate as="span" className="nh-display-line nh-display-accent" text="recover revenue for businesses." by="word" delay={reduced ? 0 : 0.42} stagger={0.07} />
+                <TextAnimate as="span" className="nh-display-line nh-display-accent" text="protect and recover revenue for businesses." by="word" delay={reduced ? 0 : 0.42} stagger={0.07} />
               </h1>
               <motion.p
                 className="nh-hero-lede"
@@ -281,7 +308,7 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: reduced ? 0 : 0.7, delay: reduced ? 0 : 0.56, ease: EASE_OUT }}
               >
-                NahaLabs is a revenue recovery company. We find the money your business is losing and bring it back.
+                NahaLabs is a revenue protection and recovery company. We find the money your business is losing and bring it back.
               </motion.p>
               <motion.div
                 className="nh-hero-actions"
@@ -329,6 +356,8 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
             </div>
           </motion.div>
         </section>
+
+        <IndustryChooser />
 
         <section className="nh-proof" data-tone="light" aria-label="How an engagement works">
           <div className="wrap nh-proof-grid">
