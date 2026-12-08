@@ -8,7 +8,7 @@
   "cta": "Test RevUp against this list on the RevUp page: nahalabs.co.za/revup",
   "mediaAltText": "A phone showing a WhatsApp conversation where a booking is confirmed after hours",
   "blocks": [
-    { "type": "p", "text": "Your customers already live on WhatsApp. They message at lunch, after work, on weekends. The business that replies first usually gets the booking. So the tool you choose is not really software shopping - it is deciding who answers your door when you cannot." },
+    { "type": "p", "text": "Your customers already live on WhatsApp. They message at lunch, after work, on weekends. A customer who gets an answer within minutes has little reason to message a second business. So the tool you choose is not really software shopping - it is deciding who answers your door when you cannot." },
     { "type": "p", "text": "Here are six tests to put to any WhatsApp booking system, including ours." },
     { "type": "h2", "text": "1. Does it reply in seconds, at any hour?" },
     { "type": "p", "text": "The whole point is the message that arrives at 21:40 on a Sunday. If a system only works while you are watching it, you have bought a second job, not a receptionist." },
@@ -23,12 +23,12 @@
     { "type": "h2", "text": "6. Can you leave?" },
     { "type": "p", "text": "A monthly subscription you can cancel anytime keeps the builder honest. A long contract protects the vendor, not you." },
     { "type": "h2", "text": "How RevUp answers these six tests" },
-    { "type": "p", "text": "RevUp is built by NahaLabs in Johannesburg for small businesses. It answers WhatsApp enquiries around the clock, handles calendar bookings and sends Google review requests. Its price is published - from R499 a month, billed monthly from day one, no setup fee - and you can cancel anytime. Where a conversation needs a person, it is handed over rather than fumbled." },
+    { "type": "p", "text": "RevUp is built by NahaLabs in Johannesburg for small businesses. It answers WhatsApp enquiries whenever they arrive, including after hours, handles calendar bookings and sends Google review requests. Its price is published - from R499 a month, billed monthly from day one, no setup fee - and you can cancel anytime. Where a conversation needs a person, it is handed over rather than fumbled." },
     { "type": "p", "text": "If your workflow needs more than an enquiry handler - say bookings tied into your own quoting or dispatch rules - that is bespoke work, and NahaLabs will tell you that in a diagnosis rather than sell you the smaller tool." }
   ],
   "faq": [
-    { "q": "What should a WhatsApp booking system do before anything else?", "a": "Reply fast at any hour. An enquiry that waits until morning is usually a booking for the business that answered first." },
-    { "q": "Is a WhatsApp booking system worth it for a very small business?", "a": "Count the enquiries you miss outside working hours. If even a few of those are real bookings, a system from R499 a month pays for itself quickly. A free revenue leak audit on your website can help you see what you are losing before you spend anything." },
+    { "q": "What should a WhatsApp booking system do before anything else?", "a": "Reply fast at any hour. An enquiry that waits until morning can already be a booking somewhere else." },
+    { "q": "Is a WhatsApp booking system worth it for a very small business?", "a": "Count the enquiries you miss outside working hours. If even a few of those are real bookings, a published price from R499 a month makes the decision simple. A free revenue leak audit on your website can help you see what you are losing before you spend anything." },
     { "q": "How is RevUp different from a generic chatbot?", "a": "RevUp does three specific jobs - answering WhatsApp enquiries, handling calendar bookings and sending Google review requests - rather than offering a general chatbot you configure yourself. Its price is published and it can be cancelled anytime." }
   ],
   "sources": [

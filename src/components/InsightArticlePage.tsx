@@ -21,7 +21,7 @@ export const getArticleJsonLd = () => {
       '@type': 'Person',
       '@id': 'https://www.nahalabs.co.za/about#founder',
       name: 'Thabiso Naha',
-      jobTitle: 'Founder and Systems Architect',
+      jobTitle: 'Co-Founder',
       url: FOUNDER_URL,
       worksFor: { '@id': 'https://www.nahalabs.co.za/#organization' },
     },
