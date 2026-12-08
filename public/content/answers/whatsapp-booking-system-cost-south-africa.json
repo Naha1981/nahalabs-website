@@ -1,0 +1,40 @@
+{
+  "slug": "whatsapp-booking-system-cost-south-africa",
+  "title": "How much does a WhatsApp booking system cost in South Africa?",
+  "description": "The honest answer: it depends on what you buy. Here is what drives the price, what to check before you pay, and what RevUp from NahaLabs costs - published, not quoted behind a sales call.",
+  "category": "Buyer Questions",
+  "product": "RevUp",
+  "datePublished": "2026-12-09",
+  "cta": "See exactly what RevUp does and what it costs on the RevUp page: nahalabs.co.za/revup",
+  "mediaAltText": "A small business owner answering a customer WhatsApp enquiry from a phone at a counter",
+  "blocks": [
+    { "type": "p", "text": "It is 21:40 on a Sunday. A customer messages your business WhatsApp: do you have a table, a slot, a room for next week? Nobody answers. By Monday morning they have booked with the business that replied first. The question is not really what a WhatsApp booking system costs. It is what the unanswered message costs you every week." },
+    { "type": "p", "text": "Still, you deserve a straight price answer before you talk to anyone. Here it is." },
+    { "type": "h2", "text": "The short answer" },
+    { "type": "p", "text": "There are three ways to buy this, and they price differently. Generic chatbot platforms charge a monthly subscription that scales with contacts and features, and you set everything up yourself. A bespoke system, engineered around your own workflow, is scoped and quoted as a fixed project. And then there is RevUp, built by NahaLabs in Johannesburg, which publishes its price: from R499 a month, billed monthly from day one, with no setup fee, and you can cancel anytime." },
+    { "type": "h2", "text": "What actually drives the cost" },
+    { "type": "ul", "items": [
+      "Who sets it up. A platform subscription is cheaper because you do the configuring. A done-for-you system costs more because someone else carries that work.",
+      "What it connects to. Answering messages is one job. Booking into your real calendar, asking for Google reviews and handing a stuck conversation to a human are extra moving parts.",
+      "Whether it fits your workflow. Off-the-shelf tools are built for the average business. A bespoke system is engineered around your rules, which is why those are quoted per project instead of listed on a price page."
+    ]},
+    { "type": "h2", "text": "What to check before you pay anything" },
+    { "type": "ul", "items": [
+      "Is the price published, or only available after a sales call?",
+      "Is there a setup fee, and is it refundable if the system does not fit?",
+      "Can you cancel monthly, or are you locked into a contract?",
+      "When the system cannot handle a message, does a human get it, or does the customer get silence?"
+    ]},
+    { "type": "h2", "text": "What RevUp costs, in plain numbers" },
+    { "type": "p", "text": "RevUp is a WhatsApp booking system and enquiry handler for small businesses. It answers your WhatsApp enquiries, handles calendar bookings and sends Google review requests. It costs from R499 a month, billed monthly from day one. There is no setup fee, and you can cancel anytime. If a bespoke system around your own workflow is the better fit, NahaLabs will say so during diagnosis rather than sell you the wrong thing." }
+  ],
+  "faq": [
+    { "q": "Does RevUp charge a setup fee?", "a": "No. RevUp is billed monthly from day one, from R499 a month, with no setup fee." },
+    { "q": "Can I cancel RevUp anytime?", "a": "Yes. RevUp is a monthly subscription with no contract lock-in. You can cancel anytime." },
+    { "q": "Why do some WhatsApp booking systems not publish a price?", "a": "Bespoke systems are scoped per project because the work depends on your workflow, so they are quoted rather than listed. RevUp publishes its price - from R499 a month - so you can decide before any conversation." }
+  ],
+  "sources": [
+    { "title": "RevUp: WhatsApp receptionist for small businesses", "url": "https://www.nahalabs.co.za/revup", "note": "The published RevUp price, what it does and how it starts." },
+    { "title": "Free Website Revenue Leak Audit", "url": "https://www.nahalabs.co.za/audit", "note": "A free, no-login check of where your site loses enquiries before you spend anything." }
+  ]
+}

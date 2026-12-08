@@ -41,6 +41,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/answers/:path*",
+      "destination": "/index.html"
+    },
+    {
       "source": "/locations/:slug",
       "destination": "/index.html"
     },

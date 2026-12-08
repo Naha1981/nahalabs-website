@@ -1,0 +1,38 @@
+{
+  "slug": "choose-whatsapp-booking-system-small-business",
+  "title": "How to choose a WhatsApp booking system for a small business",
+  "description": "Six tests any WhatsApp booking system should pass before you pay for it - speed, real calendar bookings, review requests, human handover, a published price and no lock-in - and how RevUp from NahaLabs answers each one.",
+  "category": "Buyer Questions",
+  "product": "RevUp",
+  "datePublished": "2026-12-09",
+  "cta": "Test RevUp against this list on the RevUp page: nahalabs.co.za/revup",
+  "mediaAltText": "A phone showing a WhatsApp conversation where a booking is confirmed after hours",
+  "blocks": [
+    { "type": "p", "text": "Your customers already live on WhatsApp. They message at lunch, after work, on weekends. A customer who gets an answer within minutes has little reason to message a second business. So the tool you choose is not really software shopping - it is deciding who answers your door when you cannot." },
+    { "type": "p", "text": "Here are six tests to put to any WhatsApp booking system, including ours." },
+    { "type": "h2", "text": "1. Does it reply in seconds, at any hour?" },
+    { "type": "p", "text": "The whole point is the message that arrives at 21:40 on a Sunday. If a system only works while you are watching it, you have bought a second job, not a receptionist." },
+    { "type": "h2", "text": "2. Does it book into a real calendar?" },
+    { "type": "p", "text": "Answering is half the job. A booking that lives only inside a chat thread still needs you to copy it somewhere. Look for a system that handles the calendar booking itself, so the appointment exists without you touching it." },
+    { "type": "h2", "text": "3. Does it help after the booking?" },
+    { "type": "p", "text": "A completed job is when a customer is most willing to recommend you. A good system uses that moment - for example by sending a Google review request - instead of letting it pass." },
+    { "type": "h2", "text": "4. What happens when it gets stuck?" },
+    { "type": "p", "text": "Every automated system meets a question it cannot answer. Ask what happens then. The honest answer routes the conversation to a human. The bad answer is a confused customer telling their friends your business ignores people." },
+    { "type": "h2", "text": "5. Is the price published?" },
+    { "type": "p", "text": "You should be able to check the cost before you speak to anyone. A hidden price usually means the price depends on how big you look." },
+    { "type": "h2", "text": "6. Can you leave?" },
+    { "type": "p", "text": "A monthly subscription you can cancel anytime keeps the builder honest. A long contract protects the vendor, not you." },
+    { "type": "h2", "text": "How RevUp answers these six tests" },
+    { "type": "p", "text": "RevUp is built by NahaLabs in Johannesburg for small businesses. It answers WhatsApp enquiries whenever they arrive, including after hours, handles calendar bookings and sends Google review requests. Its price is published - from R499 a month, billed monthly from day one, no setup fee - and you can cancel anytime. Where a conversation needs a person, it is handed over rather than fumbled." },
+    { "type": "p", "text": "If your workflow needs more than an enquiry handler - say bookings tied into your own quoting or dispatch rules - that is bespoke work, and NahaLabs will tell you that in a diagnosis rather than sell you the smaller tool." }
+  ],
+  "faq": [
+    { "q": "What should a WhatsApp booking system do before anything else?", "a": "Reply fast at any hour. An enquiry that waits until morning can already be a booking somewhere else." },
+    { "q": "Is a WhatsApp booking system worth it for a very small business?", "a": "Count the enquiries you miss outside working hours. If even a few of those are real bookings, a published price from R499 a month makes the decision simple. A free revenue leak audit on your website can help you see what you are losing before you spend anything." },
+    { "q": "How is RevUp different from a generic chatbot?", "a": "RevUp does three specific jobs - answering WhatsApp enquiries, handling calendar bookings and sending Google review requests - rather than offering a general chatbot you configure yourself. Its price is published and it can be cancelled anytime." }
+  ],
+  "sources": [
+    { "title": "RevUp: WhatsApp receptionist for small businesses", "url": "https://www.nahalabs.co.za/revup", "note": "What RevUp does, the published price and how it starts." },
+    { "title": "Free Website Revenue Leak Audit", "url": "https://www.nahalabs.co.za/audit", "note": "A free, no-login check that shows where your business loses enquiries." }
+  ]
+}
