@@ -147,6 +147,18 @@ const FAQS = [
   },
 ];
 
+// FAQPage structured data, generated from the same FAQS array the section
+// renders, so the markup AI engines read can never drift from the visible text.
+const homeFaqJsonLd = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+});
+
 const FILM_DWELL_MS = 3600;
 
 function HeroFilm() {
@@ -521,6 +533,10 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
               ))}
             </Reveal>
           </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd()).replace(/</g, '\\u003c') }}
+          />
         </section>
 
         <section className="nh-cta" data-tone="light">

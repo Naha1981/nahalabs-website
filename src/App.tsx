@@ -57,6 +57,9 @@ export default function App() {
   const generatedInsightSlug = normalizedPath.startsWith('/insights/') && !isInsightArticlePage
     ? normalizedPath.replace('/insights/', '')
     : null;
+  const answersSlug = normalizedPath.startsWith('/answers/')
+    ? normalizedPath.replace('/answers/', '')
+    : null;
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -174,7 +177,7 @@ export default function App() {
     pageContent = <AuditPage />;
   } else if (isContactPage) {
     pageContent = <ContactSection prefilledSystem={prefilledSystem} asPage />;
-  } else if (generatedInsightSlug) {
+  } else if (generatedInsightSlug || answersSlug) {
     const initialBundle = typeof window === 'undefined'
       ? (globalThis as { __SSR_BUNDLE__?: Bundle | null }).__SSR_BUNDLE__ ?? null
       : (() => {
@@ -182,7 +185,9 @@ export default function App() {
           if (!data) return null;
           try { return JSON.parse(data) as Bundle; } catch { return null; }
         })();
-    pageContent = <GeneratedInsightPage slug={generatedInsightSlug} initialBundle={initialBundle} />;
+    pageContent = answersSlug
+      ? <GeneratedInsightPage slug={answersSlug} initialBundle={initialBundle} basePath="/answers" contentDir="answers" />
+      : <GeneratedInsightPage slug={generatedInsightSlug!} initialBundle={initialBundle} />;
   } else {
     pageContent = (
       <>

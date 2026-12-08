@@ -15,6 +15,8 @@ export type Bundle = {
   datePublished: string;
   cta: string;
   mediaAltText: string;
+  dateModified?: string;
+  faq?: { q: string; a: string }[];
   blocks: Block[];
   sources: { title: string; url: string; note: string }[];
   heroImageUrl?: string | null;
@@ -28,20 +30,20 @@ const formatArticleDate = (iso: string): string => {
   return `${Number(match[3])} ${SA_MONTHS[Number(match[2]) - 1]} ${match[1]}`;
 };
 
-export const GeneratedInsightPage: React.FC<{ slug: string; initialBundle?: Bundle | null }> = ({ slug, initialBundle }) => {
+export const GeneratedInsightPage: React.FC<{ slug: string; initialBundle?: Bundle | null; basePath?: string; contentDir?: string }> = ({ slug, initialBundle, basePath = '/insights', contentDir = 'generated' }) => {
   const [bundle, setBundle] = useState<Bundle | null>(initialBundle ?? null);
   const [media, setMedia] = useState<{ heroImageUrl?: string | null; videoUrl?: string | null }>({});
 
   useEffect(() => {
     if (initialBundle?.slug === slug) return;
-    fetch("/content/generated/" + slug + ".json")
+    fetch("/content/" + contentDir + "/" + slug + ".json")
       .then((response) => {
         if (!response.ok) throw new Error("Article not found");
         return response.json();
       })
       .then(setBundle)
       .catch(() => setBundle(null));
-  }, [slug, initialBundle]);
+  }, [slug, initialBundle, contentDir]);
 
   useEffect(() => {
     if (!bundle) return;
@@ -60,11 +62,11 @@ export const GeneratedInsightPage: React.FC<{ slug: string; initialBundle?: Bund
 
     const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]') ?? document.createElement("link");
     canonical.rel = "canonical";
-    canonical.href = "https://www.nahalabs.co.za/insights/" + bundle.slug;
+    canonical.href = "https://www.nahalabs.co.za" + basePath + "/" + bundle.slug;
     document.head.appendChild(canonical);
 
     // Reuse existing head tags rather than adding conflicting duplicate canonicals.
-  }, [bundle]);
+  }, [bundle, basePath]);
 
   if (!bundle) {
     return (
@@ -123,6 +125,20 @@ export const GeneratedInsightPage: React.FC<{ slug: string; initialBundle?: Bund
                   <div key={source.url} className="border-b border-[#24262a] pb-4">
                     <a href={source.url} target="_blank" rel="noreferrer" className="text-[#7FA88F] underline underline-offset-4">{source.title}</a>
                     <p className="text-sm text-[#8d8982] mt-1">{source.note}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {bundle.faq && bundle.faq.length > 0 && (
+            <section className="pt-8">
+              <h2 className="text-2xl font-semibold text-[#17251d]">Common questions</h2>
+              <div className="mt-5 space-y-5">
+                {bundle.faq.map((item) => (
+                  <div key={item.q}>
+                    <h3 className="font-semibold text-[#17251d]">{item.q}</h3>
+                    <p className="mt-1">{item.a}</p>
                   </div>
                 ))}
               </div>
