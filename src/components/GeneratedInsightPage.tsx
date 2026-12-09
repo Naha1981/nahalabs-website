@@ -76,7 +76,9 @@ export const GeneratedInsightPage: React.FC<{ slug: string; initialBundle?: Bund
     );
   }
 
-  const heroImageUrl = media.heroImageUrl || bundle.heroImageUrl;
+  const customHero = media.heroImageUrl || bundle.heroImageUrl;
+  const heroImageUrl = customHero || "/content/heroes/" + bundle.slug + ".webp";
+  const heroAlt = customHero ? bundle.mediaAltText : "NahaLabs Intelligence article cover: " + bundle.title;
   const videoUrl = media.videoUrl || bundle.videoUrl;
 
   return (
@@ -96,7 +98,9 @@ export const GeneratedInsightPage: React.FC<{ slug: string; initialBundle?: Bund
         {heroImageUrl && (
           <img
             src={heroImageUrl}
-            alt={bundle.mediaAltText}
+            alt={heroAlt}
+            width={1600}
+            height={900}
             className="mt-12 w-full max-h-[560px] object-cover rounded-lg border border-[#24262a]"
           />
         )}
