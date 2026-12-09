@@ -24,7 +24,7 @@ export const HeroScroll: React.FC<HeroScrollProps> = ({ onStartConversation }) =
   const hintRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const coinRefs = useRef<(HTMLImageElement | null)[]>([]);
-  const [tone, setTone] = useState<'dark' | 'light'>('dark');
+  const [tone, setTone] = useState<'dark' | 'light'>('light');
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
