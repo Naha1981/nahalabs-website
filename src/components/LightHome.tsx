@@ -406,6 +406,11 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
               </a>
             </Reveal>
           </div>
+          <div className="wrap">
+            <Reveal className="nh-claims-photo">
+              <img src="/assets/images/claims-review.webp" alt="A claims reviewer going through a case file outside an office building" loading="lazy" decoding="async" width="1600" height="1067" />
+            </Reveal>
+          </div>
         </section>
 
         <section id="systems" className="nh-section nh-systems" data-tone="light">
@@ -442,6 +447,28 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
                 </Reveal>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section id="training" className="nh-section nh-training" data-tone="light">
+          <div className="wrap">
+            <Reveal className="nh-training-grid">
+              <div>
+                <p className="nh-kicker">AI TRAINING</p>
+                <h2 className="nh-heading-xl">Workshops that teach your team to use AI on real work.</h2>
+                <p className="nh-training-copy">
+                  Workshops and training programmes for businesses. Data analytics and AI sessions for managers and teams, built around your own operation rather than a generic slide deck.
+                </p>
+                <a href="#contact" className="nh-text-link">
+                  Discuss training for your team <ArrowUpRight size={17} strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              </div>
+              <figure className="nh-past-client">
+                <figcaption className="nh-kicker">PAST CLIENT</figcaption>
+                <p className="nh-past-client-name">Timberland South Africa</p>
+                <p className="nh-past-client-line">At NahaLabs, we delivered a data analytics and AI session for Timberland South Africa's regional and branch managers in April 2025.</p>
+              </figure>
+            </Reveal>
           </div>
         </section>
 
