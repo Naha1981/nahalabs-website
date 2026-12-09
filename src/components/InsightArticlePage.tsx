@@ -102,7 +102,7 @@ export const InsightArticlePage: React.FC = () => {
   return (
     <div data-site-theme="light" data-tone="light" className="min-h-screen bg-[#F2F4F7] text-[#0B0E10]">
       <main>
-        <article className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <article className="max-w-5xl mx-auto px-5 sm:px-8 pt-28 pb-16 sm:py-24">
           <div className="max-w-3xl mx-auto text-center sm:mx-0 sm:text-left">
             <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#7FA88F] mb-5">
               NahaLabs Intelligence · Intelligent Revenue & Operations
