@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
+import { useTheme } from '../lib/theme';
 import { Button } from './Button';
 
 interface NavbarProps {
@@ -28,6 +29,8 @@ const PRODUCTS = [
 
 export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [theme, setThemeValue] = useTheme();
+  const dark = theme === 'dark';
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [productsOpen, setProductsOpen] = useState(false);
@@ -135,6 +138,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             Start a Conversation
           </Button>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setThemeValue(dark ? 'light' : 'dark')}
+          aria-pressed={dark}
+          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+          className="theme-toggle ml-auto mr-1 lg:ml-6 lg:mr-0 w-11 h-11 inline-flex items-center justify-center rounded-lg text-[#323A42] hover:text-[#0B0E10] border border-transparent"
+        >
+          {dark ? <Sun className="w-5 h-5" aria-hidden="true" /> : <Moon className="w-5 h-5" aria-hidden="true" />}
+        </button>
 
         <button
           ref={toggleRef}
