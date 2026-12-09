@@ -46,7 +46,7 @@ export const ASSETS = {
   enterpriseJhbJpg: enterpriseJhbJpg,
 
   logo: '/nahalabs-logo.svg',
-  icon: '/nahalabs-icon.svg',
+  icon: '/favicon.svg',
   
   // High-fidelity architectural backdrops
   insurance: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
