@@ -119,3 +119,13 @@ html.theme-dark [data-site-theme="light"] [class*="text-[#C8AE82]"] { color: #9f
 html.theme-dark [data-site-theme="light"] [class*="bg-white"] { background-color: #152019 !important; }
 html.theme-dark [data-site-theme="light"] .text-\[\#7FA88F\] { color: #9fd0ae !important; }
 html:not(.theme-dark) [data-site-theme="light"] .text-\[\#7FA88F\] { color: #355241; }
+
+/* Generated article template (/answers/*, /insights/*): hard-coded light-theme text colours */
+html.theme-dark [class*="text-[#28322c]"] { color: #d6ddd7 !important; }
+html.theme-dark [class*="text-[#17251d]"] { color: #eef0ea !important; }
+html.theme-dark [class*="text-[#5c655e]"] { color: #b4c0b8 !important; }
+html.theme-dark [class*="border-[#24262a]"] { border-color: #2b3b30 !important; }
+html:not(.theme-dark) [data-site-theme="light"] [class*="text-[#8d8982]"],
+html:not(.theme-dark) [data-site-theme="light"] [class*="text-[#666]"],
+html:not(.theme-dark) [data-site-theme="light"] [class*="text-[#777]"],
+html:not(.theme-dark) [data-site-theme="light"] [class*="text-[#888]"] { color: #555b62 !important; }
