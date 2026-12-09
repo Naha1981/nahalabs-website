@@ -1487,3 +1487,15 @@ body {
 .nh-cofounders { margin-top: 34px; }
 .nh-cofounders h3 { margin: 0 0 10px; font-size: .95rem; font-weight: 600; color: var(--nh-muted); }
 .nh-cofounders p { margin: 0 0 4px; font-size: 1.25rem; line-height: 1.4; font-weight: 600; color: var(--nh-text); }
+
+/* AI training + past client */
+.nh-training-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.nh-training-copy { margin: 1.25rem 0 1.75rem; max-width: 40rem; color: var(--nh-muted); font-size: 1.0625rem; line-height: 1.7; }
+.nh-past-client { margin: 0; padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--nh-white); border: 1px solid var(--nh-line); border-radius: 12px; box-shadow: 0 1px 2px rgba(12,12,12,.04), 0 18px 40px -24px rgba(12,12,12,.18); }
+.nh-past-client-name { margin: .75rem 0 .75rem; font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 600; letter-spacing: -.02em; color: var(--nh-text); }
+.nh-past-client-line { margin: 0; color: var(--nh-muted); line-height: 1.7; }
+@media (max-width: 860px) { .nh-training-grid { grid-template-columns: 1fr; } }
+
+/* Rounded, premium photo cards */
+.nh-system-image { border-radius: 12px; box-shadow: 0 1px 2px rgba(12,12,12,.05), 0 24px 48px -28px rgba(12,12,12,.28); }
+.nh-image-label { border-radius: 8px; }
