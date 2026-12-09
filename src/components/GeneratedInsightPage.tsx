@@ -82,13 +82,13 @@ export const GeneratedInsightPage: React.FC<{ slug: string; initialBundle?: Bund
   return (
     <div data-site-theme="light" data-tone="light" className="min-h-screen bg-[#F2F4F7] text-[#0B0E10]">
       <main className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
-        <div className="max-w-3xl">
+        <div className="max-w-3xl mx-auto text-center sm:mx-0 sm:text-left">
           <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#7FA88F] mb-5">
             NahaLabs Intelligence · {bundle.category}
           </div>
           <h1 className="text-4xl sm:text-6xl leading-[1.02] font-semibold tracking-[-0.035em]">{bundle.title}</h1>
           <p className="mt-6 text-lg sm:text-xl leading-relaxed text-[#5c655e]">{bundle.description}</p>
-          <div className="mt-8 flex flex-wrap gap-3 text-[11px] font-mono uppercase tracking-[0.16em] text-[#666]">
+          <div className="mt-8 flex flex-wrap justify-center sm:justify-start gap-x-3 gap-y-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#666]">
             <span>{formatArticleDate(bundle.datePublished)}</span><span>·</span><span>{bundle.product}</span>
           </div>
         </div>
