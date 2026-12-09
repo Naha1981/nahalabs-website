@@ -1,0 +1,103 @@
+{
+  "slug": "does-whatsapp-business-have-a-booking-system",
+  "title": "Does WhatsApp Business have a booking system?",
+  "description": "The honest answer: no. WhatsApp Business is a messaging app with no calendar, no slots and no confirmations. Here is what it does give you, where the manual version breaks, and what a real booking system on WhatsApp does.",
+  "category": "Buyer Questions",
+  "product": "RevUp",
+  "datePublished": "2026-12-09",
+  "cta": "See exactly what RevUp does and what it costs on the RevUp page: nahalabs.co.za/revup",
+  "mediaAltText": "A salon owner checking her phone between clients, WhatsApp messages waiting",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "It is Saturday morning in your salon. Three chairs, all full, and your phone keeps buzzing on the counter. Two of those messages are customers asking for a slot next week. You will answer them at lunch, if you remember. One of them will not wait that long."
+    },
+    {
+      "type": "p",
+      "text": "If you run your business on WhatsApp, you have probably wondered whether the app can just take those bookings for you. Here is the straight answer."
+    },
+    {
+      "type": "h2",
+      "text": "The short answer"
+    },
+    {
+      "type": "p",
+      "text": "No. WhatsApp Business does not have a booking system. It is a messaging app for businesses. There is no calendar inside it, no time slots, no automatic confirmations and nothing that stops two customers booking the same hour. You can take bookings in WhatsApp the same way you can take them by phone call: by hand, one message at a time."
+    },
+    {
+      "type": "h2",
+      "text": "What WhatsApp Business actually gives you"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "A business profile with your hours, address and a link.",
+        "A catalogue, so customers can browse services or products inside the chat.",
+        "Quick replies and away messages, so you do not type the same answer fifty times.",
+        "Labels, so you can mark chats as new customer, pending or paid."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "All useful. None of them check your availability, hold a slot or confirm anything. Every booking still depends on you reading the message and replying in time."
+    },
+    {
+      "type": "h2",
+      "text": "Where the manual version breaks"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Double bookings. Two chats agree to the same 14:00 slot because nobody checked the diary between replies.",
+        "Forgotten replies. A message that arrives during a busy hour gets buried under newer chats.",
+        "After-hours silence. Most enquiries land in the evening. By the morning, that customer has booked with whoever answered first."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "What a real booking system on WhatsApp does"
+    },
+    {
+      "type": "p",
+      "text": "A booking system that works inside WhatsApp answers the customer immediately and handles booking requests against your calendar, while you stay in control: a held request is labelled honestly, not presented as confirmed. The customer never leaves the chat. When the system cannot handle a question, it hands the conversation to a person instead of guessing."
+    },
+    {
+      "type": "h2",
+      "text": "What RevUp does, in plain terms"
+    },
+    {
+      "type": "p",
+      "text": "RevUp, built by NahaLabs in Johannesburg, is a WhatsApp booking system and enquiry handler for small businesses. It answers your WhatsApp enquiries, keeps booking requests and calendar availability together - a held booking is labelled honestly, not presented as confirmed - and sends Google review requests. It costs from R499 a month, billed monthly from day one, with no setup fee, and you can cancel anytime. WhatsApp itself stays free; RevUp is the part that turns it into a booking system."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does WhatsApp Business have a booking system?",
+      "a": "No. WhatsApp Business is a messaging app. It has no calendar, slots or automatic confirmations. Bookings inside WhatsApp need a connected system such as RevUp."
+    },
+    {
+      "q": "Is WhatsApp Business free?",
+      "a": "Yes, the WhatsApp Business app is free. The paid part is any booking system you connect to it. RevUp costs from R499 a month with no setup fee."
+    },
+    {
+      "q": "Can customers book after hours?",
+      "a": "With manual WhatsApp, only when you happen to be awake and free to reply. With a booking system connected, the receptionist can answer enquiries when you are busy, and booking requests are held or confirmed according to your calendar, so nothing is presented as booked when it is not."
+    },
+    {
+      "q": "What happens when the system cannot answer a question?",
+      "a": "RevUp hands the conversation to a human rather than guessing, so the customer gets a real answer instead of silence or a wrong one."
+    }
+  ],
+  "sources": [
+    {
+      "title": "RevUp: WhatsApp receptionist for small businesses",
+      "url": "https://www.nahalabs.co.za/revup",
+      "note": "The published RevUp price, what it does and how it starts."
+    },
+    {
+      "title": "Free Website Revenue Leak Audit",
+      "url": "https://www.nahalabs.co.za/audit",
+      "note": "A free, no-login check of where your site loses enquiries before you spend anything."
+    }
+  ]
+}

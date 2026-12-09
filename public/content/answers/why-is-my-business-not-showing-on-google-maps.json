@@ -1,0 +1,88 @@
+{
+  "slug": "why-is-my-business-not-showing-on-google-maps",
+  "title": "Why is my business not showing on Google Maps?",
+  "description": "The honest answer: it is usually one of five fixable causes, from an unverified profile to inconsistent details. Here is how to check each one, and what to do when the profile is fine but you are still invisible.",
+  "category": "Buyer Questions",
+  "product": "GEO",
+  "datePublished": "2026-12-09",
+  "cta": "Ask NahaLabs to check your local visibility honestly: nahalabs.co.za/contact",
+  "mediaAltText": "A shop owner on a pavement, phone in hand, searching for his own business",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A customer phones you with a strange question: are you still open? They searched Google Maps for your business and you were not there. You are open. You have been open for years. But to anyone searching, you do not exist."
+    },
+    {
+      "type": "p",
+      "text": "This is one of the most common problems we see with South African small businesses, and it is almost always fixable. Here are the five usual causes, in the order to check them."
+    },
+    {
+      "type": "h2",
+      "text": "The short answer"
+    },
+    {
+      "type": "p",
+      "text": "Your business is usually missing from Google Maps for one of five reasons: your Business Profile was never created or verified, the profile is incomplete, your details conflict across the web, your address or service area is set up wrong, or the profile is simply too new and thin to be shown. None of these means Google has anything against you."
+    },
+    {
+      "type": "h2",
+      "text": "Check these five things first"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Verification. An unverified profile often stays hidden. Check your Google Business Profile dashboard for a pending or failed verification.",
+        "Completeness. Businesses with hours, categories, services, photos and a description filled in get shown far more often than empty shells.",
+        "Consistency. If your name, address or phone number differs between your website, Facebook and directories, Google loses confidence and shows you less.",
+        "Address setup. If you visit customers rather than receive them, your profile must be set as a service-area business, not a street address you do not trade from.",
+        "Newness. A profile created last week has almost no history. Visibility builds as reviews and accurate details accumulate."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Verified, complete, and still invisible"
+    },
+    {
+      "type": "p",
+      "text": "Then the issue is not setup but standing. Google shows the businesses it judges most relevant and most trusted for that search in that area. Reviews matter, and so does being talked about consistently across the web. This part takes steady work over weeks, and anyone who promises you a specific position on a specific date is selling you something they cannot guarantee."
+    },
+    {
+      "type": "h2",
+      "text": "The new front door: AI search"
+    },
+    {
+      "type": "p",
+      "text": "Maps is no longer the only place customers look. More people now ask ChatGPT and Gemini for the best plumber, salon or accountant in their area, and those tools lean heavily on your Google Business Profile, your reviews and how consistently your details appear online. The five fixes above often help there too. If you want a second pair of eyes, ask NahaLabs for an honest read of your profile and where you stand. No position promises, just the gaps and the order to fix them in."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why is my business not showing on Google Maps even after verification?",
+      "a": "Verification only makes you eligible to appear. Visibility still depends on a complete profile, consistent details across the web, reviews and time. Check the five causes in this article in order."
+    },
+    {
+      "q": "How long does a new business take to appear on Google Maps?",
+      "a": "A verified profile can appear within days, but meaningful visibility builds over weeks as reviews and consistent details accumulate. Be suspicious of anyone who promises a fixed date or position."
+    },
+    {
+      "q": "Does my Google Business Profile affect whether ChatGPT recommends me?",
+      "a": "Yes, often. AI tools lean heavily on your Business Profile, reviews and consistent details when deciding which local businesses to name. A strong profile helps you in both places."
+    },
+    {
+      "q": "Can I hide my home address and still be on Google Maps?",
+      "a": "Yes. If customers do not visit you, set the profile up as a service-area business. You choose the areas you serve and your home address stays hidden."
+    }
+  ],
+  "sources": [
+    {
+      "title": "NahaLabs contact",
+      "url": "https://www.nahalabs.co.za/contact",
+      "note": "Ask for an honest read of your local and AI visibility."
+    },
+    {
+      "title": "Free Website Revenue Leak Audit",
+      "url": "https://www.nahalabs.co.za/audit",
+      "note": "A free, no-login check of where your site loses enquiries before you spend anything."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "should-your-business-charge-a-no-show-fee",
+  "title": "Should your business charge a no-show fee?",
+  "description": "The honest answer: yes, if you warn customers before they book, keep it reasonable and apply it to everyone. Here is what a no-show really costs, how to introduce a fee without losing goodwill, and the fix that stops most no-shows first.",
+  "category": "Buyer Questions",
+  "product": "Revenue leak recovery",
+  "datePublished": "2026-12-09",
+  "cta": "See where your business loses bookings before you spend anything: nahalabs.co.za/audit",
+  "mediaAltText": "An empty salon chair at a booked time, the appointment book open beside it",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "It is 16:10 on a Tuesday. The 16:00 slot is empty. The chair is ready, the staff are standing by, the rent on that hour is already paid, and the customer who booked it is simply not coming. By the end of the month, those empty hours add up to real money."
+    },
+    {
+      "type": "p",
+      "text": "Charging a no-show fee feels risky. Will customers leave? Here is the honest answer."
+    },
+    {
+      "type": "h2",
+      "text": "The short answer"
+    },
+    {
+      "type": "p",
+      "text": "Yes, charge one, but only if three things are true: you tell customers about it before they book, the amount is reasonable, and you apply it to everyone without exceptions. A fee that surprises people, or one you only enforce when you feel like it, will cost you more goodwill than it recovers."
+    },
+    {
+      "type": "h2",
+      "text": "What a no-show actually costs you"
+    },
+    {
+      "type": "p",
+      "text": "Do the simple sum for your own business. Take your price per slot and multiply by the no-shows you had last month. A R400 slot missed twice a week is about R3,200 a month. That money does not come back, because the hour cannot be sold twice. This is a revenue leak in the plainest sense: income your business earned the right to collect and then lost."
+    },
+    {
+      "type": "h2",
+      "text": "How to introduce a fee without losing customers"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Say it at booking time, in the same message that confirms the slot. Surprises are what anger people, not the fee.",
+        "Keep it small enough to be a nudge, not a punishment. A deposit that comes off the final price works better than a penalty.",
+        "Apply it to everyone. Regulars forgive a rule; they do not forgive being singled out.",
+        "Send a reminder the day before. Most no-shows are forgetfulness, not disrespect."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "The fix that works before any fee"
+    },
+    {
+      "type": "p",
+      "text": "No-shows often happen because the customer forgot, booked too far ahead, or never felt the booking was firm. Instant confirmations and timely reminders can stop a large share of no-shows before a fee is ever needed. The fee is the safety net for the rest, not the first line of defence."
+    },
+    {
+      "type": "h2",
+      "text": "Where the other leaks hide"
+    },
+    {
+      "type": "p",
+      "text": "No-shows are the leak you can see. The ones you cannot see are usually bigger: the enquiry that arrived at 21:40 and was answered at 09:00, the quote request buried under newer chats, the customer who messaged two businesses and booked with the one that replied first. NahaLabs built a free Website Revenue Leak Audit: enter a website and it scans the one public page for the leaks it can prove - a missing call to action, no WhatsApp path, weak proof, slow mobile pages - then shows you what to fix first. No login, no credit card. A fee protects the slot. Finding the leaks protects the month."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it legal to charge a no-show fee in South Africa?",
+      "a": "Businesses in South Africa commonly charge deposits and cancellation fees when these are disclosed before booking. Whatever you charge, the customer must know about it before they confirm. This article is not legal advice; if in doubt, check with a professional."
+    },
+    {
+      "q": "Will a no-show fee scare customers away?",
+      "a": "A disclosed, reasonable fee rarely does. Customers accept rules they are told about upfront. What loses customers is a surprise charge or inconsistent enforcement."
+    },
+    {
+      "q": "Is a deposit better than a no-show fee?",
+      "a": "Often, yes. A small deposit that comes off the final price confirms the booking is real and feels fairer than a penalty. It also sorts serious customers from browsers."
+    },
+    {
+      "q": "What reduces no-shows more than fees?",
+      "a": "Instant confirmations and a reminder the day before. No-shows are often forgetfulness, and reminders can catch many of those before any fee is needed."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Free Website Revenue Leak Audit",
+      "url": "https://www.nahalabs.co.za/audit",
+      "note": "A free, no-login check of where your site loses enquiries before you spend anything."
+    },
+    {
+      "title": "RevUp: WhatsApp receptionist for small businesses",
+      "url": "https://www.nahalabs.co.za/revup",
+      "note": "The published RevUp price, what it does and how it starts."
+    }
+  ]
+}
