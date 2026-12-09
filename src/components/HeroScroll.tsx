@@ -111,7 +111,7 @@ export const HeroScroll: React.FC<HeroScrollProps> = ({ onStartConversation }) =
           <button type="button" className="hs-cta" onClick={onStartConversation}>Discuss my business problem</button>
           <div className="hs-sign">Thabiso Naha, Co-Founder, NahaLabs</div>
         </div>
-        <div className="hs-beat" ref={beatRef} aria-hidden="true"><p>Capture. Understand. <span>Recover.</span></p></div>
+        <div className="hs-beat" ref={beatRef} aria-hidden="true"><p>Protect Revenue. <span>Recover Value.</span></p></div>
         <div className="hs-layer hs-front" ref={frontRef} aria-hidden="true"><img src="/hero/mist.svg" alt="" width={1600} height={400} /></div>
         <div className="hs-hint" ref={hintRef} aria-hidden="true">SCROLL</div>
         <button type="button" className="hs-tone" aria-pressed={tone === 'light'} onClick={() => setTone(tone === 'dark' ? 'light' : 'dark')}>
