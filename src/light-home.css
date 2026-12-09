@@ -1499,3 +1499,7 @@ body {
 /* Rounded, premium photo cards */
 .nh-system-image { border-radius: 12px; box-shadow: 0 1px 2px rgba(12,12,12,.05), 0 24px 48px -28px rgba(12,12,12,.28); }
 .nh-image-label { border-radius: 8px; }
+
+.nh-claims-photo { margin-top: clamp(2rem, 4vw, 3.5rem); border-radius: 12px; overflow: hidden; aspect-ratio: 2 / 1; border: 1px solid var(--nh-line); box-shadow: 0 1px 2px rgba(12,12,12,.05), 0 24px 48px -28px rgba(12,12,12,.28); }
+.nh-claims-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 45%; filter: saturate(.85) contrast(.98); }
+@media (max-width: 640px) { .nh-claims-photo { aspect-ratio: 4 / 3; } }

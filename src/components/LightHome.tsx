@@ -406,6 +406,11 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
               </a>
             </Reveal>
           </div>
+          <div className="wrap">
+            <Reveal className="nh-claims-photo">
+              <img src="/assets/images/claims-review.webp" alt="A claims reviewer going through a case file outside an office building" loading="lazy" decoding="async" width="1600" height="1067" />
+            </Reveal>
+          </div>
         </section>
 
         <section id="systems" className="nh-section nh-systems" data-tone="light">
