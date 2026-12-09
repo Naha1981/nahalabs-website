@@ -1566,3 +1566,8 @@ body {
 @media (max-width: 640px) {
   .nh-image-label { font-size: .58rem; letter-spacing: .04em; padding: 6px 9px; max-width: 84%; }
 }
+@media (max-width: 640px) {
+  .nh-image-label { white-space: normal; text-overflow: clip; text-align: center; line-height: 1.25; max-width: 74%; bottom: 11%; border-radius: 18px; }
+}
+.nh-hero .nahafilm { aspect-ratio: 1 / 1; max-height: none; width: min(100%, 560px); }
+@media (max-width: 640px) { .nh-hero .nahafilm { width: min(100%, 350px); } }
