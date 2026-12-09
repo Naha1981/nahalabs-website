@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import '../hero-scroll.css';
+import { useTheme } from '../lib/theme';
 
 const COIN_COUNT = 9;
 const clamp = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -24,7 +25,7 @@ export const HeroScroll: React.FC<HeroScrollProps> = ({ onStartConversation }) =
   const hintRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const coinRefs = useRef<(HTMLImageElement | null)[]>([]);
-  const [tone, setTone] = useState<'dark' | 'light'>('light');
+  const [tone] = useTheme();
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -113,9 +114,6 @@ export const HeroScroll: React.FC<HeroScrollProps> = ({ onStartConversation }) =
         <div className="hs-beat" ref={beatRef} aria-hidden="true"><p>Protect Revenue. <span>Recover Value.</span></p></div>
         <div className="hs-layer hs-front" ref={frontRef} aria-hidden="true"><img src="/hero/mist.svg" alt="" width={1600} height={400} /></div>
         <div className="hs-hint" ref={hintRef} aria-hidden="true">SCROLL</div>
-        <button type="button" className="hs-tone" aria-pressed={tone === 'light'} onClick={() => setTone(tone === 'dark' ? 'light' : 'dark')}>
-          {tone === 'dark' ? 'Light' : 'Dark'}
-        </button>
       </div>
     </section>
   );
