@@ -9,6 +9,7 @@ import { DotPattern } from './magicui/dot-pattern';
 import { Marquee } from './magicui/marquee';
 import { TextAnimate } from './magicui/text-animate';
 import { Magnetic } from './magicui/magnetic';
+import { HeroScroll } from './HeroScroll';
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -293,6 +294,7 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
   return (
     <div className="light-home">
       <main>
+        <HeroScroll onStartConversation={onStartConversation} />
         <section id="hero" className="nh-section nh-hero" data-tone="light" ref={heroRef}>
           <div className="nh-aurora" aria-hidden="true">
             <span className="nh-aurora-blob nh-aurora-b1" />
