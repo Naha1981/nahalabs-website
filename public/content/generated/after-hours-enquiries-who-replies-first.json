@@ -6,7 +6,7 @@
   "product": "RevUp",
   "datePublished": "2026-10-15",
   "cta": "Want to see a small example for your business? Message us or visit nahalabs.co.za.",
-  "mediaAltText": "Illustrative scene of a small business owner checking a phone in the evening. Not a customer testimonial.",
+  "mediaAltText": "Illustrative photo of a busy Johannesburg restaurant in the evening. Not a customer testimonial.",
   "blocks": [
     {
       "type": "p",
@@ -57,5 +57,6 @@
       "text": "Send a test enquiry to your own business after hours, as a customer would. Note how long the reply takes and what it says. If the answer is 'the next day', you have found where work is slipping away."
     }
   ],
-  "sources": []
+  "sources": [],
+  "heroImageUrl": "/assets/images/flavourly_system_v2_opt.webp"
 }

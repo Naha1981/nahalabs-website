@@ -122,9 +122,9 @@ export const InsightArticlePage: React.FC = () => {
             </div>
 
             {HERO_IMAGE_URL && (
-              <figure className="mt-10 overflow-hidden rounded-lg border border-[#24262a] bg-[#0d0e10]">
-                <img src={HERO_IMAGE_URL} alt={MEDIA_ALT_TEXT} className="w-full h-auto" loading="eager" />
-                <figcaption className="px-4 py-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[#666]">
+              <figure className="mt-10 mx-auto w-full max-w-[460px]">
+                <div className="overflow-hidden rounded-full border border-[#24262a] bg-[#0d0e10]"><img src={HERO_IMAGE_URL} alt={MEDIA_ALT_TEXT} className="w-full aspect-square object-cover" loading="eager" /></div>
+                <figcaption className="px-4 py-3 text-center text-[11px] font-mono uppercase tracking-[0.14em] text-[#666]">
                   NahaLabs Intelligence · Evidence → Operations → Financial consequence
                 </figcaption>
               </figure>
@@ -445,7 +445,7 @@ export const InsightArticlePage: React.FC = () => {
 
 
 export const InsightIndexPage: React.FC = () => {
-  type Summary = { slug: string; title: string; description: string };
+  type Summary = { slug: string; title: string; description: string; heroImageUrl?: string | null; mediaAltText?: string };
   const [generated, setGenerated] = useState<Summary[]>(() => {
     if (typeof window === 'undefined') return (globalThis as { __SSR_INSIGHTS__?: Summary[] }).__SSR_INSIGHTS__ ?? [];
     const data = document.getElementById('nahalabs-insights-data')?.textContent;
@@ -474,6 +474,7 @@ export const InsightIndexPage: React.FC = () => {
 
       <div className="mt-14 grid gap-6 max-w-4xl">
         {generated.map(item => <a key={item.slug} href={`/insights/${item.slug}`} className="rounded-2xl border border-line bg-surface p-7">
+          {item.heroImageUrl && <img src={item.heroImageUrl} alt={item.mediaAltText ?? ''} width={160} height={160} loading="lazy" className="mb-6 h-40 w-40 rounded-full object-cover border border-line" />}
           <h2 className="text-2xl font-semibold text-fg">{item.title}</h2>
           <p className="mt-4 text-fg-2">{item.description}</p>
           <span className="mt-6 inline-block text-accent">Read intelligence</span>
@@ -482,6 +483,7 @@ export const InsightIndexPage: React.FC = () => {
           href={ARTICLE_PATH}
           className="group rounded-2xl border border-[#24262a] bg-[#0c0d0e] p-7 sm:p-9 hover:border-[#7FA88F]/60 transition-all"
         >
+          <img src={HERO_IMAGE_URL} alt={MEDIA_ALT_TEXT} width={160} height={160} loading="lazy" className="mb-6 h-40 w-40 rounded-full object-cover border border-[#24262a]" />
           <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.16em] text-[#666]">
             <span className="text-[#7FA88F]">Intelligent Revenue & Operations</span>
             <span>·</span>

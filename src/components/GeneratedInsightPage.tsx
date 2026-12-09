@@ -97,7 +97,7 @@ export const GeneratedInsightPage: React.FC<{ slug: string; initialBundle?: Bund
           <img
             src={heroImageUrl}
             alt={bundle.mediaAltText}
-            className="mt-12 w-full max-h-[560px] object-cover rounded-lg border border-[#24262a]"
+            className="mt-12 w-full max-w-[460px] mx-auto aspect-square object-cover rounded-full border border-[#24262a]"
           />
         )}
 

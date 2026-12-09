@@ -6,7 +6,7 @@
   "product": "CargoIQ",
   "datePublished": "2026-11-11",
   "cta": "CargoIQ | Keep the source with the record.",
-  "mediaAltText": "",
+  "mediaAltText": "Illustrative photo of container trucks in a freight yard. Not a specific Durban depot.",
   "blocks": [
     {
       "type": "p",
@@ -23,5 +23,6 @@
       "url": "https://www.sars.gov.za/latest-news/customs-registration-licensing-and-accreditation-38/",
       "note": "SARS, 10 November 2026."
     }
-  ]
+  ],
+  "heroImageUrl": "/assets/images/cargoiq_system_1789398617043_opt.webp"
 }

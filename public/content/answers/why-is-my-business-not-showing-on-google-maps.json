@@ -6,7 +6,7 @@
   "product": "GEO",
   "datePublished": "2026-12-09",
   "cta": "Ask NahaLabs to check your local visibility honestly: nahalabs.co.za/contact",
-  "mediaAltText": "A shop owner on a pavement, phone in hand, searching for his own business",
+  "mediaAltText": "Illustrative aerial photo of Johannesburg, the kind of city view local searches start from.",
   "blocks": [
     {
       "type": "p",
@@ -84,5 +84,6 @@
       "url": "https://www.nahalabs.co.za/audit",
       "note": "A free, no-login check of where your site loses enquiries before you spend anything."
     }
-  ]
+  ],
+  "heroImageUrl": "/assets/images/enterprise_jhb_v2_opt.webp"
 }
