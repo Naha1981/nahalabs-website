@@ -505,9 +505,12 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
               <p>NahaLabs is built around one simple idea: the best intelligent systems are not the ones with the most features. They are the ones attached to a real commercial bottleneck, integrated into the operation and measured against an outcome.</p>
               <div className="nh-cofounders">
                 <h3>Co-founders</h3>
-                <p>Thabiso</p>
-                <p>Bongeka</p>
+                <p>Thabiso Naha</p>
+                <p>Bongeka Mama</p>
               </div>
+              <a href="https://za.linkedin.com/in/thabiso-naha-4985316b" target="_blank" rel="noreferrer" className="nh-text-link">
+                Meet the founders <ArrowUpRight size={17} strokeWidth={1.5} aria-hidden="true" />
+              </a>
             </Reveal>
           </div>
         </section>
