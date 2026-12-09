@@ -235,7 +235,7 @@ async function main() {
       const slug = route.path.replace(/^\//, '');
       return `${SITE}/assets/og/${slug || 'home'}.png`;
     };
-    const insightSummaries = routes.filter(route => route.bundle).map(route => ({ slug: route.bundle.slug, title: route.bundle.title, description: route.bundle.description }));
+    const insightSummaries = routes.filter(route => route.bundle).map(route => ({ slug: route.bundle.slug, title: route.bundle.title, description: route.bundle.description, heroImageUrl: route.bundle.heroImageUrl, mediaAltText: route.bundle.mediaAltText }));
     globalThis.__SSR_INSIGHTS__ = insightSummaries;
     let written = 0;
     for (const route of routes) {
