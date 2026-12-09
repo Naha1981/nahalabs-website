@@ -109,7 +109,6 @@ export const HeroScroll: React.FC<HeroScrollProps> = ({ onStartConversation }) =
           <h2 className="hs-h">We find the money your business is losing and bring it back.</h2>
           <p>NahaLabs is a revenue protection and recovery company in Johannesburg.</p>
           <button type="button" className="hs-cta" onClick={onStartConversation}>Discuss my business problem</button>
-          <div className="hs-sign">Thabiso Naha, Co-Founder, NahaLabs</div>
         </div>
         <div className="hs-beat" ref={beatRef} aria-hidden="true"><p>Protect Revenue. <span>Recover Value.</span></p></div>
         <div className="hs-layer hs-front" ref={frontRef} aria-hidden="true"><img src="/hero/mist.svg" alt="" width={1600} height={400} /></div>
