@@ -1,3 +1,4 @@
+import { PinnedStory } from './PinnedStory';
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react';
@@ -486,6 +487,8 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
             </Reveal>
           </div>
         </section>
+
+        <PinnedStory />
 
         <section id="approach" className="nh-section nh-approach" data-tone="light">
           <div className="wrap">
