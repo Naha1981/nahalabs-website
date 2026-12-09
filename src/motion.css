@@ -1,0 +1,48 @@
+/* Motion pass, slice 1: masked headline reveal, staggered children, progress line, micro-interactions.
+   Everything that hides content sits behind html.js-reveal AND no-preference, so reduced-motion
+   and no-JS visitors get the finished static page. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal .reveal .nh-heading-xl,
+  .js-reveal .reveal .nh-system-title {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.35em);
+    transition: clip-path .9s var(--ease-out), transform .9s var(--ease-out);
+  }
+  .js-reveal .reveal.is-visible .nh-heading-xl,
+  .js-reveal .reveal.is-visible .nh-system-title {
+    clip-path: inset(-0.1em -0.1em -0.2em -0.1em);
+    transform: none;
+  }
+  /* Staggered children inside revealed blocks */
+  .js-reveal .reveal .nh-system-copy > *,
+  .js-reveal .reveal .nh-training-grid > div > *,
+  .js-reveal .reveal.nh-intro-copy > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .7s var(--ease-out), transform .7s var(--ease-out);
+  }
+  .js-reveal .reveal.is-visible .nh-system-copy > *,
+  .js-reveal .reveal.is-visible .nh-training-grid > div > *,
+  .js-reveal .reveal.is-visible.nh-intro-copy > * { opacity: 1; transform: none; }
+  .reveal.is-visible .nh-system-copy > *:nth-child(2),
+  .reveal.is-visible .nh-training-grid > div > *:nth-child(2),
+  .reveal.is-visible.nh-intro-copy > *:nth-child(2) { transition-delay: .08s; }
+  .reveal.is-visible .nh-system-copy > *:nth-child(3),
+  .reveal.is-visible .nh-training-grid > div > *:nth-child(3),
+  .reveal.is-visible.nh-intro-copy > *:nth-child(3) { transition-delay: .16s; }
+  .reveal.is-visible .nh-system-copy > *:nth-child(4) { transition-delay: .24s; }
+  .reveal.is-visible .nh-system-copy > *:nth-child(5) { transition-delay: .32s; }
+
+  /* Micro-interactions */
+  .nh-text-link svg { transition: transform .25s var(--ease-out); }
+  .nh-text-link:hover svg { transform: translate(3px, -3px); }
+  .nh-past-client, .nh-system-image { transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+  .nh-past-client:hover { transform: translateY(-3px); }
+  .btn, .nh-button { transition: transform .2s var(--ease-out), background-color .2s, border-color .2s; }
+  .btn:hover, .nh-button:hover { transform: translateY(-1px); }
+}
+
+/* Scroll progress line (hidden for reduced motion; static page needs none) */
+.scroll-progress { position: fixed; left: 0; top: 0; height: 2px; width: 100%; z-index: 60; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #355241, #C8AE82); }
+@media (prefers-reduced-motion: reduce) { .scroll-progress { display: none; } }
+html.theme-dark .scroll-progress { background: linear-gradient(90deg, #9fd0ae, #C8AE82); }
