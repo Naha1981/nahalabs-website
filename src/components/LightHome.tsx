@@ -498,21 +498,16 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
           <div className="wrap nh-about-grid">
             <Reveal>
               <p className="nh-kicker">NAHALABS</p>
-              <h2 className="nh-heading-xl">Founder-led engineering from Johannesburg.</h2>
+              <h2 className="nh-heading-xl">Co-founder-led engineering from Johannesburg.</h2>
             </Reveal>
             <Reveal className="nh-about-copy nh-reveal-delay-1">
               <p className="nh-about-lede">Too sophisticated for off-the-shelf software. Too specific for generic consulting. Too valuable to keep doing manually.</p>
               <p>NahaLabs is built around one simple idea: the best intelligent systems are not the ones with the most features. They are the ones attached to a real commercial bottleneck, integrated into the operation and measured against an outcome.</p>
-              <div className="nh-founder">
-                <div className="nh-founder-mark">TN</div>
-                <div>
-                  <strong>Thabiso Naha</strong>
-                  <span>Founder & Systems Architect</span>
-                </div>
+              <div className="nh-cofounders">
+                <h3>Co-founders</h3>
+                <p>Thabiso</p>
+                <p>Bongeka</p>
               </div>
-              <a href="https://za.linkedin.com/in/thabiso-naha-4985316b" target="_blank" rel="noreferrer" className="nh-text-link">
-                Meet the founder <ArrowUpRight size={17} strokeWidth={1.5} aria-hidden="true" />
-              </a>
             </Reveal>
           </div>
         </section>
