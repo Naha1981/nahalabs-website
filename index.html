@@ -64,7 +64,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <meta name="theme-color" content="#eef1f5" />
 
-    <!-- Schema.org entity graph: company, founder, website and service -->
+    <!-- Schema.org entity graph: company, co-founders, website and service -->
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
@@ -90,9 +90,10 @@
       ],
       "url": "https://www.nahalabs.co.za/",
       "logo": "https://www.nahalabs.co.za/nahalabs-logo.svg",
-      "founder": {
-        "@id": "https://www.nahalabs.co.za/about#founder"
-      },
+      "founder": [
+        { "@id": "https://www.nahalabs.co.za/#cofounder-thabiso" },
+        { "@id": "https://www.nahalabs.co.za/#cofounder-bongeka" }
+      ],
       "email": "ai-solutions@nahalabs.co.za",
       "description": "NahaLabs is a revenue protection and recovery company. We find the money your business is losing and bring it back.",
       "address": {
@@ -153,13 +154,16 @@
     },
     {
       "@type": "Person",
-      "@id": "https://www.nahalabs.co.za/about#founder",
-      "name": "Thabiso Naha",
-      "jobTitle": "Founder and Systems Architect",
-      "url": "https://za.linkedin.com/in/thabiso-naha-4985316b",
-      "sameAs": [
-        "https://za.linkedin.com/in/thabiso-naha-4985316b"
-      ],
+      "@id": "https://www.nahalabs.co.za/#cofounder-thabiso",
+      "name": "Thabiso",
+      "worksFor": {
+        "@id": "https://www.nahalabs.co.za/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nahalabs.co.za/#cofounder-bongeka",
+      "name": "Bongeka",
       "worksFor": {
         "@id": "https://www.nahalabs.co.za/#organization"
       }
