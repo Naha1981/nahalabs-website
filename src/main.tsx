@@ -22,6 +22,7 @@ import App from './App.tsx';
 import './index.css';
 import './light-home.css';
 import './theme-dark.css';
+import './motion.css';
 
 // Section reveals only hide content when the browser can reveal it again.
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

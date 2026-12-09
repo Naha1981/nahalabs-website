@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../lib/theme';
 import { Button } from './Button';
+import { ScrollProgress } from './ScrollProgress';
 
 interface NavbarProps {
   onNavigate: (sectionId: string) => void;
@@ -97,6 +98,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
         solid ? 'bg-[#F2F4F7]/95 backdrop-blur-md border-[#D1D5DB]' : 'bg-[#F2F4F7]/90 backdrop-blur-sm border-transparent'
       }`}
     >
+      <ScrollProgress />
       <div className="wrap flex items-center justify-between h-[var(--header-h)]">
         <a
           href="#hero"
