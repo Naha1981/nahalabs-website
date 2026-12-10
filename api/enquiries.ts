@@ -88,7 +88,7 @@ export default async function handler(req: any, res: any) {
         `New store order (${orderReference})`,
         ``,
         `Product: ${product}`,
-        `Product page: /store/#/${productSlug}`,
+        `Product page: https://www.nahalabs.co.za/store/#/${productSlug}`,
         `Amount to charge: R${amount}`,
         ``,
         `Buyer: ${buyerName}`,
