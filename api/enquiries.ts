@@ -38,6 +38,76 @@ export default async function handler(req: any, res: any) {
       return res.status(200).json({ ok: true, reference: `NL-ENQ-${now.toString(36).toUpperCase()}` });
     }
 
+    // Store orders arrive with kind: "order" and a different shape: a product,
+    // an amount and a buyer email. They get their own reference and their own
+    // alert so an order is never mistaken for a website enquiry.
+    if (clip(raw?.kind, 40) === "order") {
+      const buyerName = clip(raw?.name, 200);
+      const buyerEmail = clip(raw?.email, 320);
+      const product = clip(raw?.product, 200);
+      const productSlug = clip(raw?.productSlug, 120);
+      const amount = Math.round(Number(raw?.amount) || 0);
+
+      if (!buyerName || !buyerEmail || !product || !amount) {
+        return res.status(400).json({ error: "Name, email, product and amount are required for an order." });
+      }
+      if (!EMAIL_RE.test(buyerEmail)) {
+        return res.status(400).json({ error: "Enter a valid email address." });
+      }
+
+      const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
+      if (!blobToken) {
+        console.error("[orders] BLOB_READ_WRITE_TOKEN is not configured");
+        return res.status(500).json({ error: "Order storage is not configured yet. Please email ai-solutions@nahalabs.co.za directly." });
+      }
+
+      const orderReference = `NL-ORD-${now.toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const day = new Date(now).toISOString().slice(0, 10);
+      const order = {
+        reference: orderReference,
+        submittedAt: new Date(now).toISOString(),
+        product,
+        productSlug,
+        amount,
+        name: buyerName,
+        email: buyerEmail,
+        phone: clip(raw?.phone, 60),
+        note: clip(raw?.note, 2000),
+        sourceIp: ip,
+        userAgent: clip(req.headers["user-agent"], 300),
+        pageUrl: clip(raw?.pageUrl, 500),
+      };
+
+      await put(`nahalabs/orders/${day}/${orderReference}.json`, JSON.stringify(order, null, 2), {
+        access: "private",
+        token: blobToken,
+        contentType: "application/json",
+      });
+
+      const orderLines = [
+        `New store order (${orderReference})`,
+        ``,
+        `Product: ${product}`,
+        `Product page: /store/#/${productSlug}`,
+        `Amount to charge: R${amount}`,
+        ``,
+        `Buyer: ${buyerName}`,
+        `Email: ${buyerEmail}`,
+        order.phone ? `Phone: ${order.phone}` : ``,
+        order.note ? `Note from buyer: ${order.note}` : ``,
+        ``,
+        `Next step: reply to this email with the Yoco payment link for R${amount}, quoting ${orderReference}.`,
+        `Then send the delivery files once the payment reflects.`,
+        ``,
+        `Page: ${order.pageUrl || `unknown`}`,
+        `Stored: nahalabs/orders/${day}/${orderReference}.json`,
+      ].filter((line, index, all) => line !== `` || all[index - 1] !== ``);
+
+      await sendLeadAlert(`New store order: ${product} - ${buyerName} (${orderReference})`, orderLines.join("\n"), buyerEmail);
+
+      return res.status(200).json({ ok: true, reference: orderReference });
+    }
+
     const name = clip(raw?.name, 200);
     const company = clip(raw?.company, 200);
     const email = clip(raw?.email, 320);
