@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order | NahaLabs Store</title>
+<meta name="description" content="Order a NahaLabs product. You get a secure payment link by email, and the files follow once payment reflects.">
+<meta name="robots" content="noindex">
+<style>
+:root{--green:#2f4a3a;--green-ink:#22382b;--gold:#c8ae82;--ink:#121614;--muted:#5d6560;--line:#dde1dd;--cream:#fbf8f1;--red:#a33b2e}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--green-ink)}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header.site{border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.brand{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--green-ink);text-decoration:none}
+.back{font-size:13px;color:var(--muted);text-decoration:none}
+main{padding:34px 0 70px}
+h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 22px;font-size:15.5px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr;gap:24px}}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.summary .name{font-size:19px;font-weight:650;margin:0 0 6px}
+.summary ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+.summary li{margin-bottom:5px}
+.pay{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.pay .amount{font-size:30px;font-weight:650;letter-spacing:-.02em}
+.pay .unit{font-size:12.5px;color:var(--muted);padding-bottom:4px}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:14px 0 5px}
+input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+textarea{min-height:80px}
+button{width:100%;margin-top:18px;padding:13px 18px;border:1px solid var(--green);background:var(--green);color:#fff;border-radius:9px;font:inherit;font-size:15px;font-weight:650;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}
+.hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+.status{margin-top:14px;font-size:14px;display:none;line-height:1.5}
+.status.ok{display:block;color:var(--green-ink)}
+.status.err{display:block;color:var(--red)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 34px;font-size:14.5px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;background:var(--cream);border:1px solid var(--line);color:var(--green-ink);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ref{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:inline-block;margin:8px 0 2px;letter-spacing:.04em}
+.done h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.done p{margin:0 0 10px;font-size:15px}
+.hide{display:none!important}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:12.5px}
+footer a{color:var(--muted)}
+.trap{position:absolute;left:-5000px;top:auto;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">NahaLabs</a>
+    <a class="back" href="/store/">← All products</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div id="loading" class="lede">Loading the product…</div>
+
+    <div id="page" class="hide">
+      <h1>Order <span id="pName">this product</span></h1>
+      <p class="lede">Fill in your details and the order goes to NahaLabs with a reference. You get a secure payment link by email, and the files follow once the payment reflects.</p>
+
+      <div class="grid">
+        <div>
+          <div class="card">
+            <h2>Your details</h2>
+            <form id="orderForm" novalidate>
+              <label for="oName">Your name</label>
+              <input id="oName" name="name" autocomplete="name" required placeholder="First name and surname">
+
+              <label for="oEmail">Email for the payment link and the files</label>
+              <input id="oEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.co.za">
+              <div class="hint">Use the address you actually read. The payment link and the delivery both go there.</div>
+
+              <label for="oPhone">WhatsApp number (optional)</label>
+              <input id="oPhone" name="phone" autocomplete="tel" placeholder="082 000 0000">
+
+              <label for="oNote">Anything we should know (optional)</label>
+              <textarea id="oNote" name="note" placeholder="e.g. buying for a business, need an invoice in the company name"></textarea>
+
+              <div class="trap" aria-hidden="true">
+                <label for="oWebsite">Leave this empty</label>
+                <input id="oWebsite" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <button id="oSubmit" type="submit">Place the order</button>
+              <div class="status" id="oStatus" role="status" aria-live="polite"></div>
+              <div class="hint">No card details are taken here. Nothing is charged on this page.</div>
+            </form>
+          </div>
+
+          <div class="card done hide" id="oDone" style="margin-top:18px">
+            <h2>Order received</h2>
+            <p>Your reference is</p>
+            <div class="ref" id="oRef">—</div>
+            <p style="margin-top:14px">Quote that reference if you need to follow up. A copy of the order has gone to NahaLabs.</p>
+            <h2 style="margin-top:20px">What happens next</h2>
+            <ol class="steps">
+              <li><strong>You get an email with a secure payment link.</strong> It comes from ai-solutions@nahalabs.co.za. During the working day that is usually within a few hours; orders placed in the evening or over a weekend are answered on the next working morning.</li>
+              <li><strong>You pay the amount on the link.</strong> It is a Yoco payment page. This page never sees your card.</li>
+              <li><strong>The files are emailed to you once the payment reflects.</strong> Usually within a few hours of payment during the working day.</li>
+            </ol>
+            <p class="hint" style="margin-top:14px">Nothing is delivered instantly: a person checks the payment and sends the files. If you have not heard by the next working day, email <a href="mailto:ai-solutions@nahalabs.co.za">ai-solutions@nahalabs.co.za</a> with your reference.</p>
+          </div>
+        </div>
+
+        <div class="card summary">
+          <h2>What you are ordering</h2>
+          <p class="name" id="sName">—</p>
+          <p class="lede" id="sTag" style="margin:0;font-size:14px"></p>
+          <ul id="sBullets"></ul>
+          <div class="pay">
+            <div>
+              <div class="amount" id="sAmount">—</div>
+              <div class="unit" id="sUnit"></div>
+            </div>
+          </div>
+          <p class="hint" id="sNote"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="notFound" class="hide">
+      <h1>That product is not on sale yet</h1>
+      <p class="lede">This page only takes orders for products that are open. <a href="/store/">See the store</a> for what is available now.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    NahaLabs · <a href="/store/">Store</a> · <a href="mailto:ai-solutions@nahalabs.co.za">ai-solutions@nahalabs.co.za</a> · Orders are confirmed by a person, not an automated checkout.
+  </div>
+</footer>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var slug = (params.get("p") || "").trim();
+  var product = null;
+  var amount = 0;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function money(n) { return "R" + Number(n).toLocaleString("en-ZA").replace(/\u00A0/g, " "); }
+
+  function show(id) { document.getElementById(id).classList.remove("hide"); }
+  function hide(id) { document.getElementById(id).classList.add("hide"); }
+
+  function render() {
+    document.title = "Order " + product.name + " | NahaLabs Store";
+    document.getElementById("pName").textContent = product.name;
+    document.getElementById("sName").textContent = product.name;
+    document.getElementById("sTag").textContent = product.tagline || "";
+    document.getElementById("sBullets").innerHTML = (product.bullets || [])
+      .map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("");
+    document.getElementById("sAmount").textContent = money(amount);
+    document.getElementById("sUnit").textContent = product.price && product.price.unit ? product.price.unit : "";
+    document.getElementById("sNote").textContent =
+      (product.price && product.price.rangeText ? "Listed at " + product.price.rangeText + ". " : "") +
+      "This order is for " + money(amount) + ", once off." +
+      (product.caveat ? " " + product.caveat : "");
+    hide("loading"); hide("notFound"); show("page");
+  }
+
+  fetch("/store/products.json", { headers: { Accept: "application/json" } })
+    .then(function (r) { if (!r.ok) throw new Error("load"); return r.json(); })
+    .then(function (data) {
+      var found = null;
+      (data.groups || []).forEach(function (g) {
+        (g.products || []).forEach(function (p) { if (p.slug === slug) found = p; });
+      });
+      if (!found || found.status !== "live") { hide("loading"); show("notFound"); return; }
+      product = found;
+      amount = Number(found.from || (found.price && found.price.from) || 0);
+      render();
+    })
+    .catch(function () { hide("loading"); show("notFound"); });
+
+  document.getElementById("orderForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var status = document.getElementById("oStatus");
+    var button = document.getElementById("oSubmit");
+    var name = document.getElementById("oName").value.trim();
+    var email = document.getElementById("oEmail").value.trim();
+    var phone = document.getElementById("oPhone").value.trim();
+    var note = document.getElementById("oNote").value.trim();
+    var trap = document.getElementById("oWebsite").value.trim();
+
+    function fail(message) { status.className = "status err"; status.textContent = message; }
+
+    if (!name) { fail("Your name is needed so the order has a person on it."); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail("Enter an email address the payment link can go to."); return; }
+    if (!product || !amount) { fail("The product did not load. Refresh the page and try again."); return; }
+
+    button.disabled = true;
+    button.textContent = "Sending the order…";
+    status.className = "status";
+    status.textContent = "";
+
+    fetch("/api/enquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        kind: "order",
+        name: name,
+        email: email,
+        phone: phone,
+        product: product.name,
+        productSlug: product.slug,
+        amount: amount,
+        note: note,
+        website: trap,
+        pageUrl: location.href
+      })
+    }).then(function (r) {
+      return r.json().then(function (body) { return { ok: r.ok, body: body }; });
+    }).then(function (result) {
+      if (!result.ok || !result.body.ok) {
+        throw new Error(result.body && result.body.error ? result.body.error : "The order did not go through.");
+      }
+      document.getElementById("orderForm").classList.add("hide");
+      document.getElementById("oRef").textContent = result.body.reference;
+      show("oDone");
+      document.getElementById("oDone").scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function (error) {
+      button.disabled = false;
+      button.textContent = "Place the order";
+      fail((error.message || "The order did not go through.") +
+        " You can email ai-solutions@nahalabs.co.za with the product name and your details instead.");
+    });
+  });
+})();
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order | NahaLabs Store</title>
+<meta name="description" content="Order a NahaLabs product. You get a secure payment link by email, and the files follow once payment reflects.">
+<meta name="robots" content="noindex">
+<style>
+:root{--green:#2f4a3a;--green-ink:#22382b;--gold:#c8ae82;--ink:#121614;--muted:#5d6560;--line:#dde1dd;--cream:#fbf8f1;--red:#a33b2e}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--green-ink)}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header.site{border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.brand{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--green-ink);text-decoration:none}
+.back{font-size:13px;color:var(--muted);text-decoration:none}
+main{padding:34px 0 70px}
+h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 22px;font-size:15.5px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr;gap:24px}}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.summary .name{font-size:19px;font-weight:650;margin:0 0 6px}
+.summary ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+.summary li{margin-bottom:5px}
+.pay{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.pay .amount{font-size:30px;font-weight:650;letter-spacing:-.02em}
+.pay .unit{font-size:12.5px;color:var(--muted);padding-bottom:4px}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:14px 0 5px}
+input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+textarea{min-height:80px}
+button{width:100%;margin-top:18px;padding:13px 18px;border:1px solid var(--green);background:var(--green);color:#fff;border-radius:9px;font:inherit;font-size:15px;font-weight:650;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}
+.hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+.status{margin-top:14px;font-size:14px;display:none;line-height:1.5}
+.status.ok{display:block;color:var(--green-ink)}
+.status.err{display:block;color:var(--red)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 34px;font-size:14.5px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;background:var(--cream);border:1px solid var(--line);color:var(--green-ink);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ref{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:inline-block;margin:8px 0 2px;letter-spacing:.04em}
+.done h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.done p{margin:0 0 10px;font-size:15px}
+.hide{display:none!important}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:12.5px}
+footer a{color:var(--muted)}
+.trap{position:absolute;left:-5000px;top:auto;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">NahaLabs</a>
+    <a class="back" href="/store/">← All products</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div id="loading" class="lede">Loading the product…</div>
+
+    <div id="page" class="hide">
+      <h1>Order <span id="pName">this product</span></h1>
+      <p class="lede">Fill in your details and the order goes to NahaLabs with a reference. You get a secure payment link by email, and the files follow once the payment reflects.</p>
+
+      <div class="grid">
+        <div>
+          <div class="card">
+            <h2>Your details</h2>
+            <form id="orderForm" novalidate>
+              <label for="oName">Your name</label>
+              <input id="oName" name="name" autocomplete="name" required placeholder="First name and surname">
+
+              <label for="oEmail">Email for the payment link and the files</label>
+              <input id="oEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.co.za">
+              <div class="hint">Use the address you actually read. The payment link and the delivery both go there.</div>
+
+              <label for="oPhone">WhatsApp number (optional)</label>
+              <input id="oPhone" name="phone" autocomplete="tel" placeholder="082 000 0000">
+
+              <label for="oNote">Anything we should know (optional)</label>
+              <textarea id="oNote" name="note" placeholder="e.g. buying for a business, need an invoice in the company name"></textarea>
+
+              <div class="trap" aria-hidden="true">
+                <label for="oWebsite">Leave this empty</label>
+                <input id="oWebsite" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <button id="oSubmit" type="submit">Place the order</button>
+              <div class="status" id="oStatus" role="status" aria-live="polite"></div>
+              <div class="hint">No card details are taken here. Nothing is charged on this page.</div>
+            </form>
+          </div>
+
+          <div class="card done hide" id="oDone" style="margin-top:18px">
+            <h2>Order received</h2>
+            <p>Your reference is</p>
+            <div class="ref" id="oRef">—</div>
+            <p style="margin-top:14px">Quote that reference if you need to follow up. A copy of the order has gone to NahaLabs.</p>
+            <h2 style="margin-top:20px">What happens next</h2>
+            <ol class="steps">
+              <li><strong>You get an email with a secure payment link.</strong> It comes from ai-solutions@nahalabs.co.za. During the working day that is usually within a few hours; orders placed in the evening or over a weekend are answered on the next working morning.</li>
+              <li><strong>You pay the amount on the link.</strong> It is a Yoco payment page. This page never sees your card.</li>
+              <li><strong>The files are emailed to you once the payment reflects.</strong> Usually within a few hours of payment during the working day.</li>
+            </ol>
+            <p class="hint" style="margin-top:14px">Nothing is delivered instantly: a person checks the payment and sends the files. If you have not heard by the next working day, email <a href="mailto:ai-solutions@nahalabs.co.za">ai-solutions@nahalabs.co.za</a> with your reference.</p>
+          </div>
+        </div>
+
+        <div class="card summary">
+          <h2>What you are ordering</h2>
+          <p class="name" id="sName">—</p>
+          <p class="lede" id="sTag" style="margin:0;font-size:14px"></p>
+          <ul id="sBullets"></ul>
+          <div class="pay">
+            <div>
+              <div class="amount" id="sAmount">—</div>
+              <div class="unit" id="sUnit"></div>
+            </div>
+          </div>
+          <p class="hint" id="sNote"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="notFound" class="hide">
+      <h1>That product is not on sale yet</h1>
+      <p class="lede">This page only takes orders for products that are open. <a href="/store/">See the store</a> for what is available now.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    NahaLabs · <a href="/store/">Store</a> · <a href="mailto:ai-solutions@nahalabs.co.za">ai-solutions@nahalabs.co.za</a> · Orders are confirmed by a person, not an automated checkout.
+  </div>
+</footer>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var slug = (params.get("p") || "").trim();
+  var product = null;
+  var amount = 0;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function money(n) { return "R" + Number(n).toLocaleString("en-ZA").replace(/\u00A0/g, " "); }
+
+  function show(id) { document.getElementById(id).classList.remove("hide"); }
+  function hide(id) { document.getElementById(id).classList.add("hide"); }
+
+  function render() {
+    document.title = "Order " + product.name + " | NahaLabs Store";
+    document.getElementById("pName").textContent = product.name;
+    document.getElementById("sName").textContent = product.name;
+    document.getElementById("sTag").textContent = product.tagline || "";
+    document.getElementById("sBullets").innerHTML = (product.bullets || [])
+      .map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("");
+    document.getElementById("sAmount").textContent = money(amount);
+    document.getElementById("sUnit").textContent = product.price && product.price.unit ? product.price.unit : "";
+    document.getElementById("sNote").textContent =
+      (product.price && product.price.rangeText ? "Listed at " + product.price.rangeText + ". " : "") +
+      "This order is for " + money(amount) + ", once off." +
+      (product.caveat ? " " + product.caveat : "");
+    hide("loading"); hide("notFound"); show("page");
+  }
+
+  fetch("/store/products.json", { headers: { Accept: "application/json" } })
+    .then(function (r) { if (!r.ok) throw new Error("load"); return r.json(); })
+    .then(function (data) {
+      var found = null;
+      (data.groups || []).forEach(function (g) {
+        (g.products || []).forEach(function (p) { if (p.slug === slug) found = p; });
+      });
+      if (!found || found.status !== "live") { hide("loading"); show("notFound"); return; }
+      product = found;
+      amount = Number(found.from || (found.price && found.price.from) || 0);
+      render();
+    })
+    .catch(function () { hide("loading"); show("notFound"); });
+
+  document.getElementById("orderForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var status = document.getElementById("oStatus");
+    var button = document.getElementById("oSubmit");
+    var name = document.getElementById("oName").value.trim();
+    var email = document.getElementById("oEmail").value.trim();
+    var phone = document.getElementById("oPhone").value.trim();
+    var note = document.getElementById("oNote").value.trim();
+    var trap = document.getElementById("oWebsite").value.trim();
+
+    function fail(message) { status.className = "status err"; status.textContent = message; }
+
+    if (!name) { fail("Your name is needed so the order has a person on it."); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail("Enter an email address the payment link can go to."); return; }
+    if (!product || !amount) { fail("The product did not load. Refresh the page and try again."); return; }
+
+    button.disabled = true;
+    button.textContent = "Sending the order…";
+    status.className = "status";
+    status.textContent = "";
+
+    fetch("/api/enquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        kind: "order",
+        name: name,
+        email: email,
+        phone: phone,
+        product: product.name,
+        productSlug: product.slug,
+        amount: amount,
+        note: note,
+        website: trap,
+        pageUrl: location.href
+      })
+    }).then(function (r) {
+      return r.json().then(function (body) { return { ok: r.ok, body: body }; });
+    }).then(function (result) {
+      if (!result.ok || !result.body.ok) {
+        throw new Error(result.body && result.body.error ? result.body.error : "The order did not go through.");
+      }
+      document.getElementById("orderForm").classList.add("hide");
+      document.getElementById("oRef").textContent = result.body.reference;
+      show("oDone");
+      document.getElementById("oDone").scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function (error) {
+      button.disabled = false;
+      button.textContent = "Place the order";
+      fail((error.message || "The order did not go through.") +
+        " You can email ai-solutions@nahalabs.co.za with the product name and your details instead.");
+    });
+  });
+})();
+</script>
+</body>
+</html>
