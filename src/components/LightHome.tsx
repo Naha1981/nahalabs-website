@@ -112,6 +112,25 @@ const SYSTEMS: SystemItem[] = [
   }
 ];
 
+// ClaimTrace leads the Solutions list. It is kept out of the hero film's
+// SYSTEMS array so the film keeps its existing four scenes.
+const CLAIMTRACE: SystemItem = {
+  eyebrow: 'Insurance',
+  name: 'ClaimTrace',
+  status: 'Live',
+  flow: 'Connect → Check → Recover',
+  title: 'Catch what is wrong without slowing down what is right.',
+  description:
+    'Claims evidence review for life and funeral insurers: policy, claim, beneficiary, bank-account and provider records in one place, surfacing fraud risk before payout and evidence after it. The insurer decides.',
+  image: '/assets/images/claimtrace-logo.png',
+  alt: 'ClaimTrace brand mark',
+  href: '/claimtrace',
+  cta: 'Open ClaimTrace',
+};
+
+// What the Solutions section lists, in order. ClaimTrace is first.
+const SOLUTIONS: SystemItem[] = [CLAIMTRACE, ...SYSTEMS];
+
 const SIGNALS = [
   'Website',
   'WhatsApp',
@@ -408,7 +427,7 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
           </div>
           <div className="wrap">
             <Reveal className="nh-claims-photo">
-              <img src="/assets/images/claims-review.webp" alt="A claims reviewer going through a case file outside an office building" loading="lazy" decoding="async" width="1600" height="1067" />
+              <img src="/assets/images/nahalabs-badge.png" alt="NahaLabs brand mark" loading="lazy" decoding="async" width="1200" height="1200" />
             </Reveal>
           </div>
         </section>
@@ -426,7 +445,7 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
             </div>
 
             <div className="nh-system-list">
-              {SYSTEMS.map((system, index) => (
+              {SOLUTIONS.map((system, index) => (
                 <Reveal key={system.name} as="article" id={system.name.toLowerCase()} className="nh-system-row">
                   <div className={`nh-system-image ${index % 2 ? 'nh-system-image-right' : ''}`}>
                     <img src={system.image} alt={system.alt} loading="lazy" decoding="async" width="1280" height="960" />

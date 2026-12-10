@@ -57,6 +57,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/claimtrace",
+      "destination": "/index.html"
+    },
+    {
       "source": "/railwatch",
       "destination": "/index.html"
     },
