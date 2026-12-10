@@ -214,6 +214,9 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
               ))}
               <li>
+                <a href="/store/" className={`${linkCls} block`}>Store</a>
+              </li>
+              <li>
                 <a href="/insights" className={`${linkCls} block`}>Insights</a>
               </li>
               <li>
