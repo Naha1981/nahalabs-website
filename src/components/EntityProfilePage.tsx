@@ -42,15 +42,17 @@ export const EntityProfilePage: React.FC = () => (
           </div>
 
           <div className="lg:col-span-2 rounded-xl border border-[#24262a] bg-[#0d0e10] p-6 sm:p-8">
-            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#7FA88F]">Founder</p>
+            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#7FA88F]">Co-founders</p>
             <h2 className="mt-3 text-3xl font-semibold">Thabiso Naha</h2>
-            <p className="mt-1 text-[#8f8c85]">Founder and Systems Architect</p>
+            <p className="mt-1 text-[#8f8c85]">Co-founder and Systems Architect</p>
             <p className="mt-5 max-w-3xl text-base leading-7 text-[#A5A29B]">
               Thabiso Naha builds intelligent systems for organisations that need software to produce practical actions, evidence and commercial outcomes.
             </p>
-            <ButtonLink href={FOUNDER_LINKEDIN} target="_blank" rel="noreferrer" variant="secondary">
-              Founder Profile on LinkedIn
+            <ButtonLink href={FOUNDER_LINKEDIN} target="_blank" rel="noreferrer" variant="secondary" className="mt-6">
+              Thabiso on LinkedIn
             </ButtonLink>
+            <h2 className="mt-10 text-3xl font-semibold">Bongeka Mama</h2>
+            <p className="mt-1 text-[#8f8c85]">Co-founder</p>
           </div>
         </div>
       </section>
@@ -131,7 +133,7 @@ export const getEntityProfileJsonLd = () => ({
       '@type': 'Person',
       '@id': SITE + '/about#founder',
       name: 'Thabiso Naha',
-      jobTitle: 'Founder and Systems Architect',
+      jobTitle: 'Co-founder and Systems Architect',
       url: FOUNDER_LINKEDIN,
       sameAs: [FOUNDER_LINKEDIN],
       worksFor: { '@id': SITE + '/#organization' }

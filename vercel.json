@@ -114,6 +114,11 @@
       "source": "/nutri-tummies/:path*",
       "destination": "https://nutri.nahalabs.co.za/:path*",
       "permanent": false
+    },
+    {
+      "source": "/answers/",
+      "destination": "/answers",
+      "permanent": true
     }
   ],
   "headers": [
