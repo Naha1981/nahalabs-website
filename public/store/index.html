@@ -385,14 +385,17 @@
     }
     button.disabled = true;
     button.textContent = "Saving";
-    fetch("/api/store-notify", {
+    var productName = form.getAttribute("data-name");
+    var productSlug = form.getAttribute("data-product");
+    fetch("/api/enquiries", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        product: form.getAttribute("data-product"),
-        productName: form.getAttribute("data-name"),
+        name: "Store notify",
+        company: productName,
         email: email,
         phone: phone,
+        problem: "Wants to be told when " + productName + " opens. Product: " + productSlug + ". Status on the store when submitted: in development, no payment taken.",
         website: trap,
         pageUrl: location.href
       })
@@ -404,7 +407,7 @@
       }
       form.style.display = "none";
       status.className = "form-status ok";
-      status.textContent = "You are on the list for " + form.getAttribute("data-name") +
+      status.textContent = "You are on the list for " + productName +
         ". Reference " + result.body.reference + ". You will hear from us when it opens.";
     }).catch(function (error) {
       button.disabled = false;
