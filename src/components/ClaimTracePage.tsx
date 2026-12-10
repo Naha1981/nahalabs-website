@@ -92,22 +92,38 @@ export const ClaimTracePage: React.FC = () => {
       <main>
         <section className="section border-b border-line">
           <div className="wrap">
-            <div className="max-w-4xl">
-              <p className="text-caption font-mono uppercase tracking-[0.2em] text-accent">NAHALABS / LIFE AND FUNERAL INSURANCE</p>
-              <h1 className="mt-5 text-display font-semibold tracking-tight">
-                Catch what is wrong without slowing down what is right.
-              </h1>
-              <p className="mt-7 max-w-3xl text-lead text-fg-2">
-                ClaimTrace is claims intelligence and evidence support for life and funeral insurers.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="/contact" className="btn btn-primary">
-                  Request the six-month review <ArrowRight className="w-4 h-4" />
-                </a>
-                <a href={APP_URL} className="btn btn-outline">
-                  Open the live product
-                </a>
+            <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+              <div className="max-w-4xl">
+                <p className="text-caption font-mono uppercase tracking-[0.2em] text-accent">NAHALABS / LIFE AND FUNERAL INSURANCE</p>
+                <h1 className="mt-5 text-display font-semibold tracking-tight">
+                  Catch what is wrong without slowing down what is right.
+                </h1>
+                <p className="mt-7 max-w-3xl text-lead text-fg-2">
+                  ClaimTrace is claims intelligence and evidence support for life and funeral insurers.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a href="/contact" className="btn btn-primary">
+                    Request the six-month review <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <a href={APP_URL} className="btn btn-outline">
+                    Open the live product
+                  </a>
+                </div>
               </div>
+
+              <figure className="mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:max-w-none">
+                <div className="aspect-square w-full overflow-hidden rounded-full border border-line bg-[#0B0E10] shadow-[0_1px_2px_rgba(12,12,12,.06),0_28px_56px_-30px_rgba(12,12,12,.5)]">
+                  <img
+                    src="/assets/images/claimtrace-product.webp"
+                    alt="ClaimTrace mark: concentric gold contour lines inside a dark disc"
+                    width={1600}
+                    height={1600}
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </figure>
             </div>
 
             <div className="mt-14 grid md:grid-cols-4 border-y border-line">
