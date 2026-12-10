@@ -30,6 +30,7 @@ CARDS = [
     ('cargo-iq', 'NAHALABS CARGOIQ', 'Freight evidence and dispute intelligence.', 'Operational evidence, commercial rules, financial exposure.'),
     ('nutri-tummies', 'NAHALABS NUTRI TUMMIES', 'Family meal planning for SA kitchens.', 'Family meal planning for South African kitchens.'),
     ('railwatch', 'NAHALABS RAILWATCH', 'Rail operations monitoring.', 'Corridor monitoring on fictional data.'),
+    ('claimtrace', 'NAHALABS CLAIMTRACE', 'Catch what is wrong.', 'Claims intelligence and evidence support for life and funeral insurers.'),
     ('revenue-leak-audit-johannesburg', 'FREE AUDIT - JOHANNESBURG', 'Where is your website losing enquiries?', 'Free website revenue leak audit from NahaLabs.'),
 ]
 
