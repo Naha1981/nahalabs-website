@@ -6,11 +6,9 @@ import { ASSETS } from '../data/assets';
 import { ContactSection } from './ContactSection';
 import { Reveal } from './Reveal';
 import { Button, ButtonLink } from './Button';
-import { DotPattern } from './magicui/dot-pattern';
 import { Marquee } from './magicui/marquee';
-import { TextAnimate } from './magicui/text-animate';
 import { Magnetic } from './magicui/magnetic';
-import { HeroScroll } from './HeroScroll';
+import { HeroStage } from './HeroStage';
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -305,81 +303,24 @@ function SignalField() {
 }
 
 export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
-  const reduced = useReducedMotion();
-  const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const filmY = useTransform(scrollYProgress, [0, 1], [0, -44]);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, 26]);
-
   return (
     <div className="light-home">
       <main>
-        <HeroScroll onStartConversation={onStartConversation} />
-        <section id="hero" className="nh-section nh-hero" data-tone="light" ref={heroRef}>
-          <div className="nh-aurora" aria-hidden="true">
-            <span className="nh-aurora-blob nh-aurora-b1" />
-            <span className="nh-aurora-blob nh-aurora-b2" />
-            <span className="nh-aurora-blob nh-aurora-b3" />
-          </div>
-          <DotPattern className="nh-hero-dots" />
+        <HeroStage onStartConversation={onStartConversation} />
+
+        <section id="film" className="nh-section nh-filmband" data-tone="light" aria-label="Working systems in motion">
           <div className="wrap">
-            <motion.div className="nh-hero-copy" style={reduced ? undefined : { y: copyY }}>
-              <motion.p
-                className="nh-eyebrow"
-                initial={{ opacity: 0, y: reduced ? 0 : 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reduced ? 0 : 0.7, ease: EASE_OUT }}
-              >
-                Intelligent systems for revenue protection &amp; recovery
-              </motion.p>
-              <h1 className="nh-display">
-                <TextAnimate as="span" className="nh-display-line" text="We engineer systems that " delay={reduced ? 0 : 0.12} />
-                <TextAnimate as="span" className="nh-display-line nh-display-accent" text="protect and recover revenue for businesses." by="word" delay={reduced ? 0 : 0.42} stagger={0.07} />
-              </h1>
-              <motion.p
-                className="nh-hero-lede"
-                initial={{ opacity: 0, y: reduced ? 0 : 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reduced ? 0 : 0.7, delay: reduced ? 0 : 0.56, ease: EASE_OUT }}
-              >
-                NahaLabs is a revenue protection and recovery company. We find the money your business is losing and bring it back.
-              </motion.p>
-              <motion.div
-                className="nh-hero-actions"
-                initial={{ opacity: 0, y: reduced ? 0 : 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reduced ? 0 : 0.7, delay: reduced ? 0 : 0.72, ease: EASE_OUT }}
-              >
-                <Magnetic strength={4}>
-                  <Button type="button" onClick={onStartConversation}>
-                    Discuss my business problem
-                  </Button>
-                </Magnetic>
-                <Magnetic>
-                  <ButtonLink href="#systems" variant="secondary">
-                    Explore our systems <ArrowRight size={17} strokeWidth={1.5} aria-hidden="true" />
-                  </ButtonLink>
-                </Magnetic>
-              </motion.div>
-            </motion.div>
-
-            <motion.div className="nh-hero-film" style={reduced ? undefined : { y: filmY }}>
-              <motion.div
-                initial={{ opacity: 0, y: reduced ? 0 : 28, scale: reduced ? 1 : 0.985 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: reduced ? 0 : 0.9, delay: reduced ? 0 : 0.3, ease: EASE_OUT }}
-              >
-                <HeroFilm />
-              </motion.div>
-            </motion.div>
+            <div className="nh-filmband-head">
+              <p className="nh-kicker">WORKING SYSTEMS</p>
+              <p className="nh-filmband-note">
+                Five systems, each built around a specific commercial bottleneck. Production scope is agreed separately.
+              </p>
+            </div>
+            <Reveal className="nh-filmband-frame">
+              <HeroFilm />
+            </Reveal>
           </div>
-
-          <motion.div
-            className="nh-hero-signals"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: reduced ? 0 : 0.9, delay: reduced ? 0 : 1.1 }}
-          >
+          <div className="nh-filmband-signals">
             <div className="wrap nh-hero-signals-inner">
               <span className="nh-hero-signals-label">Signals we connect</span>
               <Marquee duration={38} className="nh-hero-signals-marquee">
@@ -388,7 +329,7 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
                 ))}
               </Marquee>
             </div>
-          </motion.div>
+          </div>
         </section>
 
         <IndustryChooser />
