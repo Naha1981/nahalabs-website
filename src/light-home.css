@@ -1570,3 +1570,24 @@ body {
 }
 .nh-hero .nahafilm { aspect-ratio: 1 / 1; max-height: none; width: min(100%, 560px); }
 @media (max-width: 640px) { .nh-hero .nahafilm { width: min(100%, 350px); } }
+/* Pinned engineering story */
+.nh-story-body { display: grid; grid-template-columns: 220px 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+.nh-story-rail { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; font-size: .9rem; color: var(--nh-subtle); }
+.nh-story-rail li { padding: .55rem .75rem; border-left: 2px solid var(--nh-line); transition: color .3s, border-color .3s; }
+.nh-story-rail li.is-active { color: var(--nh-text); border-color: var(--nh-green-deep); font-weight: 600; }
+.nh-story-num { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: .75rem; margin-right: .4rem; }
+.nh-story-stages { display: grid; gap: 1.25rem; }
+.nh-story-stage { padding: clamp(1.25rem, 2.5vw, 2rem); background: var(--nh-white); border: 1px solid var(--nh-line); border-radius: 12px; box-shadow: 0 1px 2px rgba(12,12,12,.04), 0 18px 40px -26px rgba(12,12,12,.18); }
+.nh-story-name { margin: 0 0 .6rem; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--nh-green-deep); }
+.nh-story-stage h3 { margin: 0 0 .6rem; font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; letter-spacing: -.02em; color: var(--nh-text); }
+.nh-story-stage p:last-child { margin: 0; color: var(--nh-muted); line-height: 1.7; }
+.nh-story-bar { display: none; }
+@media (max-width: 899px) { .nh-story-body { grid-template-columns: 1fr; } .nh-story-rail { display: none; } }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .nh-story.is-pinned { min-height: calc(100svh - 72px); }
+  .nh-story.is-pinned .nh-story-stages { display: block; position: relative; min-height: 260px; }
+  .nh-story.is-pinned .nh-story-stage { position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .45s var(--ease-out), transform .45s var(--ease-out); }
+  .nh-story.is-pinned .nh-story-stage.is-active { opacity: 1; transform: none; pointer-events: auto; }
+  .nh-story.is-pinned .nh-story-bar { display: block; height: 2px; margin-top: 2rem; background: var(--nh-line); border-radius: 2px; overflow: hidden; }
+  .nh-story.is-pinned .nh-story-bar span { display: block; height: 100%; background: linear-gradient(90deg, #355241, #C8AE82); transform-origin: 0 50%; transition: transform .45s var(--ease-out); }
+}
