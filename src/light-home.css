@@ -1501,7 +1501,7 @@ body {
 .nh-image-label { border-radius: 8px; }
 
 .nh-claims-photo { margin-top: clamp(2rem, 4vw, 3.5rem); border-radius: 12px; overflow: hidden; aspect-ratio: 2 / 1; border: 1px solid var(--nh-line); box-shadow: 0 1px 2px rgba(12,12,12,.05), 0 24px 48px -28px rgba(12,12,12,.28); }
-.nh-claims-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 45%; filter: saturate(.85) contrast(.98); }
+.nh-claims-photo img { width: 100%; height: 100%; display: block; object-fit: cover; }
 @media (max-width: 640px) { .nh-claims-photo { aspect-ratio: 4 / 3; } }
 
 /* ===== Round photos (9 Dec 2026): every photo is a circle ===== */
@@ -1537,7 +1537,6 @@ body {
   margin-inline: auto;
   border-radius: 50%;
 }
-.nh-claims-photo img { object-position: 42% 40%; }
 
 .nh-system-image {
   aspect-ratio: 1 / 1;
