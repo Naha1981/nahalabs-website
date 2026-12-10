@@ -6,7 +6,7 @@
   "product": "Revenue leak recovery",
   "datePublished": "2026-12-09",
   "cta": "See where your business loses bookings before you spend anything: nahalabs.co.za/audit",
-  "mediaAltText": "An empty salon chair at a booked time, the appointment book open beside it",
+  "mediaAltText": "Illustrative photo of a Johannesburg restaurant dining room, where no-shows cost tables.",
   "blocks": [
     {
       "type": "p",
@@ -91,5 +91,6 @@
       "url": "https://www.nahalabs.co.za/revup",
       "note": "The published RevUp price, what it does and how it starts."
     }
-  ]
+  ],
+  "heroImageUrl": "/assets/images/flavourly_system_v2_opt.webp"
 }

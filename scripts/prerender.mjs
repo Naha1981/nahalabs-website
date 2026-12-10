@@ -68,6 +68,7 @@ async function main() {
     const bankbook = await vite.ssrLoadModule('/src/components/BankbookPage.tsx');
     const smileBridge = await vite.ssrLoadModule('/src/components/SmileBridgePage.tsx');
     const revup = await vite.ssrLoadModule('/src/components/RevUpPage.tsx');
+    const claimtrace = await vite.ssrLoadModule('/src/components/ClaimTracePage.tsx');
     const press = await vite.ssrLoadModule('/src/components/PressPage.tsx');
 
     const areaType = { johannesburg: 'City', soweto: 'City', gauteng: 'AdministrativeArea', lesotho: 'Country' };
@@ -132,6 +133,13 @@ async function main() {
         description:
           "Every missed WhatsApp message is a missed sale. RevUp answers your enquiries, books the calendar and asks for Google reviews, so your small business stops losing customers after hours.",
         jsonLd: [jsonLdTag(revup.getRevUpJsonLd(), 'nahalabs-revup-jsonld')],
+      },
+      {
+        path: '/claimtrace',
+        title: 'ClaimTrace | Claims Intelligence for Life and Funeral Insurers | NahaLabs',
+        description:
+          'Claims intelligence and evidence support for life and funeral insurers: policy, claim, beneficiary, bank-account and provider records in one review, with court-ready evidence for recovery.',
+        jsonLd: [jsonLdTag(claimtrace.getClaimTraceJsonLd(), 'nahalabs-claimtrace-jsonld')],
       },
       {
         path: '/bankbook',
@@ -235,7 +243,7 @@ async function main() {
       const slug = route.path.replace(/^\//, '');
       return `${SITE}/assets/og/${slug || 'home'}.png`;
     };
-    const insightSummaries = routes.filter(route => route.bundle).map(route => ({ slug: route.bundle.slug, title: route.bundle.title, description: route.bundle.description }));
+    const insightSummaries = routes.filter(route => route.bundle).map(route => ({ slug: route.bundle.slug, title: route.bundle.title, description: route.bundle.description, heroImageUrl: route.bundle.heroImageUrl, mediaAltText: route.bundle.mediaAltText }));
     globalThis.__SSR_INSIGHTS__ = insightSummaries;
     let written = 0;
     for (const route of routes) {
@@ -266,6 +274,7 @@ async function main() {
           '/cargo-iq': 'src/components/AppFramePage.tsx', '/nutri-tummies': 'src/components/AppFramePage.tsx',
           '/railwatch': 'src/components/AppFramePage.tsx',
           '/audit': 'src/components/AuditPage.tsx', '/contact': 'src/components/ContactSection.tsx',
+          '/claimtrace': 'src/components/ClaimTracePage.tsx',
           '/insights': 'src/components/InsightArticlePage.tsx' })[route.path] ?? (route.path.startsWith('/services/') ? 'services/revenue-leak-audit-johannesburg.html' : 'src/components/InsightArticlePage.tsx');
     const lastmodFor = (route) => {
       const source = sourceFor(route);

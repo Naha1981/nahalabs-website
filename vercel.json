@@ -57,6 +57,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/claimtrace",
+      "destination": "/index.html"
+    },
+    {
       "source": "/railwatch",
       "destination": "/index.html"
     },
@@ -110,6 +114,11 @@
       "source": "/nutri-tummies/:path*",
       "destination": "https://nutri.nahalabs.co.za/:path*",
       "permanent": false
+    },
+    {
+      "source": "/answers/",
+      "destination": "/answers",
+      "permanent": true
     }
   ],
   "headers": [

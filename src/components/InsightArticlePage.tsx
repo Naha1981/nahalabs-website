@@ -102,8 +102,8 @@ export const InsightArticlePage: React.FC = () => {
   return (
     <div data-site-theme="light" data-tone="light" className="min-h-screen bg-[#F2F4F7] text-[#0B0E10]">
       <main>
-        <article className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
-          <div className="max-w-3xl">
+        <article className="max-w-5xl mx-auto px-5 sm:px-8 pt-28 pb-16 sm:py-24">
+          <div className="max-w-3xl mx-auto text-center sm:mx-0 sm:text-left">
             <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#7FA88F] mb-5">
               NahaLabs Intelligence · Intelligent Revenue & Operations
             </div>
@@ -113,7 +113,7 @@ export const InsightArticlePage: React.FC = () => {
             <p className="mt-6 text-lg sm:text-xl leading-relaxed text-[#A5A29B]">
               How fragmented operational data turns delays into financial exposure.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.16em] text-[#666]">
+            <div className="mt-8 flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#666]">
               <span>21 September 2026</span>
               <span>·</span>
               <span>South Africa</span>
@@ -122,9 +122,9 @@ export const InsightArticlePage: React.FC = () => {
             </div>
 
             {HERO_IMAGE_URL && (
-              <figure className="mt-10 overflow-hidden rounded-lg border border-[#24262a] bg-[#0d0e10]">
-                <img src={HERO_IMAGE_URL} alt={MEDIA_ALT_TEXT} className="w-full h-auto" loading="eager" />
-                <figcaption className="px-4 py-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[#666]">
+              <figure className="mt-10 mx-auto w-full max-w-[460px]">
+                <div className="overflow-hidden rounded-full border border-[#24262a] bg-[#0d0e10]"><img src={HERO_IMAGE_URL} alt={MEDIA_ALT_TEXT} className="w-full aspect-square object-cover" loading="eager" /></div>
+                <figcaption className="px-4 py-3 text-center text-[11px] font-mono uppercase tracking-[0.14em] text-[#666]">
                   NahaLabs Intelligence · Evidence → Operations → Financial consequence
                 </figcaption>
               </figure>
@@ -445,7 +445,7 @@ export const InsightArticlePage: React.FC = () => {
 
 
 export const InsightIndexPage: React.FC = () => {
-  type Summary = { slug: string; title: string; description: string };
+  type Summary = { slug: string; title: string; description: string; heroImageUrl?: string | null; mediaAltText?: string };
   const [generated, setGenerated] = useState<Summary[]>(() => {
     if (typeof window === 'undefined') return (globalThis as { __SSR_INSIGHTS__?: Summary[] }).__SSR_INSIGHTS__ ?? [];
     const data = document.getElementById('nahalabs-insights-data')?.textContent;
@@ -460,29 +460,32 @@ export const InsightIndexPage: React.FC = () => {
   return (
   <div data-site-theme="light" data-tone="light" className="min-h-screen bg-canvas text-fg">
     <main className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
-      <div className="max-w-3xl">
+      <div className="max-w-3xl mx-auto text-center sm:mx-0 sm:text-left">
         <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#7FA88F]">
           NahaLabs Intelligence
         </div>
-        <h1 className="mt-5 text-4xl sm:text-6xl leading-[1.02] font-semibold tracking-[-0.035em]">
+        <div aria-hidden="true" className="mt-4 mx-auto sm:mx-0 h-[2px] w-12 rounded-full bg-[#C8AE82]" />
+        <h1 className="mt-6 text-[2.15rem] sm:text-6xl leading-[1.06] sm:leading-[1.02] font-semibold tracking-[-0.035em] text-balance">
           Business problems worth understanding before they become software.
         </h1>
-        <p className="mt-6 text-lg sm:text-xl leading-relaxed text-[#A5A29B]">
+        <p className="mt-6 text-base sm:text-xl leading-relaxed text-[#5c655e] text-pretty">
           Evidence-led field notes on intelligent systems, revenue, operations, logistics and the places where fragmented information becomes expensive.
         </p>
       </div>
 
       <div className="mt-14 grid gap-6 max-w-4xl">
-        {generated.map(item => <a key={item.slug} href={`/insights/${item.slug}`} className="rounded-2xl border border-line bg-surface p-7">
+        {generated.map(item => <a key={item.slug} href={`/insights/${item.slug}`} className="group rounded-3xl border border-line bg-surface p-7 sm:p-9 text-center sm:text-left shadow-[0_1px_2px_rgba(12,12,12,.05),0_28px_56px_-36px_rgba(12,12,12,.35)] transition-all hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(12,12,12,.06),0_36px_64px_-34px_rgba(12,12,12,.4)]">
+          {item.heroImageUrl && <img src={item.heroImageUrl} alt={item.mediaAltText ?? ''} width={160} height={160} loading="lazy" className="mb-7 mx-auto sm:mx-0 h-40 w-40 rounded-full object-cover border border-line ring-4 ring-[#C8AE82]/30 ring-offset-4 ring-offset-surface" />}
           <h2 className="text-2xl font-semibold text-fg">{item.title}</h2>
           <p className="mt-4 text-fg-2">{item.description}</p>
-          <span className="mt-6 inline-block text-accent">Read intelligence</span>
+          <span className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#355241]/30 px-5 py-2.5 text-sm font-medium text-[#355241] transition-colors group-hover:bg-[#355241] group-hover:text-white">Read intelligence <ArrowUpRight className="w-4 h-4" /></span>
         </a>)}
         <a
           href={ARTICLE_PATH}
-          className="group rounded-2xl border border-[#24262a] bg-[#0c0d0e] p-7 sm:p-9 hover:border-[#7FA88F]/60 transition-all"
+          className="group rounded-3xl border border-[#24262a] bg-[#0c0d0e] p-7 sm:p-9 text-center sm:text-left shadow-[0_28px_56px_-36px_rgba(12,12,12,.6)] hover:border-[#C8AE82]/60 transition-all"
         >
-          <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.16em] text-[#666]">
+          <img src={HERO_IMAGE_URL} alt={MEDIA_ALT_TEXT} width={160} height={160} loading="lazy" className="mb-7 mx-auto sm:mx-0 h-40 w-40 rounded-full object-cover border border-[#24262a] ring-4 ring-[#C8AE82]/30 ring-offset-4 ring-offset-[#0c0d0e]" />
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#666]">
             <span className="text-[#7FA88F]">Intelligent Revenue & Operations</span>
             <span>·</span>
             <span>21 September 2026</span>
@@ -490,10 +493,10 @@ export const InsightIndexPage: React.FC = () => {
           <h2 className="mt-5 text-2xl sm:text-4xl font-semibold tracking-tight text-[#F3F0EA] group-hover:text-[#A9C9BA] transition-colors">
             The Hidden Cost of Fragmented Operational Information
           </h2>
-          <p className="mt-4 max-w-2xl text-sm sm:text-base leading-7 text-[#A5A29B]">
+          <p className="mt-4 max-w-2xl mx-auto sm:mx-0 text-sm sm:text-base leading-7 text-[#A5A29B]">
             South African businesses have more operational data than ever, but fragmented systems make delays, costs and disputes difficult to reconstruct.
           </p>
-          <div className="mt-6 inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#7FA88F]">
+          <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#C8AE82]/40 px-5 py-2.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#C8AE82] group-hover:bg-[#C8AE82] group-hover:text-[#0c0d0e] transition-colors">
             Read intelligence
             <ArrowUpRight className="w-3.5 h-3.5" />
           </div>

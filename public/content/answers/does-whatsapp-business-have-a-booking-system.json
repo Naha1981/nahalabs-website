@@ -6,7 +6,7 @@
   "product": "RevUp",
   "datePublished": "2026-12-09",
   "cta": "See exactly what RevUp does and what it costs on the RevUp page: nahalabs.co.za/revup",
-  "mediaAltText": "A salon owner checking her phone between clients, WhatsApp messages waiting",
+  "mediaAltText": "Illustrative photo of a Johannesburg restaurant where customers book by WhatsApp.",
   "blocks": [
     {
       "type": "p",
@@ -99,5 +99,6 @@
       "url": "https://www.nahalabs.co.za/audit",
       "note": "A free, no-login check of where your site loses enquiries before you spend anything."
     }
-  ]
+  ],
+  "heroImageUrl": "/assets/images/flavourly_system_v2_opt.webp"
 }

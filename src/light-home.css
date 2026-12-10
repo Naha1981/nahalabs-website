@@ -1501,9 +1501,75 @@ body {
 .nh-image-label { border-radius: 8px; }
 
 .nh-claims-photo { margin-top: clamp(2rem, 4vw, 3.5rem); border-radius: 12px; overflow: hidden; aspect-ratio: 2 / 1; border: 1px solid var(--nh-line); box-shadow: 0 1px 2px rgba(12,12,12,.05), 0 24px 48px -28px rgba(12,12,12,.28); }
-.nh-claims-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 45%; filter: saturate(.85) contrast(.98); }
+.nh-claims-photo img { width: 100%; height: 100%; display: block; object-fit: cover; }
 @media (max-width: 640px) { .nh-claims-photo { aspect-ratio: 4 / 3; } }
 
+/* ===== Round photos (9 Dec 2026): every photo is a circle ===== */
+.nahafilm {
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  width: 100%;
+  max-width: min(560px, 100%);
+  margin-inline: auto;
+  border-radius: 50%;
+}
+.nahafilm-topline {
+  left: 22%;
+  right: 22%;
+  top: 11%;
+  justify-content: center;
+  text-align: center;
+}
+.nahafilm-topline > span:last-child { display: none; }
+.nahafilm-bottom {
+  left: 20%;
+  right: 20%;
+  bottom: 12%;
+  justify-content: center;
+  text-align: center;
+}
+.nahafilm-flow { display: none; }
+.nahafilm-title { font-size: clamp(1.4rem, 3vw, 2.4rem); }
+
+.nh-claims-photo {
+  aspect-ratio: 1 / 1;
+  width: min(100%, 520px);
+  margin-inline: auto;
+  border-radius: 50%;
+}
+
+.nh-system-image {
+  aspect-ratio: 1 / 1;
+  width: min(100%, 440px);
+  justify-self: center;
+  border-radius: 50%;
+}
+.nh-image-label {
+  left: 50%;
+  right: auto;
+  bottom: 9%;
+  transform: translateX(-50%);
+  max-width: 78%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 999px;
+}
+@media (max-width: 640px) {
+  .nh-claims-photo { aspect-ratio: 1 / 1; width: min(100%, 340px); }
+  .nh-system-image { width: min(100%, 320px); }
+  .nahafilm { max-width: min(100%, 360px); aspect-ratio: 1 / 1; }
+  .nahafilm-title { font-size: 1.35rem; }
+}
+.nahafilm { align-self: center; height: auto; }
+@media (max-width: 640px) {
+  .nh-image-label { font-size: .58rem; letter-spacing: .04em; padding: 6px 9px; max-width: 84%; }
+}
+@media (max-width: 640px) {
+  .nh-image-label { white-space: normal; text-overflow: clip; text-align: center; line-height: 1.25; max-width: 74%; bottom: 11%; border-radius: 18px; }
+}
+.nh-hero .nahafilm { aspect-ratio: 1 / 1; max-height: none; width: min(100%, 560px); }
+@media (max-width: 640px) { .nh-hero .nahafilm { width: min(100%, 350px); } }
 /* Pinned engineering story */
 .nh-story-body { display: grid; grid-template-columns: 220px 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: clamp(1.75rem, 3vw, 2.75rem); }
 .nh-story-rail { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; font-size: .9rem; color: var(--nh-subtle); }
