@@ -1,0 +1,270 @@
+{
+  "updated": "2026-12-10",
+  "groups": [
+    {
+      "id": "saas",
+      "title": "Mini-apps and small SaaS products",
+      "intro": "Software a business pays for monthly. Built to be used on a phone, by people who are busy.",
+      "products": [
+        {
+          "slug": "township-trader-manager",
+          "name": "Township Trader Manager",
+          "status": "development",
+          "tagline": "Daily takings, stock and shop credit for spaza shops, clothing sellers and street traders.",
+          "bullets": [
+            "Daily sales and expenses",
+            "Stock tracking",
+            "Customer credit, as ordinary shop accounts",
+            "Profit calculator",
+            "Daily WhatsApp sales report"
+          ],
+          "price": { "from": 49, "to": 149, "unit": "per month", "rangeText": "R49 to R149 per month" },
+          "caveat": null,
+          "buyUrl": null
+        },
+        {
+          "slug": "contractor-quote-job-manager",
+          "name": "Contractor Quote & Job Manager",
+          "status": "development",
+          "tagline": "Quotes, job cards and payment tracking for plumbers, electricians, painters, builders and handymen.",
+          "bullets": [
+            "Generate professional quotations",
+            "Calculate labour and material costs",
+            "Job cards and customer signatures",
+            "Before-and-after photos",
+            "Payment tracking"
+          ],
+          "price": { "from": 99, "to": 249, "unit": "per month", "rangeText": "R99 to R249 per month" },
+          "caveat": null,
+          "buyUrl": null
+        },
+        {
+          "slug": "stokvel-manager",
+          "name": "Stokvel Manager",
+          "status": "development",
+          "tagline": "Contributions, loans and meeting records for South African savings groups.",
+          "bullets": [
+            "Member registration",
+            "Monthly contributions",
+            "Payment records",
+            "Loan records",
+            "Meeting minutes",
+            "WhatsApp contribution reminders"
+          ],
+          "price": { "from": 79, "to": 199, "unit": "per month, per group", "rangeText": "R79 to R199 per month, per group" },
+          "caveat": null,
+          "buyUrl": null
+        },
+        {
+          "slug": "tenderready",
+          "name": "TenderReady",
+          "status": "development",
+          "tagline": "Deadlines, documents and bid checklists for small businesses that tender.",
+          "bullets": [
+            "Tender deadline calendar",
+            "Document expiry reminders",
+            "CSD and company-document checklist",
+            "Bid preparation checklist",
+            "Tender opportunity matching",
+            "Submission progress tracker"
+          ],
+          "price": { "from": 149, "to": 399, "unit": "per month", "rangeText": "R149 to R399 per month" },
+          "caveat": "This sells the preparation and tracking tools, not access to public tenders.",
+          "buyUrl": null
+        },
+        {
+          "slug": "rentalproof",
+          "name": "RentalProof",
+          "status": "development",
+          "tagline": "Timestamped inspection evidence for landlords and tenants.",
+          "bullets": [
+            "Move-in and move-out inspections",
+            "Timestamped photographs",
+            "Property condition reports",
+            "Deposit tracking",
+            "Maintenance records",
+            "Downloadable PDF evidence packs"
+          ],
+          "price": { "from": 99, "to": 199, "unit": "per inspection", "rangeText": "R99 to R199 per inspection, or R199 per month" },
+          "caveat": null,
+          "buyUrl": null
+        },
+        {
+          "slug": "staffdesk",
+          "name": "StaffDesk",
+          "status": "development",
+          "tagline": "Leave, attendance and employee records for small employers.",
+          "bullets": [
+            "Employee records",
+            "Leave requests",
+            "Attendance",
+            "Payslip document storage",
+            "Disciplinary meeting records",
+            "Contract and document expiry alerts"
+          ],
+          "price": { "from": 99, "to": 299, "unit": "per month", "rangeText": "R99 to R299 per month" },
+          "caveat": "An administration tool. The document templates need legal review before you rely on them.",
+          "buyUrl": null
+        },
+        {
+          "slug": "complianceclock-sa",
+          "name": "ComplianceClock SA",
+          "status": "development",
+          "tagline": "One calendar for the compliance dates a small business keeps missing.",
+          "bullets": [
+            "SARS submission reminders",
+            "CIPC annual return reminders",
+            "PAYE and UIF deadlines",
+            "VAT calendar",
+            "Document storage",
+            "Reminders to your accountant"
+          ],
+          "price": { "from": 99, "to": 199, "unit": "per month", "rangeText": "R99 to R199 per month" },
+          "caveat": null,
+          "buyUrl": null
+        },
+        {
+          "slug": "solarquote-calculator",
+          "name": "SolarQuote Calculator",
+          "status": "development",
+          "tagline": "Load estimates, battery sizing and quotations for solar installers and their customers.",
+          "bullets": [
+            "Estimate household consumption",
+            "Estimate battery requirements",
+            "Compare inverter configurations",
+            "Generate customer quotations",
+            "Compare estimated system costs"
+          ],
+          "price": { "from": 149, "to": 399, "unit": "per month for installers", "rangeText": "R149 to R399 per month for installers, or R49 to R99 per consumer report" },
+          "caveat": null,
+          "buyUrl": null
+        }
+      ]
+    },
+    {
+      "id": "downloads",
+      "title": "Digital products to download",
+      "intro": "Buy once, download immediately. No subscription.",
+      "products": [
+        {
+          "slug": "small-business-financial-toolkit",
+          "name": "Small Business Financial Toolkit",
+          "status": "development",
+          "tagline": "Spreadsheets that track income, expenses, cash flow and profit.",
+          "bullets": [
+            "Income and expense tracker",
+            "Profit calculator",
+            "Cash-flow forecast",
+            "Stock calculator",
+            "Monthly financial report"
+          ],
+          "price": { "from": 99, "to": 249, "unit": "once off", "rangeText": "R99 to R249, once off" },
+          "caveat": null,
+          "buyUrl": null
+        },
+        {
+          "slug": "south-african-business-marketing-pack",
+          "name": "South African Business Marketing Pack",
+          "status": "development",
+          "tagline": "Editable designs for WhatsApp, price lists, flyers and a business profile.",
+          "bullets": [
+            "100 editable templates",
+            "WhatsApp promotional designs",
+            "Price lists",
+            "Business flyers",
+            "Customer appreciation messages",
+            "Business profile templates"
+          ],
+          "price": { "from": 99, "to": 199, "unit": "once off", "rangeText": "R99 to R199, once off" },
+          "caveat": null,
+          "buyUrl": null
+        },
+        {
+          "slug": "job-seeker-digital-pack",
+          "name": "Job Seeker Digital Pack",
+          "status": "development",
+          "tagline": "CV and cover letter templates, an interview guide and an application tracker.",
+          "bullets": [
+            "Professional CV templates",
+            "Cover letter templates",
+            "Interview preparation guide",
+            "Job application tracker",
+            "LinkedIn profile checklist",
+            "Interview practice prompts"
+          ],
+          "price": { "from": 49, "to": 149, "unit": "once off", "rangeText": "R49 to R149, once off" },
+          "caveat": null,
+          "buyUrl": null
+        },
+        {
+          "slug": "popia-business-starter-pack",
+          "name": "POPIA Business Starter Pack",
+          "status": "development",
+          "tagline": "Registers, checklists and notice templates for POPIA administration.",
+          "bullets": [
+            "Information Officer administration checklist",
+            "Information asset register",
+            "Data breach incident register",
+            "Privacy notice starting templates",
+            "Data processing checklist",
+            "Staff awareness material"
+          ],
+          "price": { "from": 299, "to": 799, "unit": "once off", "rangeText": "R299 to R799, once off" },
+          "caveat": "Templates and checklists, not legal advice. Have them reviewed before you rely on them.",
+          "buyUrl": null
+        },
+        {
+          "slug": "personal-money-management-pack",
+          "name": "Personal Money Management Pack",
+          "status": "development",
+          "tagline": "Household budget, debt and savings planners that add up on their own.",
+          "bullets": [
+            "Monthly household budget",
+            "Debt repayment tracker",
+            "Grocery budget",
+            "Savings challenge",
+            "Emergency fund calculator",
+            "Annual expense planner"
+          ],
+          "price": { "from": 49, "to": 129, "unit": "once off", "rangeText": "R49 to R129, once off" },
+          "caveat": null,
+          "buyUrl": null
+        },
+        {
+          "slug": "small-business-operations-pack",
+          "name": "Small Business Operations Pack",
+          "status": "development",
+          "tagline": "Onboarding, procedures and incident templates for a small team.",
+          "bullets": [
+            "Employee onboarding documents",
+            "Standard operating procedures",
+            "Customer complaint forms",
+            "Incident reports",
+            "Supplier registration forms",
+            "Business meeting templates"
+          ],
+          "price": { "from": 199, "to": 499, "unit": "once off", "rangeText": "R199 to R499, once off" },
+          "caveat": "The employment documents need legal review before you use them.",
+          "buyUrl": null
+        },
+        {
+          "slug": "south-african-ai-business-toolkit",
+          "name": "South African AI Business Toolkit",
+          "status": "development",
+          "tagline": "Business prompts for proposals, customer service and reporting, with a guide to using them.",
+          "bullets": [
+            "200 tested business prompts",
+            "Proposal and quotation prompts",
+            "Customer service prompts",
+            "Research workflows",
+            "Spreadsheet and reporting prompts",
+            "Implementation guides"
+          ],
+          "price": { "from": 99, "to": 299, "unit": "once off", "rangeText": "R99 to R299, once off" },
+          "caveat": null,
+          "buyUrl": null
+        }
+      ]
+    }
+  ]
+}

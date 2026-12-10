@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Store | NahaLabs</title>
+<meta name="description" content="Small software for South African businesses: monthly apps and once-off digital packs. Every product is shown with its real status, and nothing unbuilt can be bought.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.nahalabs.co.za/store">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NahaLabs">
+<meta property="og:title" content="NahaLabs Store">
+<meta property="og:description" content="Small software for South African businesses: monthly apps and once-off digital packs. Every product shows its real status.">
+<meta property="og:url" content="https://www.nahalabs.co.za/store">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#ffffff;
+    --panel:#fbfbfa;
+    --panel-2:#f6f7f5;
+    --line:#e3e6e2;
+    --line-strong:#d3d8d3;
+    --ink:#101312;
+    --muted:#5b625e;
+    --green:#355241;
+    --green-ink:#2b4235;
+    --gold:#C8AE82;
+    --gold-soft:#f7f1e4;
+    --gold-line:#e6d6b4;
+    --gold-ink:#6f5620;
+    --radius:18px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Geist",Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+  /* ---------- header ---------- */
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:var(--max);margin:0 auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+  .brand svg{width:28px;height:28px;flex:0 0 auto}
+  .brand .word{display:block;font-size:12.5px;letter-spacing:.24em;font-weight:700;line-height:1}
+  .brand .sub{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--muted);margin-top:5px;text-transform:uppercase}
+  .top-links{display:flex;align-items:center;gap:18px;font-size:13.5px;color:var(--muted)}
+  .top-links a{text-decoration:none;font-weight:500}
+  .top-links a:hover{color:var(--green)}
+  .top-links .back{display:none}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .hero{padding:54px 0 8px}
+  .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin:0 0 16px}
+  h1{font-size:clamp(32px,5.2vw,52px);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;font-weight:700;max-width:19ch}
+  .lede{font-size:17.5px;line-height:1.6;color:var(--muted);max-width:62ch;margin:0}
+
+  .notice{
+    margin:32px 0 8px;border:1px solid var(--gold-line);background:var(--gold-soft);
+    border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;
+  }
+  .notice .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:8px;flex:0 0 auto}
+  .notice p{margin:0;font-size:14.5px;line-height:1.6;color:#4a3a15}
+  .notice b{color:#3a2d0f}
+
+  section.group{padding:52px 0 6px}
+  .group-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px}
+  .group-head h2{font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin:0;font-weight:600;color:var(--green)}
+  .group-head p{margin:0;color:var(--muted);font-size:14px;max-width:56ch}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+  .card{
+    border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:22px 22px 20px;
+    display:flex;flex-direction:column;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+  }
+  .card:hover{border-color:var(--line-strong);box-shadow:0 10px 30px -22px rgba(16,19,18,.45)}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.16em;color:#9aa19c}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.02em;
+    padding:5px 10px;border-radius:999px;border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--gold-ink);
+  }
+  .chip .pip{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .chip.live{border-color:#bfd6c6;background:#eef5f0;color:var(--green-ink)}
+  .chip.live .pip{background:#3f7a56}
+  .card h3{font-size:19px;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px;font-weight:650}
+  .card h3 a{text-decoration:none}
+  .card h3 a:hover{color:var(--green)}
+  .tagline{margin:0 0 16px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+  ul.feats{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:7px}
+  ul.feats li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.45;color:#3a403c}
+  ul.feats li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:1.5px;background:var(--gold)}
+  .price{margin-top:auto;display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding-top:6px}
+  .price .from{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-bottom:7px}
+  .price .amount{font-size:30px;line-height:1;letter-spacing:-.03em;font-weight:650;font-variant-numeric:tabular-nums}
+  .price .unit{font-size:12.5px;color:var(--muted);padding-bottom:4px}
+  .range{margin:8px 0 0;font-size:12px;color:#7b827d}
+  .caveat{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:#6f5620;border-left:2px solid var(--gold);padding-left:10px}
+
+  /* ---------- forms ---------- */
+  form.notify{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  form.notify input[type=email],form.notify input[type=tel],form.notify input[type=text]{
+    flex:1 1 190px;min-width:0;padding:12px 13px;border:1px solid var(--line-strong);border-radius:11px;
+    font:inherit;font-size:14.5px;background:#fff;color:var(--ink);
+  }
+  form.notify input:focus{outline:2px solid var(--green);outline-offset:0;border-color:var(--green)}
+  form.notify button{
+    flex:0 0 auto;padding:12px 17px;border-radius:11px;border:1px solid var(--green);background:var(--green);
+    color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s ease;
+  }
+  form.notify button:hover{background:var(--green-ink)}
+  form.notify button:disabled{opacity:.6;cursor:default}
+  .form-note{margin:8px 0 0;font-size:11.5px;color:#8a918c}
+  .form-status{margin:10px 0 0;font-size:13px;line-height:1.5;display:none}
+  .form-status.ok{display:block;color:var(--green-ink)}
+  .form-status.err{display:block;color:#a33b2e}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .buy{
+    display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:13px 18px;border-radius:12px;
+    background:var(--green);color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;
+  }
+  .buy:hover{background:var(--green-ink)}
+
+  /* ---------- product page ---------- */
+  .pdp{padding:34px 0 20px;max-width:820px}
+  .pdp .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;color:var(--muted);margin-bottom:26px}
+  .pdp .back:hover{color:var(--green)}
+  .pdp h1{font-size:clamp(30px,4.4vw,44px);max-width:24ch;margin-bottom:16px}
+  .pdp .pdp-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .pdp .kind{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9aa19c}
+  .pdp .block{margin-top:34px;border-top:1px solid var(--line);padding-top:24px}
+  .pdp .block h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin:0 0 14px;font-weight:600}
+  .pdp ul.feats{gap:10px}
+  .pdp ul.feats li{font-size:15px;padding-left:20px}
+  .pdp ul.feats li::before{top:10px;width:8px}
+  .pdp .price-block{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .pdp .price-block .amount{font-size:44px}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .steps li{display:flex;gap:14px;font-size:14.5px;color:#3a403c}
+  .steps .n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--green);padding-top:3px;flex:0 0 auto}
+  .pdp form.notify{margin-top:20px;max-width:560px}
+  .pdp form.notify .row{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+  .pdp form.notify input{flex:1 1 200px}
+
+  /* ---------- footer ---------- */
+  footer.site{border-top:1px solid var(--line);margin-top:64px;background:var(--panel)}
+  .foot-in{max-width:var(--max);margin:0 auto;padding:34px 22px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;font-size:13px;color:var(--muted)}
+  .foot-in .name{font-size:12px;letter-spacing:.22em;font-weight:700;color:var(--ink);margin-bottom:8px}
+  .foot-in a{color:var(--green);text-decoration:none;font-weight:500}
+  .foot-in .legal{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:18px;font-size:12px;line-height:1.6;color:#7b827d}
+  .skeleton{color:#9aa19c;font-size:14px;padding:40px 0}
+
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}
+    .hero{padding:36px 0 4px}
+    .top-links .home{display:none}
+    .top-links .back{display:inline}
+    .foot-in{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/" aria-label="NahaLabs home">
+      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><g transform="translate(4,4) scale(0.9333)"><g transform="translate(6,6) scale(0.9)"><path d="M108.9 77.8 A52 52 0 1 1 86 15" stroke="#355241" stroke-width="13" stroke-linecap="round"/><circle cx="108.9" cy="77.8" r="9" fill="#C8AE82"/><path d="M42 86 V36" stroke="#355241" stroke-width="14" stroke-linecap="round"/><path d="M42 36 L78 86" stroke="#B89B66" stroke-width="14" stroke-linecap="round"/><path d="M78 86 V36" stroke="#355241" stroke-width="14" stroke-linecap="round"/></g></g></svg>
+      <span>
+        <span class="word">NAHALABS</span>
+        <span class="sub">Store</span>
+      </span>
+    </a>
+    <nav class="top-links">
+      <a class="back" href="#/">All products</a>
+      <a class="home" href="/">nahalabs.co.za</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="wrap" aria-live="polite">
+  <p class="skeleton">Loading the store.</p>
+</main>
+
+<footer class="site">
+  <div class="foot-in">
+    <div>
+      <div class="name">NAHALABS</div>
+      <div>A revenue recovery company using intelligent systems.</div>
+      <div style="margin-top:8px"><a href="https://www.nahalabs.co.za">nahalabs.co.za</a> &nbsp;|&nbsp; <a href="mailto:ai-solutions@nahalabs.co.za">ai-solutions@nahalabs.co.za</a></div>
+    </div>
+    <div>
+      <div style="margin-bottom:8px"><a href="/">Home</a></div>
+      <div style="margin-bottom:8px"><a href="/contact">Talk to us about a product</a></div>
+      <div><a href="#/">All products</a></div>
+    </div>
+    <div class="legal">
+      Products marked in development are not on sale and take no payment. Prices shown are the intended prices and can change before a product opens. Packs with legal or employment templates are templates, not legal advice, and should be reviewed before use. No payment is taken anywhere on this page today.
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  var DATA = null;
+  var flat = [];
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function money(n) {
+    return "R" + Number(n).toLocaleString("en-ZA");
+  }
+
+  function unitShort(unit) {
+    if (!unit) return "";
+    return unit.replace(/^per /, "/ ");
+  }
+
+  function statusChip(p) {
+    if (p.status === "live") {
+      return '<span class="chip live"><span class="pip"></span>Available now</span>';
+    }
+    return '<span class="chip"><span class="pip"></span>In development</span>';
+  }
+
+  function notifyForm(p, opts) {
+    opts = opts || {};
+    var id = "email-" + p.slug + (opts.suffix || "");
+    var phoneField = opts.wide
+      ? '<input type="tel" name="phone" placeholder="WhatsApp number (optional)" autocomplete="tel" aria-label="WhatsApp number, optional">'
+      : "";
+    return '' +
+      '<form class="notify" data-product="' + esc(p.slug) + '" data-name="' + esc(p.name) + '" novalidate>' +
+        '<div class="hp"><label for="hp-' + esc(p.slug) + (opts.suffix || "") + '">Leave this empty</label>' +
+        '<input id="hp-' + esc(p.slug) + (opts.suffix || "") + '" type="text" name="website" tabindex="-1" autocomplete="off"></div>' +
+        '<input id="' + esc(id) + '" type="email" name="email" placeholder="Your email address" autocomplete="email" required aria-label="Your email address">' +
+        phoneField +
+        '<button type="submit">Tell me when it opens</button>' +
+      '</form>' +
+      '<p class="form-status" role="status"></p>' +
+      (opts.wide
+        ? '<p class="form-note">One message when this product opens, with the final price. Nothing else, and no payment now.</p>'
+        : '');
+  }
+
+  function buyBlock(p) {
+    if (p.status !== "live" || !p.buyUrl) return "";
+    return '<a class="buy" href="' + esc(p.buyUrl) + '" rel="noopener">Buy for ' + money(p.from) + '</a>';
+  }
+
+  function priceBlock(p, big) {
+    var unit = unitShort(p.price.unit);
+    return '' +
+      '<div class="price-block price">' +
+        '<span class="from">From</span>' +
+        '<span class="amount">' + money(p.price.from) + '</span>' +
+        '<span class="unit">' + esc(unit) + '</span>' +
+      '</div>' +
+      '<p class="range">' + esc(p.price.rangeText) + '</p>';
+  }
+
+  function card(p, index) {
+    return '' +
+      '<article class="card" id="' + esc(p.slug) + '">' +
+        '<div class="card-top">' +
+          '<span class="num">' + String(index).padStart(2, "0") + '</span>' +
+          statusChip(p) +
+        '</div>' +
+        '<h3><a href="#' + esc(p.slug) + '">' + esc(p.name) + '</a></h3>' +
+        '<p class="tagline">' + esc(p.tagline) + '</p>' +
+        '<ul class="feats">' + p.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join("") + '</ul>' +
+        priceBlock(p) +
+        (p.caveat ? '<p class="caveat">' + esc(p.caveat) + '</p>' : '') +
+        (p.status === "live" ? buyBlock(p) : notifyForm(p)) +
+      '</article>';
+  }
+
+  function renderIndex() {
+    var html = '' +
+      '<div class="hero">' +
+        '<p class="eyebrow">NahaLabs store</p>' +
+        '<h1>Small software for South African businesses.</h1>' +
+        '<p class="lede">Monthly tools for businesses that need to save time or money, and packs you buy once and download. Each product below shows what it does, what it will cost, and whether it exists yet.</p>' +
+      '</div>' +
+      '<div class="notice"><span class="dot" aria-hidden="true"></span>' +
+        '<p><b>In development means not on sale.</b> These products are being built now. Nothing on this page takes payment, and a product marked in development has no buy button. Leave your email on the one you want and you will hear the moment it opens, with the final price, before you pay anything.</p>' +
+      '</div>';
+
+    var n = 0;
+    DATA.groups.forEach(function (g) {
+      html += '<section class="group" aria-labelledby="g-' + esc(g.id) + '">' +
+        '<div class="group-head"><h2 id="g-' + esc(g.id) + '">' + esc(g.title) + '</h2><p>' + esc(g.intro) + '</p></div>' +
+        '<div class="grid">';
+      g.products.forEach(function (p) {
+        n += 1;
+        html += card(p, n);
+      });
+      html += '</div></section>';
+    });
+
+    app.innerHTML = html;
+    document.title = "Store | NahaLabs";
+  }
+
+  function renderProduct(slug) {
+    var p = null, group = null;
+    DATA.groups.forEach(function (g) {
+      g.products.forEach(function (x) { if (x.slug === slug) { p = x; group = g; } });
+    });
+    if (!p) { renderIndex(); return; }
+
+    var kind = group.id === "downloads" ? "Digital download" : "Monthly software";
+    app.innerHTML = '' +
+      '<article class="pdp">' +
+        '<a class="back" href="#/">&larr; All products</a>' +
+        '<div class="pdp-meta"><span class="kind">' + esc(kind) + '</span>' + statusChip(p) + '</div>' +
+        '<h1>' + esc(p.name) + '</h1>' +
+        '<p class="lede">' + esc(p.tagline) + '</p>' +
+        '<div class="block">' +
+          '<h2>What it does</h2>' +
+          '<ul class="feats">' + p.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join("") + '</ul>' +
+        '</div>' +
+        '<div class="block">' +
+          '<h2>Price</h2>' +
+          priceBlock(p, true) +
+          (p.caveat ? '<p class="caveat">' + esc(p.caveat) + '</p>' : '') +
+        '</div>' +
+        '<div class="block">' +
+          '<h2>' + (p.status === "live" ? "Get it" : "Not on sale yet") + '</h2>' +
+          (p.status === "live"
+            ? buyBlock(p)
+            : '<ul class="steps">' +
+                '<li><span class="n">01</span><span>It is being built now. There is no buy button until it works.</span></li>' +
+                '<li><span class="n">02</span><span>Leave your email and you get one message the day it opens, with the final price.</span></li>' +
+                '<li><span class="n">03</span><span>You decide then. Nothing is reserved and nothing is charged.</span></li>' +
+              '</ul>' + notifyForm(p, { wide: true, suffix: "-pdp" })) +
+        '</div>' +
+      '</article>';
+    document.title = p.name + " | NahaLabs Store";
+  }
+
+  function route() {
+    var hash = (location.hash || "").replace(/^#\/?/, "").replace(/\/$/, "");
+    if (!hash) { renderIndex(); return; }
+    renderProduct(hash);
+  }
+
+  document.addEventListener("submit", function (event) {
+    var form = event.target.closest("form.notify");
+    if (!form) return;
+    event.preventDefault();
+    var status = form.parentNode.querySelector(".form-status");
+    var button = form.querySelector("button");
+    var data = new FormData(form);
+    var email = String(data.get("email") || "").trim();
+    var phone = String(data.get("phone") || "").trim();
+    var trap = String(data.get("website") || "").trim();
+
+    function fail(message) {
+      status.className = "form-status err";
+      status.textContent = message;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      fail("Enter a valid email address.");
+      return;
+    }
+    button.disabled = true;
+    button.textContent = "Saving";
+    fetch("/api/store-notify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: form.getAttribute("data-product"),
+        productName: form.getAttribute("data-name"),
+        email: email,
+        phone: phone,
+        website: trap,
+        pageUrl: location.href
+      })
+    }).then(function (r) {
+      return r.json().then(function (body) { return { ok: r.ok, body: body }; });
+    }).then(function (result) {
+      if (!result.ok || !result.body.ok) {
+        throw new Error(result.body && result.body.error ? result.body.error : "Something went wrong.");
+      }
+      form.style.display = "none";
+      status.className = "form-status ok";
+      status.textContent = "You are on the list for " + form.getAttribute("data-name") +
+        ". Reference " + result.body.reference + ". You will hear from us when it opens.";
+    }).catch(function (error) {
+      button.disabled = false;
+      button.textContent = "Tell me when it opens";
+      fail(error.message || "Could not save that. Please try again.");
+    });
+  });
+
+  window.addEventListener("hashchange", route);
+
+  fetch("products.json", { headers: { Accept: "application/json" } })
+    .then(function (r) {
+      if (!r.ok) throw new Error("Store data failed to load.");
+      return r.json();
+    })
+    .then(function (json) {
+      DATA = json;
+      route();
+    })
+    .catch(function () {
+      app.innerHTML = '<p class="skeleton">The store could not load. Please refresh, or email <a href="mailto:ai-solutions@nahalabs.co.za">ai-solutions@nahalabs.co.za</a>.</p>';
+    });
+})();
+</script>
+</body>
+</html>
