@@ -16,6 +16,7 @@ const LINKS = [
 
 // Separate pages (not sections of the home page).
 const PAGES = [
+  { href: '/store/', label: 'Store' },
   { href: '/insights', label: 'Insights' },
 ];
 
