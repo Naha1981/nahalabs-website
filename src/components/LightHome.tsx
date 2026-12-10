@@ -554,7 +554,7 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
                 <p>Thabiso Naha</p>
                 <p>Bongeka Mama</p>
               </div>
-              <a href="https://za.linkedin.com/in/thabiso-naha-4985316b" target="_blank" rel="noreferrer" className="nh-text-link">
+              <a href="/about" className="nh-text-link">
                 Meet the founders <ArrowUpRight size={17} strokeWidth={1.5} aria-hidden="true" />
               </a>
             </Reveal>
