@@ -445,6 +445,8 @@ export const InsightArticlePage: React.FC = () => {
 
 
 const ANSWERS: { slug: string; title: string }[] = [
+  { slug: 'what-a-website-audit-actually-checks', title: 'What a website audit actually checks' },
+  { slug: 'why-your-website-is-not-getting-enquiries', title: 'Why your website is not getting enquiries' },
   { slug: 'whatsapp-booking-system-cost-south-africa', title: 'How much does a WhatsApp booking system cost in South Africa?' },
   { slug: 'choose-whatsapp-booking-system-small-business', title: 'How to choose a WhatsApp booking system for a small business' },
   { slug: 'does-whatsapp-business-have-a-booking-system', title: 'Does WhatsApp Business have a booking system?' },
