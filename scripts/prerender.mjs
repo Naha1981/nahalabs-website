@@ -282,7 +282,12 @@ async function main() {
       const date = sourceDate || (route.bundle ?? route.answersBundle)?.datePublished || '';
       return /^\d{4}-\d{2}-\d{2}$/.test(date) ? `<lastmod>${date}</lastmod>` : '';
     };
-    const sitemapRoutes = [...routes, { path: '/services/revenue-leak-audit-johannesburg' }];
+    // Only pages with unique, indexable content belong in the sitemap. The app-shell
+    // wrappers (railwatch, cargo-iq, netpulse, nutri-tummies) render a full-screen iframe
+    // with no text of their own, and /services/revenue-leak-audit-johannesburg is a 301
+    // to /audit (vercel.json), so neither belongs here.
+    const NOT_INDEXABLE = new Set(['/railwatch', '/cargo-iq', '/netpulse', '/nutri-tummies', '/services/revenue-leak-audit-johannesburg']);
+    const sitemapRoutes = routes.filter(route => !NOT_INDEXABLE.has(route.path));
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapRoutes.map(route => `  <url><loc>${SITE}${route.path}</loc>${lastmodFor(route)}</url>`).join('\n')}\n</urlset>\n`;
     await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 
