@@ -113,15 +113,18 @@ export const ClaimTracePage: React.FC = () => {
 
               <figure className="mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:max-w-none">
                 <div className="aspect-square w-full overflow-hidden rounded-full border border-line bg-[#0B0E10] shadow-[0_1px_2px_rgba(12,12,12,.06),0_28px_56px_-30px_rgba(12,12,12,.5)]">
-                  <img
-                    src="/assets/images/claimtrace-product.webp"
-                    alt="ClaimTrace mark: concentric gold contour lines inside a dark disc"
-                    width={1600}
-                    height={1600}
-                    loading="eager"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
+                  <picture>
+                    <source media="(prefers-reduced-motion: reduce)" srcSet="/assets/images/claimtrace-square-2026-still.jpg" />
+                    <img
+                      src="/assets/images/claimtrace-square-2026.gif"
+                      alt="ClaimTrace claims processing engine: the ClaimTrace mark, a code pane typing a claims pipeline, and the CONNECT, CHECK, RECOVER flow"
+                      width={720}
+                      height={720}
+                      loading="eager"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                  </picture>
                 </div>
               </figure>
             </div>
