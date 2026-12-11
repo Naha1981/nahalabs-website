@@ -837,3 +837,15 @@ html, body {
 /* END PUBLIC LIGHT THEME COMPATIBILITY */
 
 /* Lenis smooth scrolling */
+
+/* Answers hero: gentle drift, only when motion is welcome */
+@media (prefers-reduced-motion: no-preference) {
+  .answers-hero img {
+    animation: heroDrift 26s ease-in-out infinite alternate;
+    transform-origin: 60% 40%;
+  }
+  @keyframes heroDrift {
+    from { transform: scale(1.0) translate3d(0, 0, 0); }
+    to   { transform: scale(1.07) translate3d(-1.2%, -0.9%, 0); }
+  }
+}
