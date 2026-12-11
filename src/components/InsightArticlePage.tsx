@@ -444,6 +444,14 @@ export const InsightArticlePage: React.FC = () => {
 };
 
 
+const ANSWERS: { slug: string; title: string }[] = [
+  { slug: 'whatsapp-booking-system-cost-south-africa', title: 'How much does a WhatsApp booking system cost in South Africa?' },
+  { slug: 'choose-whatsapp-booking-system-small-business', title: 'How to choose a WhatsApp booking system for a small business' },
+  { slug: 'does-whatsapp-business-have-a-booking-system', title: 'Does WhatsApp Business have a booking system?' },
+  { slug: 'should-your-business-charge-a-no-show-fee', title: 'Should your business charge a no-show fee?' },
+  { slug: 'why-is-my-business-not-showing-on-google-maps', title: 'Why is my business not showing on Google Maps?' },
+];
+
 export const InsightIndexPage: React.FC = () => {
   type Summary = { slug: string; title: string; description: string; heroImageUrl?: string | null; mediaAltText?: string };
   const [generated, setGenerated] = useState<Summary[]>(() => {
@@ -502,6 +510,23 @@ export const InsightIndexPage: React.FC = () => {
           </div>
         </a>
       </div>
+
+      <section className="mt-16 max-w-4xl" aria-labelledby="answers-heading">
+        <h2 id="answers-heading" className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#7FA88F]">Answers</h2>
+        <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#5c655e]">
+          Straight answers to the questions small business owners ask us most.
+        </p>
+        <ul className="mt-7 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
+          {ANSWERS.map(item => (
+            <li key={item.slug}>
+              <a href={`/answers/${item.slug}`} className="group flex items-center justify-between gap-4 px-6 py-5 transition-colors hover:bg-[#f4f6f4]">
+                <span className="text-fg">{item.title}</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#355241]" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
 
 
