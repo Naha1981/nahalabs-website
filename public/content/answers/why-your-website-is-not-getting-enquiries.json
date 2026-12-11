@@ -1,0 +1,129 @@
+{
+  "slug": "why-your-website-is-not-getting-enquiries",
+  "title": "Why your website is not getting enquiries",
+  "description": "If the site gets visitors but few enquiries, the leak is usually one of five things. Here is how to check each one on your own page in about ten minutes, without any tools.",
+  "category": "Buyer Questions",
+  "product": "Revenue leak recovery",
+  "datePublished": "2026-12-11",
+  "cta": "Check your own page against all of it in one free scan: nahalabs.co.za/audit",
+  "mediaAltText": "Illustrative photograph of a Johannesburg business used beside an article on why a website does not get enquiries.",
+  "heroImageUrl": "/assets/images/nahalabs_hero_opt.webp",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Visitors without enquiries usually means one of five things is wrong, and four of them are visible from outside the business. You can check all five yourself in about ten minutes, on a phone, without installing anything."
+    },
+    {
+      "type": "h2",
+      "text": "1. There is no obvious next step"
+    },
+    {
+      "type": "p",
+      "text": "Open your home page on a phone and count the actions available in the first screen. If the answer is a menu and nothing else, a visitor who is already interested has to work out what to do. Most do not work it out; they go back and open the next business."
+    },
+    {
+      "type": "p",
+      "text": "How to check it: hand the phone to someone who does not know your business and ask them what they would do next. If they hesitate, the page is the problem, not the visitor."
+    },
+    {
+      "type": "h2",
+      "text": "2. The only way to make contact is a form"
+    },
+    {
+      "type": "p",
+      "text": "A form is a commitment. It asks for a name, an email, sometimes a company and a budget, before the business has given anything back. A WhatsApp link or a phone number asks for far less, and a customer who is deciding between three businesses will use whichever is easier."
+    },
+    {
+      "type": "p",
+      "text": "How to check it: look for a WhatsApp or call link that is visible without scrolling. If the number is only in the footer, or only inside a contact page, most visitors will never see it."
+    },
+    {
+      "type": "h2",
+      "text": "3. There is nothing to believe yet"
+    },
+    {
+      "type": "p",
+      "text": "A first-time visitor is being asked to trust a business they have never dealt with. Reviews, named testimonials, a case study or a specific number of jobs completed all do that work. If the only proof on the page is a sentence about being passionate, there is nothing to hold on to."
+    },
+    {
+      "type": "p",
+      "text": "How to check it: scroll to the point where you ask for the enquiry. Is there evidence within a screen of it? Proof in a footer, or on a separate testimonials page nobody opens, does not count."
+    },
+    {
+      "type": "h2",
+      "text": "4. The page is slow or awkward on a phone"
+    },
+    {
+      "type": "p",
+      "text": "A visitor on a phone, often on mobile data, meets every one of these problems at once. A page that shifts while loading, or takes several seconds before anything readable appears, loses people before they see the offer. A missing mobile viewport declaration makes a desktop page shrink to unreadable on a phone."
+    },
+    {
+      "type": "p",
+      "text": "How to check it: open the site on a phone on mobile data, not office wifi, and time how long until you can read the headline and tap the button."
+    },
+    {
+      "type": "h2",
+      "text": "5. The page answers a question nobody asked"
+    },
+    {
+      "type": "p",
+      "text": "A page that opens with the company's history, its technology or its values is answering a question the visitor has not asked yet. They arrived with a problem and want to know, in the first two lines, whether this business handles it."
+    },
+    {
+      "type": "p",
+      "text": "How to check it: read only your headline and the sentence under it. Do they name the problem and the customer? If they describe the company instead, rewrite them before touching anything else."
+    },
+    {
+      "type": "h2",
+      "text": "What none of this explains"
+    },
+    {
+      "type": "p",
+      "text": "All five are leaks on the page itself. They do not explain a business that gets no visitors at all, because that is a different problem: search engines have to be able to crawl the site, and other pages have to point to it. They also do not fix enquiries that arrive and are never answered, which is usually a bigger loss than anything on the website."
+    },
+    {
+      "type": "h2",
+      "text": "What to fix first"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Put one clear action in the first screen, and repeat it where the decision happens.",
+        "Add a WhatsApp link and a phone number that are visible without scrolling.",
+        "Move proof to the point where you ask for the enquiry.",
+        "Fix the phone experience before adding more traffic.",
+        "Rewrite the headline so it names the problem and the customer."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "If you want the five checks done in one pass, the free leak audit reads a public page and reports which of these are present, missing or broken, with the fix order. It takes one address and returns a report in the browser."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I know whether the problem is traffic or conversion?",
+      "a": "Compare visits with enquiries. If visits are steady and enquiries are rare, the page is losing people who already arrived, which is the cheaper problem to fix. If visits are close to zero, the problem is that nobody is being sent to the site at all."
+    },
+    {
+      "q": "Is a WhatsApp button better than a contact form?",
+      "a": "They do different jobs. A WhatsApp link is the lowest-friction way to start a conversation and suits a customer who wants a quick answer. A form is better for anything that needs details up front, such as a quote with specifications. Most small businesses benefit from both."
+    },
+    {
+      "q": "Do I need to pay someone to find these problems?",
+      "a": "No. The five checks above are free and take about ten minutes on a phone. A paid review is worth it when you want the fixes made, not when you want the list."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Free Revenue Leak Audit",
+      "url": "https://www.nahalabs.co.za/audit",
+      "note": "The free scan that checks these five on a public page."
+    },
+    {
+      "title": "RevUp: WhatsApp receptionist for small businesses",
+      "url": "https://www.nahalabs.co.za/revup",
+      "note": "How the WhatsApp path works when it is built into the business, not just linked."
+    }
+  ]
+}
