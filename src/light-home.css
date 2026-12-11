@@ -1601,3 +1601,7 @@ body {
   .nh-system-description { margin-left: auto; margin-right: auto; }
   .nh-system-copy .nh-text-link { margin-left: auto; margin-right: auto; }
 }
+
+/* ClaimTrace's artwork carries the product name, so the heading below it is
+   hidden (kept for screen readers). Balance the gap the heading left behind. */
+.nh-system-copy-selflabelled .nh-system-title { margin-top: 26px; }

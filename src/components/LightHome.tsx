@@ -457,12 +457,14 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
                     </picture>
                     {!system.selfLabelled && <div className="nh-image-label">{system.flow}</div>}
                   </div>
-                  <div className="nh-system-copy">
+                  <div className={`nh-system-copy${system.selfLabelled ? ' nh-system-copy-selflabelled' : ''}`}>
                     <div className="nh-system-meta">
                       <span>{system.eyebrow}</span>
                       {system.status && <span className="product-status">{system.status}</span>}
                     </div>
-                    <h3>{system.name}</h3>
+                    {/* The artwork already carries the name, so it is kept for screen
+                        readers only instead of being printed twice on the card. */}
+                    <h3 className={system.selfLabelled ? 'sr-only' : undefined}>{system.name}</h3>
                     <p className="nh-system-title">{system.title}</p>
                     <p className="nh-system-description">{system.description}</p>
                     <a href={system.href ?? (system.name === 'RevUp' ? '/revup' : '#contact')} className="nh-text-link">
