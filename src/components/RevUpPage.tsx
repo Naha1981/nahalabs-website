@@ -10,6 +10,13 @@ const TITLE = 'RevUp | WhatsApp Receptionist for Small Businesses | NahaLabs';
 const DESCRIPTION =
   "Every missed WhatsApp message is a missed sale. RevUp, built by NahaLabs in Johannesburg, answers your enquiries, books the calendar and asks for Google reviews, so your small business stops losing customers after hours.";
 
+const QUESTIONS = [
+  { slug: 'does-whatsapp-business-have-a-booking-system', title: 'Does WhatsApp Business have a booking system?' },
+  { slug: 'choose-whatsapp-booking-system-small-business', title: 'How to choose a WhatsApp booking system for a small business' },
+  { slug: 'whatsapp-booking-system-cost-south-africa', title: 'How much does a WhatsApp booking system cost in South Africa?' },
+  { slug: 'should-your-business-charge-a-no-show-fee', title: 'Should your business charge a no-show fee?' },
+];
+
 const capabilities = [
   ['WhatsApp receptionist', 'Handle customer enquiries on your business WhatsApp and hand over when a person should step in.'],
   ['Calendar bookings', 'Keep booking requests and calendar availability together. A held booking is labelled honestly, not presented as confirmed.'],
@@ -255,6 +262,23 @@ export const RevUpPage: React.FC = () => {
                 </a>
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className="section border-b border-line">
+          <div className="wrap">
+            <p className="text-caption font-mono uppercase tracking-[0.2em] text-accent">COMMON QUESTIONS</p>
+            <h2 className="mt-3 text-h1 font-semibold">Answered in full, without a sales call.</h2>
+            <ul className="mt-8 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+              {QUESTIONS.map(item => (
+                <li key={item.slug} className="bg-surface">
+                  <a href={`/answers/${item.slug}`} className="flex items-start justify-between gap-4 p-6 text-body transition-colors hover:bg-canvas">
+                    <span>{item.title}</span>
+                    <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-accent" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
