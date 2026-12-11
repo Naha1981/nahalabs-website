@@ -20,6 +20,7 @@ export type Bundle = {
   blocks: Block[];
   sources: { title: string; url: string; note: string }[];
   heroImageUrl?: string | null;
+  heroImageCredit?: string | null;
   videoUrl?: string | null;
 };
 
@@ -94,11 +95,18 @@ export const GeneratedInsightPage: React.FC<{ slug: string; initialBundle?: Bund
         </div>
 
         {heroImageUrl && (
-          <img
-            src={heroImageUrl}
-            alt={bundle.mediaAltText}
-            className="mt-12 w-full max-w-[460px] mx-auto aspect-square object-cover rounded-full border border-[#24262a]"
-          />
+          <div className="mt-12 w-full max-w-[460px] mx-auto">
+            <div className="answers-hero aspect-square rounded-full border border-[#24262a] overflow-hidden">
+              <img
+                src={heroImageUrl}
+                alt={bundle.mediaAltText}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            {bundle.heroImageCredit && (
+              <p className="mt-3 text-center text-[11px] leading-relaxed text-[#8d8982]">{bundle.heroImageCredit}</p>
+            )}
+          </div>
         )}
 
         <div className="mt-12 max-w-3xl space-y-9 text-[17px] sm:text-[18px] leading-[1.85] text-[#28322c]">
