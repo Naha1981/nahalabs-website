@@ -96,7 +96,7 @@ export const GeneratedInsightPage: React.FC<{ slug: string; initialBundle?: Bund
 
         {heroImageUrl && (
           <div className="mt-12 w-full max-w-[460px] mx-auto">
-            <div className="answers-hero aspect-square rounded-full border border-[#24262a] overflow-hidden">
+            <div className="answers-hero aspect-[16/9] rounded-3xl border border-[#24262a] overflow-hidden">
               <img
                 src={heroImageUrl}
                 alt={bundle.mediaAltText}
