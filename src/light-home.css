@@ -1591,3 +1591,13 @@ body {
   .nh-story.is-pinned .nh-story-bar { display: block; height: 2px; margin-top: 2rem; background: var(--nh-line); border-radius: 2px; overflow: hidden; }
   .nh-story.is-pinned .nh-story-bar span { display: block; height: 100%; background: linear-gradient(90deg, #355241, #C8AE82); transform-origin: 0 50%; transition: transform .45s var(--ease-out); }
 }
+/* ===== Mobile cards (11 Dec 2026): centred text under the circle =====
+   On a stacked card the copy sits centred under the product circle so the
+   card reads as one centred block from image to link. Desktop is unchanged. */
+@media (max-width: 900px) {
+  .nh-system-copy { text-align: center; }
+  .nh-system-meta { justify-content: center; gap: 10px 14px; }
+  .nh-system-title,
+  .nh-system-description { margin-left: auto; margin-right: auto; }
+  .nh-system-copy .nh-text-link { margin-left: auto; margin-right: auto; }
+}
