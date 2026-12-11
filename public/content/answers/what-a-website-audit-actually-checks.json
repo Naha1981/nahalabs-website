@@ -1,0 +1,145 @@
+{
+  "slug": "what-a-website-audit-actually-checks",
+  "title": "What a website audit actually checks",
+  "description": "A website audit is only useful if you know what it tested. Here is exactly what the free NahaLabs leak audit reads on a page, why each check costs enquiries, and what it does not look at.",
+  "category": "Buyer Questions",
+  "product": "Revenue leak audit",
+  "datePublished": "2026-12-11",
+  "cta": "Run the free audit on your own page, no login and no card: nahalabs.co.za/audit",
+  "mediaAltText": "Illustrative Johannesburg business photograph used beside an article on what a website audit checks.",
+  "heroImageUrl": "/assets/images/enterprise_jhb_v2_opt.webp",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Most website audits arrive as a number out of a hundred with no explanation of what was tested. That is hard to act on when you have to decide what to fix first, and impossible to check. This page lists exactly what the free NahaLabs leak audit reads on a page, why each item matters, and what the audit does not look at."
+    },
+    {
+      "type": "h2",
+      "text": "What it reads"
+    },
+    {
+      "type": "p",
+      "text": "The audit fetches one public page: the address you enter. It follows up to three redirects, allows the server twelve seconds to answer, and stops if the page is larger than 1.5 MB. Everything below comes from that single response, plus one request each for robots.txt and sitemap.xml on the same domain. No login, no account, nothing installed."
+    },
+    {
+      "type": "h2",
+      "text": "1. The enquiry path"
+    },
+    {
+      "type": "p",
+      "text": "This is the part that decides whether a visitor can become a customer, so it carries the most weight."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "A primary call to action. The audit reads every button and link label and looks for an action word: book, quote, enquire, contact, call, WhatsApp, get started, request, schedule, appointment, reserve, consult or order. If none appear, it reports that there is no obvious next step.",
+        "A contact path. It looks for a tel: link, a mailto: link, a form, a phone number or email in the page text, or a WhatsApp link. A page with an offer and no way to reach the business is the most expensive version of this problem.",
+        "A WhatsApp path. It checks specifically for a WhatsApp or wa.me link, because a chat window removes more steps than a form does.",
+        "A booking or enquiry mechanism. It looks for a form element or a booking provider link (Calendly, Acuity, Setmore, Booksy, Fresha, SimplyBook and similar).",
+        "The length of the first form. If the first form asks for more than six fields, it is flagged. Every extra field is a place where a willing visitor stops."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The cost is straightforward. A visitor who has to hunt for the way to enquire usually does not hunt. They go back to the search result and open the next business, and that business answers first."
+    },
+    {
+      "type": "h2",
+      "text": "2. The evidence beside the decision"
+    },
+    {
+      "type": "p",
+      "text": "The audit looks for proof near the point where someone decides: the words testimonial, review or case study, review structured data, or a quantified claim such as a number followed by clients, customers, projects, reviews or years. If it finds none, it says so. A visitor who has never heard of the business needs a reason to believe it before they hand over a phone number."
+    },
+    {
+      "type": "h2",
+      "text": "3. What a search result lands on"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "A title tag, flagged if it is missing or if it falls outside roughly 25 to 65 characters, because that is the label a search result and a browser tab show.",
+        "A meta description, which is the sentence under the link in a search result.",
+        "One clear H1. No H1 is a high-severity finding; several H1s is a low one, because competing headlines blur what the page is about.",
+        "A canonical link, which states the preferred address of the page.",
+        "Open Graph title and description, which decide how the page looks when someone shares it in a message.",
+        "A local signal: local business structured data, a postal address or service area, or a recognisable South African place name. Without one, a local customer cannot quickly tell whether the business serves them.",
+        "robots.txt and sitemap.xml, which are part of a clean technical base for search engines."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "4. Speed and mobile friction"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "A mobile viewport declaration, which tells a phone how to scale the page. Without it a phone visitor may get a desktop page shrunk to fit.",
+        "Alt text coverage, flagged when at least half the images, with a minimum of three, have no description.",
+        "An unusually large HTML payload, flagged above roughly three quarters of the audit's size limit.",
+        "A first response slower than four seconds, measured from the audit server.",
+        "A page whose raw HTML holds fewer than 180 words while loading ten or more scripts, which usually means the content only appears after JavaScript runs. That affects search engines, link previews and anyone on a weak connection."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "How the score is built"
+    },
+    {
+      "type": "p",
+      "text": "Every finding carries a weight. A missing primary call to action, or a page with no enquiry path at all, weighs 18 points each. A missing WhatsApp path, booking path or proof, or a first form over six fields, weighs 8 to 10. Small technical items weigh 2 to 3. The weights are added, capped, and subtracted from 100, with a floor of 18. The result is a measure of visible friction between a visitor and an enquiry. It is not a search ranking score and it is not a revenue figure."
+    },
+    {
+      "type": "h2",
+      "text": "What it does not check"
+    },
+    {
+      "type": "p",
+      "text": "It does not log in, so it cannot see a checkout, a booking flow behind an account, or what happens after a form is submitted. It does not test whether enquiries are answered, whether quotes are followed up, or whether invoices are paid, and those are usually where more money leaves than anywhere on the website. It reads one page, not the whole site. And it will not tell you what a lost enquiry is worth in rand, because that depends on your prices and your close rate, which only you know."
+    },
+    {
+      "type": "h2",
+      "text": "What to do with the result"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Fix the enquiry path first. A call to action, a working WhatsApp link and a short form, in that order.",
+        "Add proof next, placed beside the action rather than in a footer.",
+        "Then the search-facing items: title, description, one H1, canonical, local signal.",
+        "Then speed and mobile. These matter, but they cost more to fix and they come after a visitor has a way to enquire.",
+        "Re-run the audit after the changes. The point is to watch specific findings disappear, not to chase the number."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the website audit really free?",
+      "a": "Yes. One public page is scanned, with no login, no account and no card. The report is returned in the browser."
+    },
+    {
+      "q": "Does a high audit score mean my website will rank on Google?",
+      "a": "No. The audit measures conversion friction on a page: whether a visitor can enquire, whether there is proof beside the decision, and whether the page is readable on a phone. Search ranking depends on other things, including what other pages link to your site and whether Google has crawled it at all."
+    },
+    {
+      "q": "Can I run the audit on a competitor's website?",
+      "a": "Yes. It only reads a public page, so the same report works on any address. Comparing your page with the business you lose enquiries to is one of the more useful ways to use it."
+    },
+    {
+      "q": "Why was my page title flagged?",
+      "a": "The audit flags a title that is missing, or that falls outside roughly 25 to 65 characters. Short titles waste the label a search result shows; long ones get cut off."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Free Revenue Leak Audit",
+      "url": "https://www.nahalabs.co.za/audit",
+      "note": "The audit described here, free and without a login."
+    },
+    {
+      "title": "RevUp: WhatsApp receptionist for small businesses",
+      "url": "https://www.nahalabs.co.za/revup",
+      "note": "What the WhatsApp path looks like when it is built rather than bolted on."
+    }
+  ]
+}
