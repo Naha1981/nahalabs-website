@@ -1,0 +1,135 @@
+{
+  "slug": "how-to-follow-up-on-a-quote",
+  "title": "How to follow up on a quote without annoying the customer",
+  "description": "A quote that is sent and never chased is a decision the customer makes without you in the room. Here is the follow-up sequence a small business can run by hand, what to write at each step, and when to stop.",
+  "category": "Buyer Questions",
+  "product": "Revenue leak recovery",
+  "datePublished": "2026-12-11",
+  "cta": "If you want to check the step before this one, the free leak audit reads your public page and shows where enquiries stop: nahalabs.co.za/audit",
+  "mediaAltText": "Illustrative Johannesburg business photograph used beside an article on following up a quote.",
+  "heroImageUrl": "/assets/images/enterprise_jhb_v2_opt.webp",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A quote goes out and then nothing happens. From the business side it looks like a decision the customer is still making. From the customer side it is often something duller: the email arrived on a busy day, it is sitting under three others, and nobody has looked at it since."
+    },
+    {
+      "type": "p",
+      "text": "Following up is not pestering. It is the difference between a decision the customer makes with you in the room and one they make without you. What follows is a sequence a business owner can run by hand, with no software, in about ten minutes per quote."
+    },
+    {
+      "type": "h2",
+      "text": "Why quotes go quiet"
+    },
+    {
+      "type": "p",
+      "text": "It is rarely just price. The quote landed at a bad moment. It was forwarded to someone else who never opened it. It arrived as a PDF with no explanation, so the customer is not sure what they are agreeing to. Or the customer is comparing three quotes and none of them are written the same way, so the comparison is harder than the decision."
+    },
+    {
+      "type": "p",
+      "text": "You cannot fix all of that from outside. What you can do is stay present long enough for the customer to make the decision properly."
+    },
+    {
+      "type": "h2",
+      "text": "The sequence: five touches over about two weeks"
+    },
+    {
+      "type": "p",
+      "text": "Each touch has one job. None of them is a reminder that you exist."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Same day, confirm it arrived. One line: the quote is attached, here is the total, tell me if anything is missing. You are checking the basics, not asking for a decision.",
+        "Day two or three, add something useful. A photo of similar work, a spec sheet, an answer to the question they asked on the call. This touch carries information, which is why it does not read as a chase.",
+        "Day seven, ask a direct question with a decision in it: does this work as it stands, or should I adjust the scope? A yes-or-no question gets an answer far more often than a reminder.",
+        "Day fourteen, close it politely. Tell them you will mark it closed unless they want it held open. This gives the customer permission to say no, which is usually what the silence was protecting.",
+        "After that, one line when their moment would arrive: the season, the project start, the renewal date. Then stop."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "What to write"
+    },
+    {
+      "type": "p",
+      "text": "Short, plain, one question, in the same email thread as the quote. A subject line that says what the message is about beats a reply that reuses the old one. Do not open with an apology and do not write the words just following up, because those words tell the customer the message has no content."
+    },
+    {
+      "type": "p",
+      "text": "Instead of: just following up on the quote below, try: the quote is still open on my side. Does the scope work, or should I trim it to fit your budget? The second version asks something the customer can answer in one line."
+    },
+    {
+      "type": "h2",
+      "text": "What makes a follow-up work"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Every touch carries a reason. Information, an option, a deadline, or a decision. A message with no reason is a message the customer can ignore without guilt.",
+        "One channel at a time. Chasing the same quote by email, then WhatsApp, then a phone call in the same day reads as pressure, and it makes the business look like it needs the work.",
+        "A named person and a direct number. People answer people, not quote forms.",
+        "A stated next step on both sides. If they say yes, what happens, and how soon. If they say no, what happens to the quote.",
+        "A record of what was sent and when. This is where a simple note in the customer file is worth more than memory, because at week three nobody remembers which quote version went out."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "What not to do"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Do not lead with a discount. If the first follow-up is a lower price, the customer learns that waiting makes the price fall, and every future quote starts there.",
+        "Do not send a long email explaining how much you want the job. It puts the customer in the position of managing your feelings.",
+        "Do not send a quote with no context and then chase it. The chase cannot fix a document that did not explain itself.",
+        "Do not chase a quote that was never a real opportunity. If the customer told you the budget and the quote is far above it, the next message should be about scope, not timing."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "If they say no"
+    },
+    {
+      "type": "p",
+      "text": "Ask one question: what would have changed it? Price, timing, scope, or the business itself. The answer is worth more than the quote was, because it tells you what to change before the next one. Write it down against the customer and the quote, and use it."
+    },
+    {
+      "type": "h2",
+      "text": "When to stop"
+    },
+    {
+      "type": "p",
+      "text": "After the polite close, stop. A quote that is marked closed can be reopened by the customer, and a business that stops chasing is not the same as a business that gave up. If the same customer asks for a new quote in three months, the closed note in the file is the reason you can pick the conversation up properly."
+    },
+    {
+      "type": "p",
+      "text": "One more thing worth checking: a follow-up only helps if the enquiry reached you in the first place. If enquiries arrive on a website that gives people no clear way to ask, the quote stage never happens. The free leak audit reads a public page and reports where that path breaks, which is the step before any of this."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many times should I follow up on a quote?",
+      "a": "Four times over about two weeks, then one line at the point the customer's moment would arrive. After that, mark it closed. Beyond that the messages stop carrying information and start costing you the relationship."
+    },
+    {
+      "q": "Should I follow up by email or WhatsApp?",
+      "a": "Use the channel the customer used to ask. If they enquired by WhatsApp, follow up there; if they asked by email, keep it in the same thread. Switching channels mid-conversation feels like pressure."
+    },
+    {
+      "q": "Is it pushy to ask for a decision?",
+      "a": "No, as long as the question gives the customer a real choice. Does this work, or should I change the scope, is easier to answer than a reminder that the quote is still waiting."
+    },
+    {
+      "q": "What if the customer says the price is too high?",
+      "a": "Ask what part of the scope they would drop rather than what discount they want. That turns a price argument into a scope conversation, and it tells you whether the price or the offer was the problem."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Free Revenue Leak Audit",
+      "url": "https://www.nahalabs.co.za/audit",
+      "note": "The free check of whether a public page gives people a clear way to enquire in the first place."
+    }
+  ]
+}
