@@ -47,7 +47,7 @@ interface HomeProps {
 
 interface SystemItem {
   eyebrow: string; name: string; status: string; flow: string; title: string; description: string;
-  image: string; alt: string; href?: string; cta?: string;
+  image: string; still?: string; selfLabelled?: boolean; alt: string; href?: string; cta?: string;
 }
 
 const SYSTEMS: SystemItem[] = [
@@ -123,8 +123,10 @@ const CLAIMTRACE: SystemItem = {
   title: 'Catch what is wrong without slowing down what is right.',
   description:
     'Claims evidence review for life and funeral insurers: policy, claim, beneficiary, bank-account and provider records in one place, surfacing fraud risk before payout and evidence after it. The insurer decides.',
-  image: '/assets/images/claimtrace-logo.png',
-  alt: 'ClaimTrace brand mark',
+  image: '/assets/images/claimtrace-square-2026.gif',
+  still: '/assets/images/claimtrace-square-2026-still.jpg',
+  selfLabelled: true,
+  alt: 'ClaimTrace claims processing engine: the ClaimTrace mark, a code pane typing a claims pipeline, and the CONNECT, CHECK, RECOVER flow',
   href: '/claimtrace',
   cta: 'Open ClaimTrace',
 };
@@ -449,8 +451,11 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
               {SOLUTIONS.map((system, index) => (
                 <Reveal key={system.name} as="article" id={system.name.toLowerCase()} className="nh-system-row">
                   <div className={`nh-system-image ${index % 2 ? 'nh-system-image-right' : ''}`}>
-                    <img src={system.image} alt={system.alt} loading="lazy" decoding="async" width="1280" height="960" />
-                    <div className="nh-image-label">{system.flow}</div>
+                    <picture>
+                      {system.still && <source media="(prefers-reduced-motion: reduce)" srcSet={system.still} />}
+                      <img src={system.image} alt={system.alt} loading="lazy" decoding="async" width="1280" height="960" />
+                    </picture>
+                    {!system.selfLabelled && <div className="nh-image-label">{system.flow}</div>}
                   </div>
                   <div className="nh-system-copy">
                     <div className="nh-system-meta">
