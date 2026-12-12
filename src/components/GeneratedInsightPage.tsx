@@ -45,6 +45,7 @@ const RELATED: Record<string, { slug: string; title: string }[]> = {
     { slug: 'should-your-business-charge-a-no-show-fee', title: 'Should your business charge a no-show fee?' },
   ],
   'whatsapp-booking-system-cost-south-africa': [
+    { slug: 'salon-booking-system-south-africa', title: 'Salon booking system in South Africa: what to check before you buy' },
     { slug: 'choose-whatsapp-booking-system-small-business', title: 'How to choose a WhatsApp booking system for a small business' },
     { slug: 'does-whatsapp-business-have-a-booking-system', title: 'Does WhatsApp Business have a booking system?' },
     { slug: 'should-your-business-charge-a-no-show-fee', title: 'Should your business charge a no-show fee?' },
@@ -63,6 +64,11 @@ const RELATED: Record<string, { slug: string; title: string }[]> = {
     { slug: 'whatsapp-booking-system-cost-south-africa', title: 'How much does a WhatsApp booking system cost in South Africa?' },
     { slug: 'choose-whatsapp-booking-system-small-business', title: 'How to choose a WhatsApp booking system for a small business' },
     { slug: 'how-to-follow-up-on-a-quote', title: 'How to follow up on a quote without annoying the customer' },
+  ],
+  'salon-booking-system-south-africa': [
+    { slug: 'whatsapp-booking-system-cost-south-africa', title: 'How much does a WhatsApp booking system cost in South Africa?' },
+    { slug: 'choose-whatsapp-booking-system-small-business', title: 'How to choose a WhatsApp booking system for a small business' },
+    { slug: 'should-your-business-charge-a-no-show-fee', title: 'Should your business charge a no-show fee?' },
   ],
   'website-audit-checklist-small-business': [
     { slug: 'what-a-website-audit-actually-checks', title: 'What a website audit actually checks' },
