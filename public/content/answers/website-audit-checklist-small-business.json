@@ -1,1 +1,143 @@
-
+{
+  "slug": "website-audit-checklist-small-business",
+  "title": "A website audit checklist for a small business",
+  "description": "A website audit does not need a tool or a consultant to start. This is the checklist a small business can run on its own site in an afternoon, what to fix first, and what to ignore.",
+  "category": "Buyer Questions",
+  "product": "Revenue leak recovery",
+  "datePublished": "2026-12-12",
+  "cta": "If you would rather have the public page checked automatically, the free leak audit reads your site and shows where enquiries stop: nahalabs.co.za/audit",
+  "mediaAltText": "Johannesburg business photograph used beside a website audit checklist for small businesses.",
+  "heroImageUrl": "/assets/images/enterprise_jhb_v2_opt.webp",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "An audit sounds like something you buy. Most of what matters can be checked by hand, on your own site, in an afternoon. The point is not a score. It is finding the places where a person who was ready to contact you changed their mind."
+    },
+    {
+      "type": "p",
+      "text": "Run these checks in order. Each one takes minutes, and the early ones matter most."
+    },
+    {
+      "type": "h2",
+      "text": "1. Open your site on a phone, on mobile data"
+    },
+    {
+      "type": "p",
+      "text": "Not on your office wifi, and not on the laptop. Use a phone that is not signed into your accounts. Time how long the home page takes to become readable, then try to do the thing a customer would do: find a service, find a price, and contact you. If you give up before the end, so does a customer."
+    },
+    {
+      "type": "h2",
+      "text": "2. Check the first screen"
+    },
+    {
+      "type": "p",
+      "text": "The first screen has to answer three questions without scrolling: what you do, who it is for, and what to do next. If the answer to any of them is a slogan, rewrite it as a plain sentence. \"We fix leaking roofs in Johannesburg, usually within two days. Send a photo on WhatsApp\" does more work than a line about excellence."
+    },
+    {
+      "type": "h2",
+      "text": "3. Follow the enquiry path like a stranger"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Is there a phone number or WhatsApp link on every page, or only on the contact page?",
+        "Does the contact form ask for more than a name and one way to reply?",
+        "Where does a submitted form actually land, and who reads it?",
+        "Does the person get an answer, and how long does it take?",
+        "If the form fails, does the visitor see an error or a blank page?"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Send a test enquiry and watch it arrive. A form that silently fails is the most expensive fault on a small business site, because it looks fine to everyone except the customer."
+    },
+    {
+      "type": "h2",
+      "text": "4. Check the pages that do the selling"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Services: what you offer, written in the words customers use, not internal names.",
+        "Prices or a clear range, or an honest line about why it depends.",
+        "Proof: photographs of your own work, not stock images.",
+        "Where you work and which areas you cover.",
+        "One clear next step on every page, not only the home page."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "5. Search your own business by name"
+    },
+    {
+      "type": "p",
+      "text": "Look at what Google shows: the title, the description, the address and hours if you have a Business Profile. Wrong hours or an old phone number in that listing sends people to a competitor without your site ever being seen."
+    },
+    {
+      "type": "h2",
+      "text": "6. Read the site out loud"
+    },
+    {
+      "type": "p",
+      "text": "Every page should be understandable to someone who has never heard of your business. If a paragraph needs a second read, cut it in half. If a heading could belong to any business in the country, replace it with something only you could write."
+    },
+    {
+      "type": "h2",
+      "text": "What to ignore"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Chasing a perfect score on an automated tool. Scores move for reasons that do not change whether a customer can reach you.",
+        "Redesigning before the enquiry path works.",
+        "Adding a chatbot, a pop-up or a newsletter box before the phone number is easy to find.",
+        "Comparing your site to a company with a marketing team and a budget."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "What to fix first"
+    },
+    {
+      "type": "p",
+      "text": "Fix in this order: the enquiry path, the first screen, the mobile load, then the proof. Those four decide whether the traffic you already have turns into conversations. Everything else is decoration until they are done."
+    },
+    {
+      "type": "quote",
+      "text": "An audit is not a report about your website. It is a list of places where a ready customer gave up."
+    },
+    {
+      "type": "h2",
+      "text": "When it is worth paying someone"
+    },
+    {
+      "type": "p",
+      "text": "Pay for help when the problem is technical rather than editorial: pages that will not load quickly, forms that fail, a site that cannot be updated without a developer, or structured data that search engines cannot read. Those need someone who can open the machine. Copy, layout and the enquiry path you can fix yourself this week."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long should a website audit take?",
+      "a": "The checklist above takes an afternoon on a small site. A technical audit of a large site, with a full crawl and a review of every template, takes longer and usually needs a developer."
+    },
+    {
+      "q": "Do I need paid tools to audit my website?",
+      "a": "No. A phone, a browser, a test enquiry and a look at what Google shows for your business name cover most of what decides whether a visitor contacts you. Paid tools help with large sites and technical faults."
+    },
+    {
+      "q": "What is the most common problem on a small business website?",
+      "a": "The enquiry path. The phone number is buried, the form asks for too much, or the submission goes nowhere that a person checks. It is also the cheapest problem to fix."
+    },
+    {
+      "q": "Should I redesign my site first?",
+      "a": "Only if the current site cannot be updated or does not work on a phone. A redesign before the enquiry path works just produces a better-looking site that still loses the same customers."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Free Revenue Leak Audit",
+      "url": "https://www.nahalabs.co.za/audit",
+      "note": "The automatic version of the public-page checks in this checklist."
+    }
+  ]
+}
