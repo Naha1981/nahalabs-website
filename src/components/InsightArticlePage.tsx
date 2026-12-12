@@ -455,6 +455,7 @@ const ANSWERS: { slug: string; title: string }[] = [
   { slug: 'why-is-my-business-not-showing-on-google-maps', title: 'Why is my business not showing on Google Maps?' },
   { slug: 'website-audit-checklist-small-business', title: 'A website audit checklist for a small business' },
   { slug: 'google-reviews-for-my-business', title: 'How to get more Google reviews for your business' },
+  { slug: 'salon-booking-system-south-africa', title: 'Salon booking system in South Africa: what to check before you buy' },
 ];
 
 export const InsightIndexPage: React.FC = () => {
