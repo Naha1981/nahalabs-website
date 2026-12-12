@@ -24,6 +24,51 @@ export type Bundle = {
   videoUrl?: string | null;
 };
 
+// Cross-links between the buyer-question pages. Each entry points at the two or
+// three answers a reader is most likely to want next, so every answer is reachable
+// from every other answer without going back through /insights.
+const RELATED: Record<string, { slug: string; title: string }[]> = {
+  'what-a-website-audit-actually-checks': [
+    { slug: 'why-your-website-is-not-getting-enquiries', title: 'Why your website is not getting enquiries' },
+    { slug: 'how-to-follow-up-on-a-quote', title: 'How to follow up on a quote without annoying the customer' },
+    { slug: 'why-is-my-business-not-showing-on-google-maps', title: 'Why is my business not showing on Google Maps?' },
+  ],
+  'why-your-website-is-not-getting-enquiries': [
+    { slug: 'what-a-website-audit-actually-checks', title: 'What a website audit actually checks' },
+    { slug: 'how-to-follow-up-on-a-quote', title: 'How to follow up on a quote without annoying the customer' },
+    { slug: 'why-is-my-business-not-showing-on-google-maps', title: 'Why is my business not showing on Google Maps?' },
+  ],
+  'how-to-follow-up-on-a-quote': [
+    { slug: 'why-your-website-is-not-getting-enquiries', title: 'Why your website is not getting enquiries' },
+    { slug: 'what-a-website-audit-actually-checks', title: 'What a website audit actually checks' },
+    { slug: 'should-your-business-charge-a-no-show-fee', title: 'Should your business charge a no-show fee?' },
+  ],
+  'whatsapp-booking-system-cost-south-africa': [
+    { slug: 'choose-whatsapp-booking-system-small-business', title: 'How to choose a WhatsApp booking system for a small business' },
+    { slug: 'does-whatsapp-business-have-a-booking-system', title: 'Does WhatsApp Business have a booking system?' },
+    { slug: 'should-your-business-charge-a-no-show-fee', title: 'Should your business charge a no-show fee?' },
+  ],
+  'choose-whatsapp-booking-system-small-business': [
+    { slug: 'whatsapp-booking-system-cost-south-africa', title: 'How much does a WhatsApp booking system cost in South Africa?' },
+    { slug: 'does-whatsapp-business-have-a-booking-system', title: 'Does WhatsApp Business have a booking system?' },
+    { slug: 'why-your-website-is-not-getting-enquiries', title: 'Why your website is not getting enquiries' },
+  ],
+  'does-whatsapp-business-have-a-booking-system': [
+    { slug: 'whatsapp-booking-system-cost-south-africa', title: 'How much does a WhatsApp booking system cost in South Africa?' },
+    { slug: 'choose-whatsapp-booking-system-small-business', title: 'How to choose a WhatsApp booking system for a small business' },
+    { slug: 'should-your-business-charge-a-no-show-fee', title: 'Should your business charge a no-show fee?' },
+  ],
+  'should-your-business-charge-a-no-show-fee': [
+    { slug: 'whatsapp-booking-system-cost-south-africa', title: 'How much does a WhatsApp booking system cost in South Africa?' },
+    { slug: 'choose-whatsapp-booking-system-small-business', title: 'How to choose a WhatsApp booking system for a small business' },
+    { slug: 'how-to-follow-up-on-a-quote', title: 'How to follow up on a quote without annoying the customer' },
+  ],
+  'why-is-my-business-not-showing-on-google-maps': [
+    { slug: 'why-your-website-is-not-getting-enquiries', title: 'Why your website is not getting enquiries' },
+    { slug: 'what-a-website-audit-actually-checks', title: 'What a website audit actually checks' },
+  ],
+};
+
 const SA_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const formatArticleDate = (iso: string): string => {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
@@ -79,6 +124,7 @@ export const GeneratedInsightPage: React.FC<{ slug: string; initialBundle?: Bund
 
   const heroImageUrl = media.heroImageUrl || bundle.heroImageUrl;
   const videoUrl = media.videoUrl || bundle.videoUrl;
+  const related = RELATED[slug] ?? [];
 
   return (
     <div data-site-theme="light" data-tone="light" className="min-h-screen bg-[#F2F4F7] text-[#0B0E10]">
@@ -156,6 +202,19 @@ export const GeneratedInsightPage: React.FC<{ slug: string; initialBundle?: Bund
           <section className="pt-8 border-t border-[#24262a]">
             <p className="text-[#17251d] font-semibold">{bundle.cta}</p>
           </section>
+
+          {basePath === '/answers' && related.length > 0 && (
+            <section className="pt-8 border-t border-[#24262a]">
+              <h2 className="text-2xl font-semibold text-[#17251d]">Read next</h2>
+              <ul className="mt-5 space-y-3">
+                {related.map((item) => (
+                  <li key={item.slug}>
+                    <a href={`/answers/${item.slug}`} className="text-[#355241] underline underline-offset-4">{item.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </main>
     </div>
