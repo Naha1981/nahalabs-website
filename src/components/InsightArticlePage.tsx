@@ -453,6 +453,8 @@ const ANSWERS: { slug: string; title: string }[] = [
   { slug: 'does-whatsapp-business-have-a-booking-system', title: 'Does WhatsApp Business have a booking system?' },
   { slug: 'should-your-business-charge-a-no-show-fee', title: 'Should your business charge a no-show fee?' },
   { slug: 'why-is-my-business-not-showing-on-google-maps', title: 'Why is my business not showing on Google Maps?' },
+  { slug: 'website-audit-checklist-small-business', title: 'A website audit checklist for a small business' },
+  { slug: 'google-reviews-for-my-business', title: 'How to get more Google reviews for your business' },
 ];
 
 export const InsightIndexPage: React.FC = () => {
