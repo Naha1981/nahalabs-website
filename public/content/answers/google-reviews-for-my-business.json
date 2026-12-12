@@ -1,0 +1,134 @@
+{
+  "slug": "google-reviews-for-my-business",
+  "title": "How to get more Google reviews for your business",
+  "description": "Reviews help a customer decide and help Google trust your listing. How to ask at the right moment, the link that makes it one tap, and the lines you must not cross under Google's own rules.",
+  "category": "Buyer Questions",
+  "product": "Revenue leak recovery",
+  "datePublished": "2026-12-12",
+  "cta": "If enquiries are already arriving and the website is where they stop, the free leak audit shows you where: nahalabs.co.za/audit",
+  "mediaAltText": "Johannesburg business photograph used beside an article on getting more Google reviews for a small business.",
+  "heroImageUrl": "/assets/images/enterprise_jhb_v2_opt.webp",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A review does two jobs for a small business. It helps the next customer decide, and it gives Google something to judge your business by when it decides which listings to show. Getting them is not a campaign. It is a habit attached to the end of a job."
+    },
+    {
+      "type": "h2",
+      "text": "Ask at the moment the work is done"
+    },
+    {
+      "type": "p",
+      "text": "The best moment to ask is while the customer is still with you: the car is handed back, the haircut is finished, the job is signed off, the customer has just said thank you. Ask in person, then send the link before they leave the building or within the hour. A request that arrives a week later lands on someone who has already moved on."
+    },
+    {
+      "type": "h2",
+      "text": "Make it one tap"
+    },
+    {
+      "type": "p",
+      "text": "Google Business Profile gives you a short link that opens the review form for your listing directly (the \"Ask for reviews\" option in the profile dashboard). Use that link, not a general instruction to \"search us on Google\". Put it in the invoice footer, the WhatsApp signature, the receipt and the follow-up message. Every extra step loses people."
+    },
+    {
+      "type": "h2",
+      "text": "Ask plainly, once"
+    },
+    {
+      "type": "p",
+      "text": "Something like: \"Thanks for coming in today. If you have a minute, a Google review helps other people find us: [link]. No pressure either way.\" That is the whole message. One ask, and at most one reminder. Chasing a customer for a review costs you the goodwill the ask was built on."
+    },
+    {
+      "type": "h2",
+      "text": "What you may not do"
+    },
+    {
+      "type": "p",
+      "text": "Google's own rules on reviews are clear, and they are enforced: reviews that break them can be removed, and a profile can be restricted."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "No payment or incentive for a review: no discount, no free item, no entry into a draw.",
+        "No screening customers before you ask, so that only the happy ones get the link. That is review gating, and it is against Google's policy.",
+        "No writing reviews yourself, and none from staff, family or a second account.",
+        "No buying reviews, and no swapping reviews with another business.",
+        "No offering something to a customer in exchange for changing or removing a review."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Ask because the work was good and the customer is standing in front of you. That is the only reason that survives a policy review."
+    },
+    {
+      "type": "h2",
+      "text": "Replying matters as much as asking"
+    },
+    {
+      "type": "p",
+      "text": "Reply to every review, good and bad, within a couple of days. Keep it short and specific: thank them for the job, mention the work, not their private details. A business that answers its reviews looks attended to, which is what a nervous customer is checking for."
+    },
+    {
+      "type": "h2",
+      "text": "What to do with a bad review"
+    },
+    {
+      "type": "p",
+      "text": "First decide what it is. A fake review, spam, or a review of the wrong business can be reported to Google for removal. A real complaint cannot be deleted, and asking the customer to take it down in exchange for something breaks the rules. Reply once: say what went wrong from your side, what you have changed, and invite them to contact you directly. Then fix the thing they complained about, because the next customer will read it either way."
+    },
+    {
+      "type": "h2",
+      "text": "Keep it going"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Ask every completed job, not only the big ones.",
+        "Give one person in the business the job of sending the link.",
+        "Check the profile once a week and answer anything new.",
+        "Watch for reviews that mention the same problem twice. That is a process fault, not a review problem."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A review asked for at the right moment is a thank-you. One asked for a month later is a favour."
+    },
+    {
+      "type": "h2",
+      "text": "If you have no reviews yet"
+    },
+    {
+      "type": "p",
+      "text": "Start with the last ten customers you can still reach, the ones who thanked you. Send them the link with the plain message above. Ten real reviews from ten real jobs are worth more than any campaign, and they are the ones Google will keep."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I offer a discount in exchange for a Google review?",
+      "a": "No. Google's policy prohibits incentives for reviews, and a review that was paid for or rewarded can be removed. Ask because the work was good, not because there is something in it for the customer."
+    },
+    {
+      "q": "Can I ask only my happy customers for a review?",
+      "a": "You can ask the customers you served well, but you cannot screen them: sending the request only to people you expect to be positive, so that unhappy customers never get the chance to review, is review gating and it breaks Google's rules."
+    },
+    {
+      "q": "How many Google reviews do I need?",
+      "a": "There is no number to aim for. A steady trickle from real jobs reads as a working business. A sudden batch reads as a campaign, and it is the pattern Google looks at when it removes reviews."
+    },
+    {
+      "q": "Can I delete a bad review?",
+      "a": "You cannot delete a customer's review. You can report it if it breaks Google's content policy, and you can reply to it. A reply that names the problem and says what changed does more for the next customer than the review did against you."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Manage customer reviews - Google Business Profile Help",
+      "url": "https://support.google.com/business/answer/3474050",
+      "note": "Google's own guidance on asking for, replying to and reporting reviews."
+    },
+    {
+      "title": "Prohibited and restricted content - Maps user-generated content policy",
+      "url": "https://support.google.com/contributionpolicy/answer/7400114",
+      "note": "The policy that prohibits incentives, gating and fake reviews."
+    }
+  ]
+}
