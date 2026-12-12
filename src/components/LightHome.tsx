@@ -587,6 +587,17 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
                   <p>{item.a}</p>
                 </details>
               ))}
+
+              <div className="nh-faq-more">
+                <p className="nh-kicker">DETAILED ANSWERS</p>
+                <ul>
+                  <li><a href="/answers/why-your-website-is-not-getting-enquiries">Why your website is not getting enquiries</a></li>
+                  <li><a href="/answers/what-a-website-audit-actually-checks">What a website audit actually checks</a></li>
+                  <li><a href="/answers/why-is-my-business-not-showing-on-google-maps">Why is my business not showing on Google Maps?</a></li>
+                  <li><a href="/answers/how-to-follow-up-on-a-quote">How to follow up on a quote without annoying the customer</a></li>
+                  <li><a href="/answers/whatsapp-booking-system-cost-south-africa">How much does a WhatsApp booking system cost in South Africa?</a></li>
+                </ul>
+              </div>
             </Reveal>
           </div>
           <script
