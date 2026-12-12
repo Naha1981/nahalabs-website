@@ -134,6 +134,21 @@ export const AuditPage: React.FC = () => {
           </div>
         </section>
 
+        <section className="section border-b border-line">
+          <div className="wrap">
+            <div className="max-w-3xl">
+              <p className="text-caption font-mono uppercase tracking-[0.18em] text-accent">Before you scan</p>
+              <h2 className="mt-3 text-h2 font-semibold">What the audit checks, and what to do with the findings</h2>
+              <ul className="mt-6 space-y-3 text-body">
+                <li><a className="underline underline-offset-4" href="/answers/what-a-website-audit-actually-checks">What a website audit actually checks</a></li>
+                <li><a className="underline underline-offset-4" href="/answers/why-your-website-is-not-getting-enquiries">Why your website is not getting enquiries</a></li>
+                <li><a className="underline underline-offset-4" href="/answers/how-to-follow-up-on-a-quote">How to follow up on a quote without annoying the customer</a></li>
+                <li><a className="underline underline-offset-4" href="/answers/why-is-my-business-not-showing-on-google-maps">Why is my business not showing on Google Maps?</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {audit && (
           <>
             <section className="section border-b border-line">
