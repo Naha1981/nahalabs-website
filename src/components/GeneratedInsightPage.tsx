@@ -29,6 +29,7 @@ export type Bundle = {
 // from every other answer without going back through /insights.
 const RELATED: Record<string, { slug: string; title: string }[]> = {
   'what-a-website-audit-actually-checks': [
+    { slug: 'website-audit-checklist-small-business', title: 'A website audit checklist for a small business' },
     { slug: 'why-your-website-is-not-getting-enquiries', title: 'Why your website is not getting enquiries' },
     { slug: 'how-to-follow-up-on-a-quote', title: 'How to follow up on a quote without annoying the customer' },
     { slug: 'why-is-my-business-not-showing-on-google-maps', title: 'Why is my business not showing on Google Maps?' },
@@ -63,7 +64,17 @@ const RELATED: Record<string, { slug: string; title: string }[]> = {
     { slug: 'choose-whatsapp-booking-system-small-business', title: 'How to choose a WhatsApp booking system for a small business' },
     { slug: 'how-to-follow-up-on-a-quote', title: 'How to follow up on a quote without annoying the customer' },
   ],
+  'website-audit-checklist-small-business': [
+    { slug: 'what-a-website-audit-actually-checks', title: 'What a website audit actually checks' },
+    { slug: 'why-your-website-is-not-getting-enquiries', title: 'Why your website is not getting enquiries' },
+    { slug: 'how-to-follow-up-on-a-quote', title: 'How to follow up on a quote without annoying the customer' },
+  ],
+  'google-reviews-for-my-business': [
+    { slug: 'why-is-my-business-not-showing-on-google-maps', title: 'Why is my business not showing on Google Maps?' },
+    { slug: 'why-your-website-is-not-getting-enquiries', title: 'Why your website is not getting enquiries' },
+  ],
   'why-is-my-business-not-showing-on-google-maps': [
+    { slug: 'google-reviews-for-my-business', title: 'How to get more Google reviews for your business' },
     { slug: 'why-your-website-is-not-getting-enquiries', title: 'Why your website is not getting enquiries' },
     { slug: 'what-a-website-audit-actually-checks', title: 'What a website audit actually checks' },
   ],
