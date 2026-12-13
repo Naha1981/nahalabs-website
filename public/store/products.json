@@ -2,6 +2,93 @@
  "updated": "2026-12-13",
  "groups": [
   {
+   "id": "on-sale",
+   "title": "On sale now",
+   "intro": "Four products you can buy today. Pay on Yoco, and the files arrive by email once the payment clears. No subscription on any of these.",
+   "products": [
+    {
+     "slug": "tender-readiness-pack",
+     "name": "Tender Readiness Pack",
+     "status": "live",
+     "tagline": "The tender readiness planner and guide, in one download.",
+     "bullets": [
+      "Tender Readiness Planner (Excel workbook)",
+      "Tender Readiness Guide (PDF)"
+     ],
+     "price": {
+      "from": 349,
+      "to": 349,
+      "unit": "once off",
+      "rangeText": "R349, once off"
+     },
+     "caveat": "On sale now. You pay on the Yoco payment page and the files are emailed to you as soon as the payment clears.",
+     "buyUrl": "/store/order/?p=tender-readiness-pack",
+     "from": 349,
+     "buyPaused": false
+    },
+    {
+     "slug": "service-business-profit-kit",
+     "name": "Service Business Profit Kit",
+     "status": "live",
+     "tagline": "The profit kit workbook, plus a filled-in example to copy.",
+     "bullets": [
+      "Profit Kit workbook (Excel)",
+      "Filled-in example (Excel)"
+     ],
+     "price": {
+      "from": 299,
+      "to": 299,
+      "unit": "once off",
+      "rangeText": "R299, once off"
+     },
+     "caveat": "On sale now. You pay on the Yoco payment page and the files are emailed to you as soon as the payment clears.",
+     "buyUrl": "/store/order/?p=service-business-profit-kit",
+     "from": 299,
+     "buyPaused": false
+    },
+    {
+     "slug": "bond-payoff-calculator",
+     "name": "Bond Payoff Calculator",
+     "status": "live",
+     "tagline": "Work out what paying your bond off early actually saves you.",
+     "bullets": [
+      "Bond Payoff Calculator (Excel)"
+     ],
+     "price": {
+      "from": 99,
+      "to": 99,
+      "unit": "once off",
+      "rangeText": "R99, once off"
+     },
+     "caveat": "On sale now. You pay on the Yoco payment page and the files are emailed to you as soon as the payment clears.",
+     "buyUrl": "/store/order/?p=bond-payoff-calculator",
+     "from": 99,
+     "buyPaused": false
+    },
+    {
+     "slug": "spacepilot",
+     "name": "SpacePilot for Windows",
+     "status": "live",
+     "tagline": "SpacePilot v1.0.2 for Windows, direct from NahaLabs.",
+     "bullets": [
+      "SpacePilot v1.0.2 for Windows (.exe)",
+      "Windows may warn that the app is not code-signed yet",
+      "Refund by reply within 14 days"
+     ],
+     "price": {
+      "from": 79,
+      "to": 79,
+      "unit": "once off",
+      "rangeText": "R79, once off"
+     },
+     "caveat": "On sale now. Windows may warn that the app is not code-signed yet: choose More info, then Run anyway, only if you bought it from nahalabs.co.za. Refund by reply within 14 days.",
+     "buyUrl": "/store/order/?p=spacepilot",
+     "from": 79,
+     "buyPaused": false
+    }
+   ]
+  },
+  {
    "id": "saas",
    "title": "Mini-apps and small SaaS products",
    "intro": "Software a business pays for monthly. Built to be used on a phone, by people who are busy.",
@@ -339,86 +426,6 @@
      },
      "caveat": null,
      "buyUrl": null
-    },
-    {
-     "slug": "tender-readiness-pack",
-     "name": "Tender Readiness Pack",
-     "status": "live",
-     "tagline": "The tender readiness planner and guide, in one download.",
-     "bullets": [
-      "Tender Readiness Planner (Excel workbook)",
-      "Tender Readiness Guide (PDF)"
-     ],
-     "price": {
-      "from": 349,
-      "to": 349,
-      "unit": "once off",
-      "rangeText": "R349, once off"
-     },
-     "caveat": "On sale now. You pay on the Yoco payment page and the files are emailed to you as soon as the payment clears.",
-     "buyUrl": "/store/order/?p=tender-readiness-pack",
-     "from": 349,
-     "buyPaused": false
-    },
-    {
-     "slug": "service-business-profit-kit",
-     "name": "Service Business Profit Kit",
-     "status": "live",
-     "tagline": "The profit kit workbook, plus a filled-in example to copy.",
-     "bullets": [
-      "Profit Kit workbook (Excel)",
-      "Filled-in example (Excel)"
-     ],
-     "price": {
-      "from": 299,
-      "to": 299,
-      "unit": "once off",
-      "rangeText": "R299, once off"
-     },
-     "caveat": "On sale now. You pay on the Yoco payment page and the files are emailed to you as soon as the payment clears.",
-     "buyUrl": "/store/order/?p=service-business-profit-kit",
-     "from": 299,
-     "buyPaused": false
-    },
-    {
-     "slug": "bond-payoff-calculator",
-     "name": "Bond Payoff Calculator",
-     "status": "live",
-     "tagline": "Work out what paying your bond off early actually saves you.",
-     "bullets": [
-      "Bond Payoff Calculator (Excel)"
-     ],
-     "price": {
-      "from": 99,
-      "to": 99,
-      "unit": "once off",
-      "rangeText": "R99, once off"
-     },
-     "caveat": "On sale now. You pay on the Yoco payment page and the files are emailed to you as soon as the payment clears.",
-     "buyUrl": "/store/order/?p=bond-payoff-calculator",
-     "from": 99,
-     "buyPaused": false
-    },
-    {
-     "slug": "spacepilot",
-     "name": "SpacePilot for Windows",
-     "status": "live",
-     "tagline": "SpacePilot v1.0.2 for Windows, direct from NahaLabs.",
-     "bullets": [
-      "SpacePilot v1.0.2 for Windows (.exe)",
-      "Windows may warn that the app is not code-signed yet",
-      "Refund by reply within 14 days"
-     ],
-     "price": {
-      "from": 79,
-      "to": 79,
-      "unit": "once off",
-      "rangeText": "R79, once off"
-     },
-     "caveat": "On sale now. Windows may warn that the app is not code-signed yet: choose More info, then Run anyway, only if you bought it from nahalabs.co.za. Refund by reply within 14 days.",
-     "buyUrl": "/store/order/?p=spacepilot",
-     "from": 79,
-     "buyPaused": false
     }
    ]
   }
