@@ -155,6 +155,30 @@ export async function handleYocoWebhook(rawBody: string, headers: Headers): Prom
     return { status: 200, body: { ok: true, duplicate: true } };
   }
 
+  // The payload says paid, but the payload is not the authority: ask Yoco.
+  const checkoutId = String((metadata && (metadata.checkoutId || metadata.checkout)) || payment.checkoutId || "");
+  if (checkoutId) {
+    try {
+      const key = process.env.YOCO_CHECKOUT_KEY;
+      const resp = key
+        ? await fetch(`https://payments.yoco.com/api/checkouts/${encodeURIComponent(checkoutId)}`, { headers: { Authorization: `Bearer ${key}`, Accept: "application/json" } })
+        : null;
+      if (resp && resp.ok) {
+        const data: any = await resp.json().catch(() => ({}));
+        const confirmed = Boolean(data?.paymentId) || ["completed", "paid", "succeeded", "successful"].includes(String(data?.status || "").toLowerCase());
+        if (!confirmed || Number(data?.amount || 0) !== product.amount * 100) {
+          await sendLeadAlert(
+            `Yoco payment not confirmed by Yoco for ${product.name}: ${reference}`,
+            [`A webhook said the payment succeeded, but Yoco's checkout does not show it paid for the right amount.`, `Payment: ${reference}`, `Checkout: ${checkoutId}`, `Nothing was emailed to the buyer.`].join("\n"),
+          );
+          return { status: 200, body: { ok: true, escalated: true } };
+        }
+      }
+    } catch (error) {
+      console.error("[yoco] could not confirm the checkout with Yoco", error);
+    }
+  }
+
   const { subject, text } = buyerEmail(product, orderReference, firstName);
   let delivered = true;
   let failure = "";
