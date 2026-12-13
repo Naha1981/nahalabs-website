@@ -331,7 +331,7 @@
     });
     if (!p) { renderIndex(); return; }
 
-    var kind = group.id === "downloads" ? "Digital download" : "Monthly software";
+    var kind = (group.id === "downloads" || group.id === "on-sale") ? "Digital download" : "Monthly software";
     app.innerHTML = '' +
       '<article class="pdp">' +
         '<a class="back" href="#/">&larr; All products</a>' +
