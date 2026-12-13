@@ -95,6 +95,33 @@ async function findOrder(reference: string, token: string): Promise<any | null> 
   return null;
 }
 
+
+// Ask Yoco whether a checkout has actually been paid, and for the right amount.
+// Nothing is delivered on the strength of a reference or a payload alone: the
+// order endpoint and the webhook both come through here first.
+async function yocoCheckoutPaid(checkoutId: string, expectedAmount: number): Promise<{ paid: boolean; reason: string }> {
+  const key = process.env.YOCO_CHECKOUT_KEY;
+  if (!key) return { paid: false, reason: "not-configured" };
+  if (!checkoutId) return { paid: false, reason: "no-checkout" };
+  try {
+    const resp = await fetch(`https://payments.yoco.com/api/checkouts/${encodeURIComponent(checkoutId)}`, {
+      headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
+    });
+    if (!resp.ok) return { paid: false, reason: `status-${resp.status}` };
+    const data: any = await resp.json().catch(() => ({}));
+    const amount = Number(data?.amount || 0);
+    const status = String(data?.status || "").toLowerCase();
+    const paidFlag = Boolean(data?.paymentId) || ["completed", "paid", "succeeded", "successful"].includes(status);
+    if (!paidFlag) return { paid: false, reason: `unpaid-${status || "unknown"}` };
+    if (amount !== expectedAmount) return { paid: false, reason: `amount-${amount}` };
+    return { paid: true, reason: "paid" };
+  } catch (error) {
+    return { paid: false, reason: "lookup-failed" };
+  }
+}
+
+export { yocoCheckoutPaid };
+
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
@@ -148,6 +175,14 @@ export default async function handler(req: any, res: any) {
       const product = deliverable(String(stored.productSlug || ""));
       if (!product) {
         return res.status(503).json({ error: "That order is fine but we cannot find its files. Email ai-solutions@nahalabs.co.za and we will send them by hand." });
+      }
+
+      // Payment gate. A reference is not a payment: Yoco has to say the checkout
+      // is paid, and for the right amount, before a single file or email goes out.
+      const paid = await yocoCheckoutPaid(String(stored.checkoutId || ""), product.amount * 100);
+      if (!paid.paid) {
+        console.log("[orders] recover refused, payment not confirmed", reference, paid.reason);
+        return res.status(402).json({ error: "We have not received a payment for that order yet. If you have just paid, give it a minute and try again, or email ai-solutions@nahalabs.co.za with your reference." });
       }
 
       const deliveredPath = `nahalabs/deliveries/${reference}.json`;
