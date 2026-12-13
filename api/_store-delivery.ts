@@ -93,6 +93,9 @@ export function buyerEmail(product: Deliverable, reference: string, buyerName = 
       `Windows may warn that the app is not code-signed yet. Choose More info, then Run anyway, only if you bought it from nahalabs.co.za. If it does not work for you, reply to this email within 14 days and I will refund you.`,
     );
   }
+  if (String(reference || "").trim()) {
+    lines.push(``, `Order reference: ${String(reference).trim()}`);
+  }
   lines.push(``, `Thabiso`, `NahaLabs`);
   return { subject: `Your ${product.name} from NahaLabs`, text: lines.join("\n") };
 }
