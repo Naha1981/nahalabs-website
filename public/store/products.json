@@ -415,10 +415,10 @@
       "unit": "once off",
       "rangeText": "R79, once off"
      },
-     "caveat": "Coming back shortly. The checkout is being finished off; the buy button opens again once delivery is proven.",
-     "buyUrl": null,
+     "caveat": "On sale now. Windows may warn that the app is not code-signed yet: choose More info, then Run anyway, only if you bought it from nahalabs.co.za. Refund by reply within 14 days.",
+     "buyUrl": "/store/order/?p=spacepilot",
      "from": 79,
-     "buyPaused": true
+     "buyPaused": false
     }
    ]
   }
