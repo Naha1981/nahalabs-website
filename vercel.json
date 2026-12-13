@@ -71,6 +71,11 @@
   ],
   "redirects": [
     {
+      "source": "/store",
+      "destination": "/store/",
+      "permanent": true
+    },
+    {
       "source": "/services/revenue-leak-audit-johannesburg",
       "destination": "/audit",
       "permanent": true
