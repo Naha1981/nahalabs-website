@@ -42,10 +42,6 @@ export function orderableProducts(): StorePrice[] {
  * public/store/products.json (buyPaused) to put it back on sale.
  */
 const PAUSED = new Set<string>([
-  "tender-readiness-pack",
-  "service-business-profit-kit",
-  "bond-payoff-calculator",
-  "spacepilot",
 ]);
 
 export function isPaused(slug: string): boolean {
