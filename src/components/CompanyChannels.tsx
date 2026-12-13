@@ -2,6 +2,7 @@ import React from 'react';
 export const COMPANY_CHANNELS = [
  {name:'YouTube',url:'https://www.youtube.com/@Nahalabs'},
  {name:'LinkedIn',url:'https://www.linkedin.com/company/nahalabs/?viewAsMember=true'},
+ {name:'Facebook',url:'https://www.facebook.com/profile.php?id=61594361876687'},
  {name:'Google Business Profile',url:'https://www.google.com/maps/place/NahaLabs/data=!4m2!3m1!1s0x0:0xfaa414c96c0a30fd?sa=X&ved=1t:2428&hl=en-GB&ictx=111'}
 ];
 export function CompanyChannels() {
