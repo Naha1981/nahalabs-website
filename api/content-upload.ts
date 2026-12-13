@@ -2,6 +2,11 @@ import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 function validSession(req: any) {
+  // No configured password means no session can be trusted: without this the
+  // signature would be checked against an empty key, which anyone can compute.
+  const secret = process.env.CONTENT_ADMIN_PASSWORD || "";
+  if (!secret) return false;
+
   const cookie = String(req.headers?.cookie || "")
     .split(";")
     .map((v: string) => v.trim())
@@ -12,7 +17,7 @@ function validSession(req: any) {
   const [expiry, signature] = raw.split(".");
   if (!expiry || !signature || Date.now() > Number(expiry)) return false;
 
-  const expected = createHmac("sha256", process.env.CONTENT_ADMIN_PASSWORD || "").update(expiry).digest("hex");
+  const expected = createHmac("sha256", secret).update(expiry).digest("hex");
   return expected.length === signature.length && timingSafeEqual(Buffer.from(expected), Buffer.from(signature));
 }
 
