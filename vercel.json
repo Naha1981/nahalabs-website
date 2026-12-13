@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/yoco-webhook",
+      "destination": "/api/enquiries?__yoco=1"
+    },
+    {
       "source": "/s/:slug",
       "destination": "/api/s?slug=:slug"
     },

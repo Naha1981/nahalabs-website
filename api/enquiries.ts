@@ -2,6 +2,23 @@ import { clientIp, rateLimit } from "./_rate-limit.js";
 import { put } from "@vercel/blob";
 import { sendLeadAlert } from "./_alert.js";
 import { storePrice } from "./_store-prices.js";
+import { handleYocoWebhook } from "./_yoco-webhook.js";
+
+/**
+ * The Yoco payment webhook shares this function because the Hobby plan allows
+ * 12 serverless functions and the site already has 12. vercel.json rewrites
+ * /api/yoco-webhook here with __yoco=1. Signatures are checked against the raw
+ * body, so the body parser is off and both paths read the stream themselves.
+ */
+export const config = { api: { bodyParser: false } };
+
+async function readRawBody(req: any): Promise<string> {
+  if (typeof req.body === "string") return req.body;
+  if (Buffer.isBuffer(req.body)) return req.body.toString("utf8");
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk);
+  return Buffer.concat(chunks).toString("utf8");
+}
 
 /**
  * Stores enquiry-form submissions so they are no longer lost.
@@ -25,12 +42,26 @@ function clip(value: unknown, max: number): string {
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
+  const isYocoWebhook = String(req.url || "").includes("__yoco=1") || String(req.headers?.["x-nahalabs-yoco"] || "") === "1";
+  if (isYocoWebhook) {
+    let raw = "";
+    try {
+      raw = await readRawBody(req);
+    } catch (error) {
+      console.error("[yoco] could not read body", error);
+      return res.status(400).json({ error: "Unreadable body" });
+    }
+    const result = await handleYocoWebhook(raw, req.headers || {});
+    return res.status(result.status).json(result.body);
+  }
+
   if (!await rateLimit(req, res, "enquiries", 8)) return;
   const ip = clientIp(req);
   const now = Date.now();
 
   try {
-    const raw = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+    const bodyText = await readRawBody(req);
+    const raw = bodyText ? JSON.parse(bodyText) : {};
 
     // Honeypot field: present in the form markup, hidden from real visitors via CSS,
     // and invisible to screen readers. Only a bot filling every field trips it.
