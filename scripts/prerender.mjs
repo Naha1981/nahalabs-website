@@ -288,7 +288,19 @@ async function main() {
     // to /audit (vercel.json), so neither belongs here.
     const NOT_INDEXABLE = new Set(['/railwatch', '/cargo-iq', '/netpulse', '/nutri-tummies', '/services/revenue-leak-audit-johannesburg']);
     const sitemapRoutes = routes.filter(route => !NOT_INDEXABLE.has(route.path));
-    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapRoutes.map(route => `  <url><loc>${SITE}${route.path}</loc>${lastmodFor(route)}</url>`).join('\n')}\n</urlset>\n`;
+    // Pages served as their own static file rather than as an SPA route, so they
+    // never appear in `routes`. /store/ is a real page: prices, product copy and
+    // the order links. The /s/<slug> short links are redirects (api/s.ts sends
+    // them on to their destination with a canonical there), /nutri-tummies 307s
+    // to its own host and /store 301s to /store/, so none of those belong here.
+    const staticSitemapRoutes = [
+      { path: '/store/', source: 'public/store/index.html' },
+    ];
+    const staticSitemapEntries = staticSitemapRoutes.map(({ path: p, source }) => {
+      const date = execFileSync('git', ['log', '-1', '--format=%cs', '--', source], { encoding: 'utf8' }).trim();
+      return `  <url><loc>${SITE}${p}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(date) ? `<lastmod>${date}</lastmod>` : ''}</url>`;
+    }).join('\n');
+    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapRoutes.map(route => `  <url><loc>${SITE}${route.path}</loc>${lastmodFor(route)}</url>`).join('\n')}\n${staticSitemapEntries}\n</urlset>\n`;
     await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 
     // Guard against dead URLs in the files AI engines and search crawlers read first.
