@@ -494,11 +494,26 @@
     });
   }
 
-  fetch("/store/products.json", { headers: { Accept: "application/json" } })
-    .then(function (r) {
-      if (!r.ok) throw new Error("Store data failed to load.");
-      return r.json();
+  function loadCatalogue(attempt) {
+    attempt = attempt || 0;
+    var url = "/store/products.json" + (attempt ? "?r=" + Date.now() : "");
+    return fetch(url, {
+      headers: { Accept: "application/json" },
+      cache: attempt ? "reload" : "default"
     })
+      .then(function (r) {
+        if (!r.ok) throw new Error("Store data failed to load.");
+        return r.json();
+      })
+      .catch(function (error) {
+        if (attempt >= 2) throw error;
+        var wait = attempt === 0 ? 400 : 1200;
+        return new Promise(function (resolve) { setTimeout(resolve, wait); })
+          .then(function () { return loadCatalogue(attempt + 1); });
+      });
+  }
+
+  loadCatalogue()
     .then(function (json) {
       DATA = json;
       route();
