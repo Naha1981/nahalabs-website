@@ -1,6 +1,7 @@
 import { clientIp, rateLimit } from "./_rate-limit.js";
 import { put } from "@vercel/blob";
 import { sendLeadAlert } from "./_alert.js";
+import { storePrice } from "./_store-prices.js";
 
 /**
  * Stores enquiry-form submissions so they are no longer lost.
@@ -44,16 +45,25 @@ export default async function handler(req: any, res: any) {
     if (clip(raw?.kind, 40) === "order") {
       const buyerName = clip(raw?.name, 200);
       const buyerEmail = clip(raw?.email, 320);
-      const product = clip(raw?.product, 200);
-      const productSlug = clip(raw?.productSlug, 120);
-      const amount = Math.round(Number(raw?.amount) || 0);
+      const requestedSlug = clip(raw?.productSlug, 120);
 
-      if (!buyerName || !buyerEmail || !product || !amount) {
-        return res.status(400).json({ error: "Name, email, product and amount are required for an order." });
+      if (!buyerName || !buyerEmail || !requestedSlug) {
+        return res.status(400).json({ error: "Name, email and product are required for an order." });
       }
       if (!EMAIL_RE.test(buyerEmail)) {
         return res.status(400).json({ error: "Enter a valid email address." });
       }
+
+      // The price and the name come from the server's list, never from the
+      // request: whatever amount the browser sends is ignored, so an order
+      // cannot be priced by the visitor. A slug that is not on sale is refused.
+      const priced = storePrice(requestedSlug);
+      if (!priced) {
+        return res.status(400).json({ error: "That product is not on sale right now." });
+      }
+      const product = priced.name;
+      const productSlug = priced.slug;
+      const amount = priced.amount;
 
       const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
       if (!blobToken) {
