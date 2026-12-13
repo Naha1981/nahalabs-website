@@ -99,7 +99,7 @@ async function findOrder(reference: string, token: string): Promise<any | null> 
 // Ask Yoco whether a checkout has actually been paid, and for the right amount.
 // Nothing is delivered on the strength of a reference or a payload alone: the
 // order endpoint and the webhook both come through here first.
-async function yocoCheckoutPaid(checkoutId: string, expectedAmount: number): Promise<{ paid: boolean; reason: string; debug?: any }> {
+async function yocoCheckoutPaid(checkoutId: string, expectedAmount: number): Promise<{ paid: boolean; reason: string }> {
   const key = process.env.YOCO_CHECKOUT_KEY;
   if (!key) return { paid: false, reason: "not-configured" };
   if (!checkoutId) return { paid: false, reason: "no-checkout" };
@@ -115,9 +115,9 @@ async function yocoCheckoutPaid(checkoutId: string, expectedAmount: number): Pro
     // a paid status. Either one alone is not enough.
     const paidStatuses = ["completed", "paid", "succeeded", "successful"];
     const paidFlag = Boolean(data?.paymentId) && paidStatuses.includes(status);
-    if (!paidFlag) return { paid: false, reason: `unpaid-${status || "unknown"}`, debug: { status, amount, hasPaymentId: Boolean(data?.paymentId), keys: Object.keys(data || {}).slice(0, 20) } };
+    if (!paidFlag) return { paid: false, reason: `unpaid-${status || "unknown"}` };
     if (amount !== expectedAmount) return { paid: false, reason: `amount-${amount}` };
-    return { paid: true, reason: "paid", debug: { status, amount, hasPaymentId: Boolean(data?.paymentId), keys: Object.keys(data || {}).slice(0, 20) } };
+    return { paid: true, reason: "paid" };
   } catch (error) {
     return { paid: false, reason: "lookup-failed" };
   }
@@ -185,7 +185,7 @@ export default async function handler(req: any, res: any) {
       const paid = await yocoCheckoutPaid(String(stored.checkoutId || ""), product.amount * 100);
       if (!paid.paid) {
         console.log("[orders] recover refused, payment not confirmed", reference, paid.reason);
-        return res.status(402).json({ v: 3, reason: paid.reason, error: "We have not received a payment for that order yet. If you have just paid, give it a minute and try again, or email ai-solutions@nahalabs.co.za with your reference." });
+        return res.status(402).json({ error: "We have not received a payment for that order yet. If you have just paid, give it a minute and try again, or email ai-solutions@nahalabs.co.za with your reference." });
       }
 
       const deliveredPath = `nahalabs/deliveries/${reference}.json`;
@@ -216,9 +216,6 @@ export default async function handler(req: any, res: any) {
       }
 
       return res.status(200).json({
-        v: 3,
-        paidReason: paid.reason,
-        paidDebug: paid.debug,
         ok: true,
         reference,
         product: product.name,
