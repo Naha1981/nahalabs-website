@@ -104,6 +104,52 @@ export default async function handler(req: any, res: any) {
 
       const orderReference = `NL-ORD-${now.toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
       const day = new Date(now).toISOString().slice(0, 10);
+
+      // Create the Yoco checkout on the server, with the product, the buyer's
+      // email and the buyer's first name in metadata. The payment webhook reads
+      // that metadata to send the right files to the right address, so nothing
+      // about who bought what is ever guessed once the money arrives.
+      // If Yoco refuses, the order is still stored and alerted: no order is lost.
+      let redirectUrl = "";
+      let checkoutId = "";
+      const yocoKey = process.env.YOCO_SECRET_KEY;
+      if (!yocoKey) {
+        console.error("[orders] YOCO_SECRET_KEY is not configured, falling back to a manual payment link");
+      } else {
+        try {
+          const checkoutResp = await fetch("https://payments.yoco.com/api/checkouts", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${yocoKey}`,
+              "Content-Type": "application/json",
+              "Idempotency-Key": orderReference,
+            },
+            body: JSON.stringify({
+              amount: amount * 100,
+              currency: "ZAR",
+              successUrl: "https://www.nahalabs.co.za/store/?paid=1",
+              cancelUrl: `https://www.nahalabs.co.za/store/order/?product=${encodeURIComponent(productSlug)}&cancelled=1`,
+              failureUrl: `https://www.nahalabs.co.za/store/order/?product=${encodeURIComponent(productSlug)}&failed=1`,
+              metadata: {
+                productSlug,
+                email: buyerEmail,
+                firstName: buyerName.trim().split(/\s+/)[0] || "",
+                reference: orderReference,
+              },
+            }),
+          });
+          const checkout: any = await checkoutResp.json().catch(() => ({}));
+          if (checkoutResp.ok && checkout?.redirectUrl) {
+            redirectUrl = String(checkout.redirectUrl);
+            checkoutId = String(checkout.id || "");
+          } else {
+            console.error("[orders] Yoco refused the checkout", checkoutResp.status, checkout);
+          }
+        } catch (error) {
+          console.error("[orders] could not create the Yoco checkout", error);
+        }
+      }
+
       const order = {
         reference: orderReference,
         submittedAt: new Date(now).toISOString(),
@@ -117,6 +163,8 @@ export default async function handler(req: any, res: any) {
         sourceIp: ip,
         userAgent: clip(req.headers["user-agent"], 300),
         pageUrl: clip(raw?.pageUrl, 500),
+        checkoutId,
+        redirectUrl,
       };
 
       await put(`nahalabs/orders/${day}/${orderReference}.json`, JSON.stringify(order, null, 2), {
@@ -137,8 +185,10 @@ export default async function handler(req: any, res: any) {
         order.phone ? `Phone: ${order.phone}` : ``,
         order.note ? `Note from buyer: ${order.note}` : ``,
         ``,
-        `Next step: reply to this email with the Yoco payment link for R${amount}, quoting ${orderReference}.`,
-        `Then send the delivery files once the payment reflects.`,
+        redirectUrl
+          ? `The buyer was sent to the Yoco payment page. The files go out automatically when the payment clears.`
+          : `Next step: reply to this email with the Yoco payment link for R${amount}, quoting ${orderReference}.`,
+        redirectUrl ? `Checkout: ${redirectUrl}` : `Then send the delivery files once the payment reflects.`,
         ``,
         `Page: ${order.pageUrl || `unknown`}`,
         `Stored: nahalabs/orders/${day}/${orderReference}.json`,
@@ -146,7 +196,7 @@ export default async function handler(req: any, res: any) {
 
       await sendLeadAlert(`New store order: ${product} - ${buyerName} (${orderReference})`, orderLines.join("\n"), buyerEmail);
 
-      return res.status(200).json({ ok: true, reference: orderReference });
+      return res.status(200).json({ ok: true, reference: orderReference, redirectUrl });
     }
 
     const name = clip(raw?.name, 200);
