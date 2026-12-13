@@ -71,6 +71,17 @@ async function findOrder(reference: string, token: string): Promise<any | null> 
   } catch {
     // fall through to the listing
   }
+  // Orders placed before the by-ref index: try the day folders around today.
+  const nowMs = Date.now();
+  for (const offset of [0, -1, 1, -2, 2]) {
+    const day = new Date(nowMs + offset * 86400000).toISOString().slice(0, 10);
+    try {
+      const row = await get(`nahalabs/orders/${day}/${reference}.json`, { access: "private", token, useCache: false });
+      if (row?.stream) return await new Response(row.stream).json();
+    } catch {
+      // try the next day
+    }
+  }
   try {
     const found = await list({ prefix: "nahalabs/orders/", token, limit: 1000 });
     const hit = (found.blobs || []).find((b: any) => String(b.pathname).endsWith(`/${reference}.json`));
