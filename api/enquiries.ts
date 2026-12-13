@@ -214,6 +214,7 @@ export default async function handler(req: any, res: any) {
 
       return res.status(200).json({
         v: 3,
+        paidReason: paid.reason,
         ok: true,
         reference,
         product: product.name,
