@@ -1,7 +1,8 @@
 import { clientIp, rateLimit } from "./_rate-limit.js";
-import { put } from "@vercel/blob";
+import { put, get, list } from "@vercel/blob";
 import { sendLeadAlert } from "./_alert.js";
 import { storePrice, isPaused } from "./_store-prices.js";
+import { deliverable, buyerEmail } from "./_store-delivery.js";
 import { handleYocoWebhook } from "./_yoco-webhook.js";
 
 /**
@@ -39,6 +40,50 @@ function clip(value: unknown, max: number): string {
   return String(value ?? "").trim().slice(0, max);
 }
 
+
+// The delivery email, sent from this endpoint so the success page can deliver
+// without depending on the payment webhook. Same sender and same wording as the
+// webhook path: both build the message with buyerEmail().
+async function sendDeliveryEmail(to: string, subject: string, text: string): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) throw new Error("RESEND_API_KEY is not configured");
+  const resp = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: "NahaLabs <ai-solutions@nahalabs.co.za>",
+      to: [to],
+      reply_to: "ai-solutions@nahalabs.co.za",
+      subject,
+      text,
+    }),
+  });
+  if (!resp.ok) throw new Error(`Resend rejected the delivery email: ${resp.status}`);
+}
+
+// Find a stored order by its reference. New orders are written to by-ref/ as
+// well as the day folder, so the by-ref read is the fast path; the listing
+// fallback finds orders placed before that index existed.
+async function findOrder(reference: string, token: string): Promise<any | null> {
+  try {
+    const row = await get(`nahalabs/orders/by-ref/${reference}.json`, { access: "private", token, useCache: false });
+    if (row?.stream) return await new Response(row.stream).json();
+  } catch {
+    // fall through to the listing
+  }
+  try {
+    const found = await list({ prefix: "nahalabs/orders/", token, limit: 1000 });
+    const hit = (found.blobs || []).find((b: any) => String(b.pathname).endsWith(`/${reference}.json`));
+    if (hit) {
+      const row = await get(hit.pathname, { access: "private", token, useCache: false });
+      if (row?.stream) return await new Response(row.stream).json();
+    }
+  } catch {
+    // nothing found
+  }
+  return null;
+}
+
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
@@ -68,6 +113,67 @@ export default async function handler(req: any, res: any) {
     // Pretend success so the bot doesn't learn to adapt.
     if (clip(raw?.website, 500)) {
       return res.status(200).json({ ok: true, reference: `NL-ENQ-${now.toString(36).toUpperCase()}` });
+    }
+
+    // The success page calls this with the reference from the payment return
+    // URL and the email the buyer used. It hands back that product's files and
+    // sends the buyer email itself, so delivery never depends on a webhook.
+    if (clip(raw?.kind, 40) === "recover") {
+      const reference = clip(raw?.reference, 80);
+      const email = clip(raw?.email, 320).toLowerCase();
+      if (!reference || !EMAIL_RE.test(email)) {
+        return res.status(400).json({ error: "Enter the email address you used on the order." });
+      }
+      const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
+      if (!blobToken) {
+        return res.status(503).json({ error: "Order lookup is not configured. Email ai-solutions@nahalabs.co.za and we will send the files." });
+      }
+
+      const stored = await findOrder(reference, blobToken);
+      if (!stored || String(stored.email || "").toLowerCase() !== email) {
+        return res.status(404).json({ error: "We could not find an order with that reference and email. Check the reference in your confirmation, or email ai-solutions@nahalabs.co.za." });
+      }
+
+      const product = deliverable(String(stored.productSlug || ""));
+      if (!product) {
+        return res.status(503).json({ error: "That order is fine but we cannot find its files. Email ai-solutions@nahalabs.co.za and we will send them by hand." });
+      }
+
+      const deliveredPath = `nahalabs/deliveries/${reference}.json`;
+      let already = false;
+      try {
+        already = Boolean(await get(deliveredPath, { access: "private", token: blobToken, useCache: false }));
+      } catch {
+        already = false;
+      }
+
+      let emailed = already;
+      if (!already) {
+        try {
+          const { subject, text } = buyerEmail(product, reference, String(stored.name || "").trim().split(/\s+/)[0] || "");
+          await sendDeliveryEmail(email, subject, text);
+          emailed = true;
+          await put(deliveredPath, JSON.stringify({ reference, product: product.slug, email, delivered: true, via: "success-page", at: new Date().toISOString() }, null, 2), {
+            access: "private",
+            token: blobToken,
+            contentType: "application/json",
+            addRandomSuffix: false,
+            allowOverwrite: true,
+          });
+        } catch (error) {
+          console.error("[orders] success page could not send the buyer email", error);
+          emailed = false;
+        }
+      }
+
+      return res.status(200).json({
+        ok: true,
+        reference,
+        product: product.name,
+        email,
+        emailed,
+        files: product.files.map((f) => ({ label: f.label, url: f.url, bytes: f.bytes })),
+      });
     }
 
     // Store orders arrive with kind: "order" and a different shape: a product,
@@ -131,7 +237,7 @@ export default async function handler(req: any, res: any) {
             body: JSON.stringify({
               amount: amount * 100,
               currency: "ZAR",
-              successUrl: "https://www.nahalabs.co.za/store/?paid=1",
+              successUrl: `https://www.nahalabs.co.za/store/?paid=1&ref=${encodeURIComponent(orderReference)}`,
               cancelUrl: `https://www.nahalabs.co.za/store/order/?product=${encodeURIComponent(productSlug)}&cancelled=1`,
               failureUrl: `https://www.nahalabs.co.za/store/order/?product=${encodeURIComponent(productSlug)}&failed=1`,
               metadata: {
@@ -175,6 +281,16 @@ export default async function handler(req: any, res: any) {
         access: "private",
         token: blobToken,
         contentType: "application/json",
+      });
+
+      // A copy keyed only by the reference, so the success page can find the
+      // order without knowing which day it was placed.
+      await put(`nahalabs/orders/by-ref/${orderReference}.json`, JSON.stringify(order, null, 2), {
+        access: "private",
+        token: blobToken,
+        contentType: "application/json",
+        addRandomSuffix: false,
+        allowOverwrite: true,
       });
 
       const orderLines = [
