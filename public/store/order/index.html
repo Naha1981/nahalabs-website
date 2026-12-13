@@ -65,7 +65,7 @@ footer a{color:var(--muted)}
 
     <div id="page" class="hide">
       <h1>Order <span id="pName">this product</span></h1>
-      <p class="lede">Fill in your details and the order goes to NahaLabs with a reference. You get a secure payment link by email, and the files follow once the payment reflects.</p>
+      <p class="lede">Fill in your details and you go straight to the secure Yoco payment page for the amount shown. The files are emailed to you as soon as the payment clears.</p>
 
       <div class="grid">
         <div>
@@ -228,6 +228,13 @@ footer a{color:var(--muted)}
     }).then(function (result) {
       if (!result.ok || !result.body.ok) {
         throw new Error(result.body && result.body.error ? result.body.error : "The order did not go through.");
+      }
+      if (result.body.redirectUrl) {
+        button.textContent = "Taking you to the payment page\u2026";
+        status.className = "status";
+        status.textContent = "Order " + result.body.reference + " is saved. Taking you to Yoco to pay.";
+        window.location.href = result.body.redirectUrl;
+        return;
       }
       document.getElementById("orderForm").classList.add("hide");
       document.getElementById("oRef").textContent = result.body.reference;
