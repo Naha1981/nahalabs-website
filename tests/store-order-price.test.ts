@@ -47,27 +47,27 @@ async function order(payload: Record<string, unknown>) {
   return { res, stored, alert: sent.find((s) => s.url.includes("resend"))?.body };
 }
 
-const LIVE = "small-business-financial-toolkit"; // the one live product in public/store/products.json
+const LIVE = "tender-readiness-pack"; // one of the live products in public/store/products.json
 
 test("a legitimate order is priced from the server list", async () => {
   const { res, stored, alert } = await order({
     kind: "order", name: "Nomsa Dlamini", email: "nomsa@example.co.za",
-    productSlug: LIVE, product: "Small Business Financial Toolkit", amount: 99,
+    productSlug: LIVE, product: "Tender Readiness Pack", amount: 349,
   });
   assert.equal(res.statusCode, 200);
-  assert.equal(stored.amount, 99);
-  assert.equal(stored.product, "Small Business Financial Toolkit");
-  assert.match(alert.text, /Amount to charge: R99/);
+  assert.equal(stored.amount, 349);
+  assert.equal(stored.product, "Tender Readiness Pack");
+  assert.match(alert.text, /Amount to charge: R349/);
 });
 
 test("a tampered amount is ignored and the order is priced from the server", async () => {
   const { res, stored, alert } = await order({
     kind: "order", name: "Sipho Nkosi", email: "sipho@example.co.za",
-    productSlug: LIVE, product: "Small Business Financial Toolkit", amount: 1,
+    productSlug: LIVE, product: "Tender Readiness Pack", amount: 1,
   });
   assert.equal(res.statusCode, 200);
-  assert.equal(stored.amount, 99, "stored amount must be the catalogue price");
-  assert.match(alert.text, /Amount to charge: R99/);
+  assert.equal(stored.amount, 349, "stored amount must be the catalogue price");
+  assert.match(alert.text, /Amount to charge: R349/);
   assert.doesNotMatch(alert.text, /R1\b/, "the buyer's amount must not reach the email");
 });
 
