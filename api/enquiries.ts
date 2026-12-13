@@ -1,7 +1,7 @@
 import { clientIp, rateLimit } from "./_rate-limit.js";
 import { put } from "@vercel/blob";
 import { sendLeadAlert } from "./_alert.js";
-import { storePrice } from "./_store-prices.js";
+import { storePrice, isPaused } from "./_store-prices.js";
 import { handleYocoWebhook } from "./_yoco-webhook.js";
 
 /**
@@ -88,6 +88,10 @@ export default async function handler(req: any, res: any) {
       // The price and the name come from the server's list, never from the
       // request: whatever amount the browser sends is ignored, so an order
       // cannot be priced by the visitor. A slug that is not on sale is refused.
+      if (isPaused(requestedSlug)) {
+        return res.status(503).json({ error: "This product is coming back shortly. Nothing has been charged." });
+      }
+
       const priced = storePrice(requestedSlug);
       if (!priced) {
         return res.status(400).json({ error: "That product is not on sale right now." });
