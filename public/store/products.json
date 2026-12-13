@@ -355,10 +355,10 @@
       "unit": "once off",
       "rangeText": "R349, once off"
      },
-     "caveat": "Coming back shortly. The checkout is being finished off; the buy button opens again once delivery is proven.",
-     "buyUrl": null,
+     "caveat": "On sale now. You pay on the Yoco payment page and the files are emailed to you as soon as the payment clears.",
+     "buyUrl": "/store/order/?p=tender-readiness-pack",
      "from": 349,
-     "buyPaused": true
+     "buyPaused": false
     },
     {
      "slug": "service-business-profit-kit",
@@ -375,10 +375,10 @@
       "unit": "once off",
       "rangeText": "R299, once off"
      },
-     "caveat": "Coming back shortly. The checkout is being finished off; the buy button opens again once delivery is proven.",
-     "buyUrl": null,
+     "caveat": "On sale now. You pay on the Yoco payment page and the files are emailed to you as soon as the payment clears.",
+     "buyUrl": "/store/order/?p=service-business-profit-kit",
      "from": 299,
-     "buyPaused": true
+     "buyPaused": false
     },
     {
      "slug": "bond-payoff-calculator",
@@ -394,10 +394,10 @@
       "unit": "once off",
       "rangeText": "R99, once off"
      },
-     "caveat": "Coming back shortly. The checkout is being finished off; the buy button opens again once delivery is proven.",
-     "buyUrl": null,
+     "caveat": "On sale now. You pay on the Yoco payment page and the files are emailed to you as soon as the payment clears.",
+     "buyUrl": "/store/order/?p=bond-payoff-calculator",
      "from": 99,
-     "buyPaused": true
+     "buyPaused": false
     },
     {
      "slug": "spacepilot",
@@ -415,10 +415,10 @@
       "unit": "once off",
       "rangeText": "R79, once off"
      },
-     "caveat": "Coming back shortly. The checkout is being finished off; the buy button opens again once delivery is proven.",
-     "buyUrl": null,
+     "caveat": "On sale now. Windows may warn that the app is not code-signed yet: choose More info, then Run anyway, only if you bought it from nahalabs.co.za. Refund by reply within 14 days.",
+     "buyUrl": "/store/order/?p=spacepilot",
      "from": 79,
-     "buyPaused": true
+     "buyPaused": false
     }
    ]
   }
