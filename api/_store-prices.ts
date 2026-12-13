@@ -15,7 +15,10 @@
 export type StorePrice = { slug: string; name: string; amount: number };
 
 const ORDERABLE: StorePrice[] = [
-  { slug: "small-business-financial-toolkit", name: "Small Business Financial Toolkit", amount: 99 },
+  { slug: "tender-readiness-pack", name: "Tender Readiness Pack", amount: 349 },
+  { slug: "service-business-profit-kit", name: "Service Business Profit Kit", amount: 299 },
+  { slug: "bond-payoff-calculator", name: "Bond Payoff Calculator", amount: 99 },
+  { slug: "spacepilot", name: "SpacePilot for Windows", amount: 79 },
 ];
 
 const BY_SLUG = new Map(ORDERABLE.map((p) => [p.slug, p]));
