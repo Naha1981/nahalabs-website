@@ -69,6 +69,7 @@ async function main() {
     const smileBridge = await vite.ssrLoadModule('/src/components/SmileBridgePage.tsx');
     const revup = await vite.ssrLoadModule('/src/components/RevUpPage.tsx');
     const claimtrace = await vite.ssrLoadModule('/src/components/ClaimTracePage.tsx');
+    const tradeWebsites = await vite.ssrLoadModule('/src/components/TradeWebsitesPage.tsx');
     const press = await vite.ssrLoadModule('/src/components/PressPage.tsx');
 
     const areaType = { johannesburg: 'City', soweto: 'City', gauteng: 'AdministrativeArea', lesotho: 'Country' };
@@ -140,6 +141,13 @@ async function main() {
         description:
           'Claims intelligence and evidence support for life and funeral insurers: policy, claim, beneficiary, bank-account and provider records in one review, with court-ready evidence for recovery.',
         jsonLd: [jsonLdTag(claimtrace.getClaimTraceJsonLd(), 'nahalabs-claimtrace-jsonld')],
+      },
+      {
+        path: '/websites',
+        title: 'One-Page Websites for Plumbers and Electricians | R250 a Month | NahaLabs',
+        description:
+          'NahaLabs builds a one-page website for your plumbing or electrical business first, free: your services, the areas you cover and a WhatsApp button. You pay R250 a month only once you are happy with it. No setup fee, no contract.',
+        jsonLd: [jsonLdTag(tradeWebsites.getTradeWebsitesJsonLd(), 'nahalabs-websites-jsonld')],
       },
       {
         path: '/bankbook',

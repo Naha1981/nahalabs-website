@@ -61,6 +61,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/websites",
+      "destination": "/index.html"
+    },
+    {
       "source": "/railwatch",
       "destination": "/index.html"
     },

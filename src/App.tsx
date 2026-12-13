@@ -22,6 +22,7 @@ const BankbookPage = lazy(() => import('./components/BankbookPage').then(m => ({
 const SmileBridgePage = lazy(() => import('./components/SmileBridgePage').then(m => ({ default: m.SmileBridgePage })));
 const RevUpPage = lazy(() => import('./components/RevUpPage').then(m => ({ default: m.RevUpPage })));
 const ClaimTracePage = lazy(() => import('./components/ClaimTracePage').then(m => ({ default: m.ClaimTracePage })));
+const TradeWebsitesPage = lazy(() => import('./components/TradeWebsitesPage').then(m => ({ default: m.TradeWebsitesPage })));
 const AuditPage = lazy(() => import('./components/AuditPage').then(m => ({ default: m.AuditPage })));
 const LocationView = lazy(() => import('./components/LocationView').then(m => ({ default: m.LocationView })));
 const LegalModal = lazy(() => import('./components/LegalModal').then(m => ({ default: m.LegalModal })));
@@ -51,6 +52,7 @@ export default function App() {
   const isSmileBridgePage = normalizedPath === '/smile-bridge';
   const isRevUpPage = normalizedPath === '/revup';
   const isClaimTracePage = normalizedPath === '/claimtrace';
+  const isTradeWebsitesPage = normalizedPath === '/websites';
   const isInsightsIndexPage = normalizedPath === '/insights';
   const isInsightArticlePage = normalizedPath === '/insights/hidden-cost-fragmented-operational-information';
   const isAuditPage = normalizedPath === '/audit';
@@ -173,6 +175,8 @@ export default function App() {
     pageContent = <RevUpPage />;
   } else if (isClaimTracePage) {
     pageContent = <ClaimTracePage />;
+  } else if (isTradeWebsitesPage) {
+    pageContent = <TradeWebsitesPage />;
   } else if (isInsightsIndexPage) {
     pageContent = <InsightIndexPage />;
   } else if (isInsightArticlePage) {
