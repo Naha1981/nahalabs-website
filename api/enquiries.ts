@@ -182,7 +182,7 @@ export default async function handler(req: any, res: any) {
       const paid = await yocoCheckoutPaid(String(stored.checkoutId || ""), product.amount * 100);
       if (!paid.paid) {
         console.log("[orders] recover refused, payment not confirmed", reference, paid.reason);
-        return res.status(402).json({ error: "We have not received a payment for that order yet. If you have just paid, give it a minute and try again, or email ai-solutions@nahalabs.co.za with your reference." });
+        return res.status(402).json({ v: 3, reason: paid.reason, error: "We have not received a payment for that order yet. If you have just paid, give it a minute and try again, or email ai-solutions@nahalabs.co.za with your reference." });
       }
 
       const deliveredPath = `nahalabs/deliveries/${reference}.json`;
@@ -213,6 +213,7 @@ export default async function handler(req: any, res: any) {
       }
 
       return res.status(200).json({
+        v: 3,
         ok: true,
         reference,
         product: product.name,
