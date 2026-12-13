@@ -3,7 +3,6 @@ import { put, get } from "@vercel/blob";
 import { sendLeadAlert } from "./_alert.js";
 import { storePrice, isPaused } from "./_store-prices.js";
 import { deliverable, buyerEmail } from "./_store-delivery.js";
-import { sendBuyerEmail } from "./_yoco-webhook.js";
 import { handleYocoWebhook } from "./_yoco-webhook.js";
 
 /**
@@ -39,6 +38,27 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function clip(value: unknown, max: number): string {
   return String(value ?? "").trim().slice(0, max);
+}
+
+
+// The delivery email, sent straight from this endpoint so the success page can
+// deliver without depending on the payment webhook. Same sender, same wording
+// as the webhook path: both build the message with buyerEmail().
+async function sendDeliveryEmail(to: string, subject: string, text: string): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) throw new Error("RESEND_API_KEY is not configured");
+  const resp = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: "NahaLabs <ai-solutions@nahalabs.co.za>",
+      to: [to],
+      reply_to: "ai-solutions@nahalabs.co.za",
+      subject,
+      text,
+    }),
+  });
+  if (!resp.ok) throw new Error(`Resend rejected the delivery email: ${resp.status}`);
 }
 
 export default async function handler(req: any, res: any) {
@@ -117,7 +137,7 @@ export default async function handler(req: any, res: any) {
       if (!already) {
         try {
           const { subject, text } = buyerEmail(product, reference, String(stored.name || "").trim().split(/\s+/)[0] || "");
-          await sendBuyerEmail(email, subject, text);
+          await sendDeliveryEmail(email, subject, text);
           emailed = true;
           await put(deliveredPath, JSON.stringify({ reference, product: product.slug, email, delivered: true, via: "success-page", at: new Date().toISOString() }, null, 2), {
             access: "private",
