@@ -73,26 +73,26 @@ export function allDeliverables(): Deliverable[] {
   return PRODUCTS.slice();
 }
 
-/** The buyer's email. Kept in one place so the wording can be reviewed. */
-export function buyerEmail(product: Deliverable, reference: string): { subject: string; text: string } {
+/** The buyer's email, in the wording approved on 13 December 2026. */
+export function buyerEmail(product: Deliverable, reference: string, buyerName = ""): { subject: string; text: string } {
+  const name = String(buyerName || "").trim();
   const lines = [
-    `Thank you for buying the ${product.name}.`,
+    name ? `Hi ${name},` : `Hi there,`,
     ``,
-    `Here is what you paid for:`,
+    `Thank you for buying the ${product.name}. Your files are here:`,
+    ``,
     ...product.files.map((f) => `- ${f.label}: ${f.url}`),
     ``,
-    `Total paid: R${product.amount}.00`,
+    `Save them somewhere safe. They are yours to keep and use in your own business.`,
     ``,
-    product.notes,
-    ``,
-    `Save the file before you open it. The links are yours and do not expire.`,
-    ``,
-    `If anything is missing or will not open, reply to this email and we will sort it out. Refund within 14 days, no questions asked.`,
-    ``,
-    `NahaLabs (Pty) Ltd, Johannesburg`,
-    `ai-solutions@nahalabs.co.za`,
-    ``,
-    `Order reference: ${reference}`,
+    `If a link does not open, or you want a hand with the workbook, reply to this email and I will sort it out.`,
   ];
+  if (product.slug === "spacepilot") {
+    lines.push(
+      ``,
+      `Windows may warn that the app is not code-signed yet. Choose More info, then Run anyway, only if you bought it from nahalabs.co.za. If it does not work for you, reply to this email within 14 days and I will refund you.`,
+    );
+  }
+  lines.push(``, `Thabiso`, `NahaLabs`);
   return { subject: `Your ${product.name} from NahaLabs`, text: lines.join("\n") };
 }
