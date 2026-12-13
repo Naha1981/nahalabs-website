@@ -4,8 +4,11 @@ import { sendLeadAlert } from "./_alert.js";
 import { deliverable, buyerEmail } from "./_store-delivery.js";
 
 /**
- * Yoco sends a signed POST here when an online payment succeeds, and this
- * endpoint delivers the files the buyer paid for.
+ * Yoco sends a signed POST when an online payment succeeds, and this delivers
+ * the files the buyer paid for.
+ *
+ * This lives inside api/enquiries.ts rather than as its own route because the
+ * Hobby plan allows 12 serverless functions and the site already has 12.
  *
  * The payment notification does NOT carry the buyer's email address. Yoco's
  * payload is: amount, currency, createdDate, id, mode, status, type, metadata
@@ -14,19 +17,18 @@ import { deliverable, buyerEmail } from "./_store-delivery.js";
  * sets. A payment without both is never guessed at: it is alerted and left for
  * a person.
  *
- * Verification is the Standard Webhooks scheme Yoco uses:
- * HMAC-SHA256 over "{webhook-id}.{webhook-timestamp}.{raw body}", keyed with
- * the base64-decoded part of the `whsec_` secret, compared to the `v1` values
- * in `webhook-signature`, with a 3 minute timestamp tolerance.
+ * Verification is the Standard Webhooks scheme Yoco uses: HMAC-SHA256 over
+ * "{webhook-id}.{webhook-timestamp}.{raw body}", keyed with the base64-decoded
+ * part of the `whsec_` secret, compared to the `v1` values in
+ * `webhook-signature`, with a 3 minute timestamp tolerance.
  */
-
-export const config = { api: { bodyParser: false } };
 
 const OWNER = "ai-solutions@nahalabs.co.za";
 const FROM = "NahaLabs <ai-solutions@nahalabs.co.za>";
 const TOLERANCE_SECONDS = 300;
 
 type Headers = Record<string, string | string[] | undefined>;
+export type WebhookResult = { status: number; body: Record<string, unknown> };
 
 function headerValue(headers: Headers, name: string): string {
   const raw = headers[name] ?? headers[name.toLowerCase()];
@@ -34,22 +36,18 @@ function headerValue(headers: Headers, name: string): string {
   return String(raw || "");
 }
 
-export function verifySignature(rawBody: string, headers: Headers, secret: string): boolean {
+export function verifySignature(rawBody: string, headers: Headers, secret: string, nowSeconds = Math.floor(Date.now() / 1000)): boolean {
   const id = headerValue(headers, "webhook-id");
   const timestamp = headerValue(headers, "webhook-timestamp");
   const signature = headerValue(headers, "webhook-signature");
   if (!id || !timestamp || !signature) return false;
 
-  const age = Math.abs(Math.floor(Date.now() / 1000) - Number(timestamp));
+  const age = Math.abs(nowSeconds - Number(timestamp));
   if (!Number.isFinite(age) || age > TOLERANCE_SECONDS) return false;
 
   const keyPart = String(secret).trim().replace(/^whsec_/, "");
-  let key: Buffer;
-  try {
-    key = Buffer.from(keyPart, "base64");
-  } catch {
-    return false;
-  }
+  if (!keyPart) return false;
+  const key = Buffer.from(keyPart, "base64");
   if (!key.length) return false;
 
   const expected = crypto.createHmac("sha256", key).update(`${id}.${timestamp}.${rawBody}`).digest();
@@ -66,14 +64,6 @@ export function verifySignature(rawBody: string, headers: Headers, secret: strin
       }
       return given.length === expected.length && crypto.timingSafeEqual(given, expected);
     });
-}
-
-async function readRawBody(req: any): Promise<string> {
-  if (typeof req.body === "string") return req.body;
-  if (Buffer.isBuffer(req.body)) return req.body.toString("utf8");
-  const chunks: Buffer[] = [];
-  for await (const chunk of req) chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk);
-  return Buffer.concat(chunks).toString("utf8");
 }
 
 async function sendBuyerEmail(to: string, subject: string, text: string): Promise<void> {
@@ -96,37 +86,27 @@ async function alreadyDelivered(reference: string): Promise<boolean> {
   }
 }
 
-export default async function handler(req: any, res: any) {
-  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-
+export async function handleYocoWebhook(rawBody: string, headers: Headers): Promise<WebhookResult> {
   const secret = process.env.YOCO_WEBHOOK_SECRET;
   if (!secret) {
     console.error("[yoco] YOCO_WEBHOOK_SECRET is not configured");
-    return res.status(500).json({ error: "Webhook secret is not configured" });
+    return { status: 500, body: { error: "Webhook secret is not configured" } };
   }
 
-  let raw: string;
-  try {
-    raw = await readRawBody(req);
-  } catch (error) {
-    console.error("[yoco] could not read body", error);
-    return res.status(400).json({ error: "Unreadable body" });
-  }
-
-  if (!verifySignature(raw, req.headers, secret)) {
+  if (!verifySignature(rawBody, headers, secret)) {
     console.warn("[yoco] rejected a delivery with a bad or stale signature");
-    return res.status(401).json({ error: "Invalid signature" });
+    return { status: 401, body: { error: "Invalid signature" } };
   }
 
   let event: any;
   try {
-    event = JSON.parse(raw);
+    event = JSON.parse(rawBody);
   } catch {
-    return res.status(400).json({ error: "Invalid JSON" });
+    return { status: 400, body: { error: "Invalid JSON" } };
   }
 
   if (event?.type !== "payment.succeeded") {
-    return res.status(200).json({ ok: true, ignored: event?.type || "unknown" });
+    return { status: 200, body: { ok: true, ignored: event?.type || "unknown" } };
   }
 
   const payment = event.payload || {};
@@ -153,7 +133,7 @@ export default async function handler(req: any, res: any) {
         `Nothing was emailed to a buyer. Check the payment in Yoco and send the files by hand.`,
       ].join("\n"),
     );
-    return res.status(200).json({ ok: true, escalated: true });
+    return { status: 200, body: { ok: true, escalated: true } };
   }
 
   if (amount !== product.amount * 100) {
@@ -166,11 +146,11 @@ export default async function handler(req: any, res: any) {
       ].join("\n"),
       email,
     );
-    return res.status(200).json({ ok: true, escalated: true });
+    return { status: 200, body: { ok: true, escalated: true } };
   }
 
   if (await alreadyDelivered(reference)) {
-    return res.status(200).json({ ok: true, duplicate: true });
+    return { status: 200, body: { ok: true, duplicate: true } };
   }
 
   const { subject, text } = buyerEmail(product, reference);
@@ -213,8 +193,8 @@ export default async function handler(req: any, res: any) {
       email,
     );
     // Yoco retries a non-2xx, which gives the email another chance.
-    return res.status(500).json({ error: "Delivery email failed" });
+    return { status: 500, body: { error: "Delivery email failed" } };
   }
 
-  return res.status(200).json({ ok: true, delivered: product.slug });
+  return { status: 200, body: { ok: true, delivered: product.slug } };
 }
