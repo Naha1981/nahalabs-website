@@ -114,6 +114,8 @@ export async function handleYocoWebhook(rawBody: string, headers: Headers): Prom
   const metadata = payment.metadata || {};
   const slug = String(metadata.productSlug || metadata.product || "").trim().toLowerCase();
   const email = String(metadata.email || metadata.buyerEmail || "").trim();
+  const firstName = String(metadata.firstName || "").trim();
+  const orderReference = String(metadata.reference || "").trim() || reference;
   const amount = Number(payment.amount || 0);
   const mode = String(payment.mode || "");
 
@@ -153,7 +155,7 @@ export async function handleYocoWebhook(rawBody: string, headers: Headers): Prom
     return { status: 200, body: { ok: true, duplicate: true } };
   }
 
-  const { subject, text } = buyerEmail(product, reference);
+  const { subject, text } = buyerEmail(product, orderReference, firstName);
   let delivered = true;
   let failure = "";
   try {
