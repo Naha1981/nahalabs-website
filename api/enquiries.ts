@@ -112,7 +112,7 @@ export default async function handler(req: any, res: any) {
       // If Yoco refuses, the order is still stored and alerted: no order is lost.
       let redirectUrl = "";
       let checkoutId = "";
-      const yocoKey = process.env.YOCO_SECRET_KEY;
+      const yocoKey = process.env.YOCO_CHECKOUT_KEY || process.env.YOCO_SECRET_KEY;
       if (!yocoKey) {
         console.error("[orders] YOCO_SECRET_KEY is not configured, falling back to a manual payment link");
       } else {
