@@ -66,7 +66,7 @@ export function verifySignature(rawBody: string, headers: Headers, secret: strin
     });
 }
 
-async function sendBuyerEmail(to: string, subject: string, text: string): Promise<void> {
+export async function sendBuyerEmail(to: string, subject: string, text: string): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new Error("RESEND_API_KEY is not configured");
   const resp = await fetch("https://api.resend.com/emails", {
