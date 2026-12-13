@@ -32,3 +32,22 @@ export function storePrice(slug: string): StorePrice | null {
 export function orderableProducts(): StorePrice[] {
   return ORDERABLE.slice();
 }
+
+/**
+ * Products that are live in the catalogue but whose buy button is paused.
+ *
+ * A paused product stays in the price list so the catalogue and the server
+ * agree on what it costs, but the order endpoint refuses it: nobody pays for
+ * something we cannot deliver yet. Clear the slug here and in
+ * public/store/products.json (buyPaused) to put it back on sale.
+ */
+const PAUSED = new Set<string>([
+  "tender-readiness-pack",
+  "service-business-profit-kit",
+  "bond-payoff-calculator",
+  "spacepilot",
+]);
+
+export function isPaused(slug: string): boolean {
+  return PAUSED.has(String(slug || "").trim().toLowerCase());
+}
