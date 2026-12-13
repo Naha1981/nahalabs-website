@@ -45,7 +45,6 @@ const PAUSED = new Set<string>([
   "tender-readiness-pack",
   "service-business-profit-kit",
   "bond-payoff-calculator",
-  "spacepilot",
 ]);
 
 export function isPaused(slug: string): boolean {
