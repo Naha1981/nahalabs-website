@@ -114,22 +114,6 @@ export const getEntityProfileJsonLd = () => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Organization',
-      '@id': SITE + '/#organization',
-      name: 'NahaLabs',
-      legalName: 'NahaLabs (PTY) Ltd',
-      url: SITE,
-      email: 'ai-solutions@nahalabs.co.za',
-      description: 'NahaLabs is an intelligent systems engineering company based in Johannesburg, South Africa.',
-      founder: { '@id': SITE + '/about#founder' },
-      areaServed: [
-        { '@type': 'City', name: 'Johannesburg' },
-        { '@type': 'AdministrativeArea', name: 'Gauteng' },
-        { '@type': 'Country', name: 'South Africa' },
-        { '@type': 'Country', name: 'Lesotho' }
-      ]
-    },
-    {
       '@type': 'Person',
       '@id': SITE + '/about#founder',
       name: 'Thabiso Naha',
