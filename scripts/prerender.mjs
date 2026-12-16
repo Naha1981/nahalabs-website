@@ -311,6 +311,44 @@ async function main() {
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapRoutes.map(route => `  <url><loc>${SITE}${route.path}</loc>${lastmodFor(route)}</url>`).join('\n')}\n${staticSitemapEntries}\n</urlset>\n`;
     await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 
+    // /store/ is served from public/store/index.html rather than as an SPA route.
+    // Add an ItemList of the products that page lists, built from the same
+    // products.json the page renders, so the structured data cannot drift from
+    // the names and prices on the page.
+    const storeHtmlPath = path.join(dist, 'store', 'index.html');
+    if (existsSync(storeHtmlPath)) {
+      const storeProducts = JSON.parse(await readFile('public/store/products.json', 'utf8'));
+      const storeItems = [];
+      for (const group of storeProducts.groups ?? []) {
+        for (const product of group.products ?? []) {
+          const item = { '@type': 'Product', name: product.name };
+          if (product.tagline) item.description = product.tagline;
+          if (product.status === 'live' && product.price && typeof product.price.from === 'number') {
+            item.offers = {
+              '@type': 'Offer',
+              price: String(product.price.from),
+              priceCurrency: 'ZAR',
+              availability: 'https://schema.org/InStock',
+              url: `${SITE}/store/#${product.slug}`,
+            };
+          }
+          storeItems.push(item);
+        }
+      }
+      const storeLd = {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'NahaLabs store',
+        itemListElement: storeItems.map((item, index) => ({ '@type': 'ListItem', position: index + 1, item })),
+      };
+      const storeHtml = await readFile(storeHtmlPath, 'utf8');
+      const ldTag = `  <script type="application/ld+json">${JSON.stringify(storeLd)}</script>\n`;
+      if (!storeHtml.includes('"@type":"ItemList"')) {
+        await writeFile(storeHtmlPath, storeHtml.replace('</head>', `${ldTag}</head>`));
+        console.log(`[prerender] store: ItemList with ${storeItems.length} products`);
+      }
+    }
+
     // Guard against dead URLs in the files AI engines and search crawlers read first.
     const resolves = (urlPath) => {
       const clean = urlPath.replace(/\/+$/, '') || '/';
