@@ -33,8 +33,13 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   document.documentElement.classList.add('js-reveal');
 }
 
+import { registerWebMcpTools } from './lib/webmcp';
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 );
+
+// Expose the two existing forms to AI agents (no-op where WebMCP is unavailable).
+registerWebMcpTools();
