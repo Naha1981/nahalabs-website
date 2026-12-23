@@ -62,6 +62,7 @@
     <link rel="canonical" href="https://www.nahalabs.co.za/" />
     <link rel="preconnect" href="https://netpulse.nahalabs.co.za" />
     <link rel="dns-prefetch" href="https://netpulse.nahalabs.co.za" />
+    <link rel="preload" as="image" href="/hero/mark.svg" fetchpriority="high" />
     <meta name="theme-color" content="#eef1f5" />
 
     <!-- Schema.org entity graph: company, co-founders, website and service -->
@@ -225,13 +226,30 @@
         document.head.appendChild(_vas);
       }
     </script>
-    <!-- Google Analytics 4 (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CLN8EEKH9Z"></script>
+    <!-- Google Analytics 4 (gtag.js): queued immediately, the tag script itself is
+         fetched after the page has loaded so it never blocks first paint. -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-CLN8EEKH9Z');
+      (function () {
+        var loaded = false;
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CLN8EEKH9Z';
+          document.head.appendChild(s);
+        }
+        /* Load on the first real interaction, or after 8s for visitors who only read. */
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) {
+          window.addEventListener(ev, load, { once: true, passive: true });
+        });
+        setTimeout(load, 8000);
+      })();
     </script>
   </head>
   <body class="bg-[#eef1f5] text-[#0c0c0c] antialiased selection:bg-[#496b58] selection:text-white">
