@@ -10,7 +10,7 @@
  * Fail closed: a broken prerender must fail CI instead of silently shipping an empty SPA.
  */
 import { createServer } from 'vite';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -49,7 +49,20 @@ function withHead(template, { title, description, path: routePath, ogType = 'web
 async function main() {
   const templatePath = path.join(dist, 'index.html');
   if (!existsSync(templatePath)) throw new Error('dist/index.html not found - run vite build first');
-  const template = await readFile(templatePath, 'utf8');
+  let template = await readFile(templatePath, 'utf8');
+
+  // Preload the text fonts so first paint does not wait for CSS to be parsed and
+  // the font request to be discovered. Same files the CSS already points at.
+  try {
+    const assetFiles = await readdir(path.join(dist, 'assets'));
+    const fontPreloads = assetFiles
+      .filter((f) => /^geist-latin-wght-normal-.*\.woff2$/.test(f) || /^ibm-plex-mono-latin-400-normal-.*\.woff2$/.test(f))
+      .map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/${f}" crossorigin />`)
+      .join('\n    ');
+    if (fontPreloads) template = template.replace('</head>', `    ${fontPreloads}\n  </head>`);
+  } catch (error) {
+    console.warn('[prerender] font preload skipped:', error.message);
+  }
   if (!template.includes('<div id="root"></div>')) throw new Error('root placeholder not found in dist/index.html');
 
   const vite = await createServer({
@@ -343,10 +356,30 @@ async function main() {
       };
       const storeHtml = await readFile(storeHtmlPath, 'utf8');
       const ldTag = `  <script type="application/ld+json">${JSON.stringify(storeLd)}</script>\n`;
-      if (!storeHtml.includes('"@type":"ItemList"')) {
-        await writeFile(storeHtmlPath, storeHtml.replace('</head>', `${ldTag}</head>`));
+      let nextStore = storeHtml;
+      if (!nextStore.includes('"@type":"ItemList"')) {
+        nextStore = nextStore.replace('</head>', `${ldTag}</head>`);
         console.log(`[prerender] store: ItemList with ${storeItems.length} products`);
       }
+      // The store page pulled Geist from Google Fonts with a render-blocking stylesheet.
+      // Serve the same face from our own bundle instead: preloaded, no third-party hop,
+      // and no fallback-font flash because the file is already on the wire.
+      if (!nextStore.includes('data-nl-geist-selfhost')) {
+        const storeFont = (await readdir(path.join(dist, 'assets'))).find((f) => /^geist-latin-wght-normal-.*\.woff2$/.test(f));
+        if (storeFont) {
+          const face = [
+            `<link data-nl-geist-selfhost rel="preload" as="font" type="font/woff2" href="/assets/${storeFont}" crossorigin />`,
+            `<style data-nl-geist-selfhost>@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/${storeFont}) format("woff2")}</style>`,
+          ].join('\n');
+          nextStore = nextStore
+            .replace(/\s*<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">/, '')
+            .replace(/\s*<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin>/, '')
+            .replace(/\s*<link href="https:\/\/fonts\.googleapis\.com\/css2[^"]*" rel="stylesheet">/, `\n${face}`);
+        } else {
+          console.warn('[prerender] store font not found - leaving the Google Fonts link in place');
+        }
+      }
+      if (nextStore !== storeHtml) await writeFile(storeHtmlPath, nextStore);
     }
 
     // Guard against dead URLs in the files AI engines and search crawlers read first.
