@@ -191,7 +191,10 @@ const isServerRender = typeof window === 'undefined';
  * still carries the whole page for crawlers.
  */
 const Deferred: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [ready, setReady] = React.useState(isServerRender);
+  // A deep link to an in-page anchor (/#solutions) needs its target to exist.
+  const [ready, setReady] = React.useState(
+    () => isServerRender || (typeof window !== 'undefined' && Boolean(window.location.hash)),
+  );
   React.useEffect(() => {
     if (ready) return;
     let done = false;
