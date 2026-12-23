@@ -17,7 +17,13 @@ const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const INDUSTRY_ORIGIN = 'https://nahalabs-industries.pages.dev';
 const IndustryChooser: React.FC = () => {
-  const [h, setH] = useState(460);
+  // Start at the height the embed reports for this breakpoint (measured: 420 on a
+  // 390px phone, 378 at desktop width) so its first message cannot resize the block
+  // and shift the sections below it.
+  const [h, setH] = useState(() => {
+    if (typeof window === 'undefined') return 460;
+    return window.innerWidth < 768 ? 420 : 378;
+  });
   useEffect(() => {
     const on = (e: MessageEvent) => {
       if (e.origin !== INDUSTRY_ORIGIN) return;
