@@ -182,6 +182,37 @@ const homeFaqJsonLd = () => ({
   })),
 });
 
+const isServerRender = typeof window === 'undefined';
+
+/**
+ * Mounts its children once the browser is free (or the visitor interacts), so the
+ * hero paints without competing with the rest of the page for the main thread.
+ * During server rendering the children always render, so the prerendered HTML
+ * still carries the whole page for crawlers.
+ */
+const Deferred: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [ready, setReady] = React.useState(isServerRender);
+  React.useEffect(() => {
+    if (ready) return;
+    let done = false;
+    const show = () => {
+      if (done) return;
+      done = true;
+      setReady(true);
+    };
+    const events: (keyof WindowEventMap)[] = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+    events.forEach((ev) => window.addEventListener(ev, show, { once: true, passive: true }));
+    const hasIdle = 'requestIdleCallback' in window;
+    const handle = hasIdle ? window.requestIdleCallback(show, { timeout: 2500 }) : window.setTimeout(show, 600);
+    return () => {
+      events.forEach((ev) => window.removeEventListener(ev, show));
+      if (hasIdle && 'cancelIdleCallback' in window) window.cancelIdleCallback(handle as number);
+      window.clearTimeout(handle as number);
+    };
+  }, [ready]);
+  return ready ? <>{children}</> : null;
+};
+
 const FILM_DWELL_MS = 3600;
 
 function HeroFilm() {
@@ -317,6 +348,7 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
     <div className="light-home">
       <main>
         <HeroScroll onStartConversation={onStartConversation} />
+        <Deferred>
         <section id="hero" className="nh-section nh-hero" data-tone="light" ref={heroRef}>
           <div className="nh-aurora" aria-hidden="true">
             <span className="nh-aurora-blob nh-aurora-b1" />
@@ -619,6 +651,7 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
         <div className="nh-contact-shell">
           <ContactSection />
         </div>
+        </Deferred>
       </main>
     </div>
   );
