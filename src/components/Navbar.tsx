@@ -110,6 +110,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
           <img
             src="/nahalabs-logo.svg"
             alt="NahaLabs — Intelligent Systems Engineering"
+            width={520}
+            height={120}
             className="block h-9 sm:h-10 w-auto max-w-[210px] object-contain"
           />
         </a>
