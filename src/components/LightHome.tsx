@@ -214,7 +214,7 @@ function HeroFilm() {
           <>
             {/* Bed: the last settled scene, always fully opaque, so a dissolve
                 never passes through an empty grey frame. */}
-            <img src={SYSTEMS[bed].image} alt="" className="nahafilm-scene nahafilm-bed" decoding="async" />
+            <img src={SYSTEMS[bed].image} alt="" className="nahafilm-scene nahafilm-bed" loading="lazy" decoding="async" />
             <motion.img
               key={scene}
               src={current.image}
