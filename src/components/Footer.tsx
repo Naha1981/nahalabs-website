@@ -154,6 +154,8 @@ export const Footer: React.FC<FooterProps> = ({
               <img
                 src="/nahalabs-logo.svg"
                 alt="NahaLabs — Intelligent Systems Engineering"
+                width={520}
+                height={120}
                 className="h-9 w-auto max-w-[190px]"
               />
             </a>
