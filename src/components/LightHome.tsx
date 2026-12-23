@@ -647,6 +647,23 @@ export const LightHome: React.FC<HomeProps> = ({ onStartConversation }) => {
           />
         </section>
 
+        <section className="nh-section" data-tone="light" aria-label="Where we work">
+          <div className="wrap">
+            <Reveal>
+              <h2 className="nh-heading-xl">Where we work</h2>
+              <p>We take on work in four places, and each one has a page of its own.</p>
+              <div className="nh-faq-more">
+                <ul>
+                  <li><a href="/locations/johannesburg">Johannesburg</a></li>
+                  <li><a href="/locations/soweto">Soweto</a></li>
+                  <li><a href="/locations/gauteng">Gauteng</a></li>
+                  <li><a href="/locations/lesotho">Lesotho</a></li>
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
         <section className="nh-cta" data-tone="light">
           <Reveal className="wrap">
             <p className="nh-kicker">THE NEXT MOVE</p>
