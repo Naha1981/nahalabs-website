@@ -91,7 +91,7 @@
   {
    "id": "saas",
    "title": "Mini-apps and small SaaS products",
-   "intro": "Software a business pays for monthly. Built to be used on a phone, by people who are busy.",
+   "intro": "Software a business pays for monthly, built to be used on a phone by people who are busy. All of these are still being built: none can be bought yet.",
    "products": [
     {
      "slug": "township-trader-manager",
@@ -271,7 +271,7 @@
   {
    "id": "downloads",
    "title": "Digital products to download",
-   "intro": "Buy once, download immediately. No subscription.",
+   "intro": "Buy once and download. These packs are still being built; leave your email on the one you want.",
    "products": [
     {
      "slug": "small-business-financial-toolkit",
