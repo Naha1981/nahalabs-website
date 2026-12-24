@@ -22,16 +22,8 @@ export const LOCATIONS_DATA: Record<string, LocationData> = {
     strategicContext: 'Johannesburg runs on high transaction volume and old software that does not talk to itself. That gap is where revenue leaks. We are a small, independent Johannesburg engineering desk: we diagnose the specific friction in your operation first, and we only build when the evidence says a system will pay for itself.',
     coreSolutions: [
       'RevUp WhatsApp booking system and enquiry handling for Johannesburg small businesses (from R499 a month, no setup fee)',
-      'LeadMachine Commercial Intelligence for Sandton B2B pipelines',
-      'Flavourly Revenue Operating System for Johannesburg restaurants',
-      'Autonomous Freight Audit & Recovery for City Deep supply chains',
-      'Digital workers for repetitive admin in financial institutions'
-    ],
-    localCaseStudy: {
-      context: 'Illustrative scenario: a multi-depot distributor in Johannesburg disputes a carrier invoice - the waybills sit in one system, the dispatch logs in another, and nobody can prove which record is right.',
-      intervention: 'The proposed build: a document-extraction and tariff-verification pipeline connecting ERP dispatch logs with carrier waybills.',
-      outcome: 'Designed to flag disputed freight charges automatically, with a full audit trail and no manual reconciliation. A proposed outcome, not a client result.'
-    }
+      'Flavourly Revenue Operating System for Johannesburg restaurants'
+    ]
   },
   soweto: {
     id: 'soweto',
@@ -53,16 +45,9 @@ export const LOCATIONS_DATA: Record<string, LocationData> = {
     ],
     strategicContext: 'Business in Soweto runs on WhatsApp, mobile payments and direct relationships. Desktop enterprise software was not built for that. We build inside the channels you already use, so a customer conversation can become a confirmed booking or a completed sale without extra staff watching a screen.',
     coreSolutions: [
-      'Sella Creator Commerce for local brands and community retail activations',
       'Flavourly Guest & Booking Intelligence for Vilakazi Street restaurants',
-      'WhatsApp-First Digital Workers handling supplier orders and customer queries',
       'Micro-Distribution and Route Optimization across Soweto logistics networks'
-    ],
-    localCaseStudy: {
-      context: 'Illustrative scenario: a busy Vilakazi Street restaurant takes weekend bookings over WhatsApp and a telephone logbook. Prime tables get double-booked and no-shows go unfilled because nobody sees both records at once.',
-      intervention: 'The proposed build: a WhatsApp reservation and guest-notification system linked to table allocation and deposit confirmations.',
-      outcome: 'Designed to cut no-shows and turn unmanaged weekend enquiries into confirmed, deposit-backed bookings. A proposed outcome, not a client result.'
-    }
+    ]
   },
   gauteng: {
     id: 'gauteng',
@@ -85,15 +70,8 @@ export const LOCATIONS_DATA: Record<string, LocationData> = {
     strategicContext: 'Gauteng moves goods, money and paperwork at high volume across many organisations. When the records do not line up, the difference comes out of your margin. We diagnose where your information breaks down first, and we only build when the evidence says a system will pay for itself.',
     coreSolutions: [
       'RailWatch Corridor & Siding Intelligence for industrial rail operators',
-      'CargoIQ Automated Rate Reconciliation for cross-provincial hauliers',
-      'TaxIntel Regulatory Verification for complex multi-entity corporate structures',
-      'Spatial Intelligence for provincial warehousing and distribution center site selection'
-    ],
-    localCaseStudy: {
-      context: 'Illustrative scenario: an intermodal freight terminal between Ekurhuleni and Pretoria loses money to long siding dwell times and slow cargo clearance, with yard records and customs documents living in different systems.',
-      intervention: 'The proposed build: predictive wagon-turnaround modelling with automated customs documentation dispatch.',
-      outcome: 'Designed to shorten yard dwell time and release capital tied up in delayed containers. A proposed outcome, not a client result.'
-    }
+      'CargoIQ Automated Rate Reconciliation for cross-provincial hauliers'
+    ]
   },
   lesotho: {
     id: 'lesotho',
@@ -115,8 +93,6 @@ export const LOCATIONS_DATA: Record<string, LocationData> = {
     ],
     strategicContext: 'Business in Lesotho runs at the intersection of SACU customs rules and mobile-first customers. We build for those realities: cross-border paperwork that checks itself before the border does, and systems that work on the connections people actually have.',
     coreSolutions: [
-      'TaxIntel Cross-Border Customs Code and VAT reconciliation for SACU importers',
-      'Digital Workers automating government liaison documents and trade paperwork',
       'Mobile-first ordering and customer operations systems designed for 3G/4G connectivity',
       'Spatial risk mapping for mountain infrastructure and agricultural logistics'
     ],

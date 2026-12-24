@@ -106,7 +106,8 @@ export const LocationView: React.FC<LocationViewProps> = ({ location, onBack, on
           <div className="lg:col-span-5 space-y-8">
             
             {/* Local Intervention Snapshot */}
-            <div className="p-8 rounded-sm bg-[#121315] border border-[#262626] shadow-xl space-y-5">
+            {location.localCaseStudy && (
+              <div className="p-8 rounded-sm bg-[#121315] border border-[#262626] shadow-xl space-y-5">
               <div className="flex items-center justify-between border-b border-[#222222] pb-3">
                 <span className="text-[11px] font-mono text-[#7FA88F] uppercase tracking-widest">
                   REGIONAL SCENARIO
@@ -141,6 +142,7 @@ export const LocationView: React.FC<LocationViewProps> = ({ location, onBack, on
                 </p>
               </div>
             </div>
+            )}
 
             {/* Regional Consultation Card */}
             <div className="p-8 rounded-sm bg-gradient-to-b from-[#16171a] to-[#101112] border border-[#7FA88F]/40 shadow-2xl space-y-4 text-center">

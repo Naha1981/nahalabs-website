@@ -69,7 +69,7 @@ export interface LocationData {
   economicFocus: string[];
   strategicContext: string;
   coreSolutions: string[];
-  localCaseStudy: {
+  localCaseStudy?: {
     context: string;
     intervention: string;
     outcome: string;
