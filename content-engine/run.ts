@@ -36,10 +36,11 @@ const root = process.cwd();
 const generatedDir = path.join(root, "public", "content", "generated");
 const mediaDir = path.join(root, "public", "content", "media");
 const apiKey = process.env.GEMINI_API_KEY;
+const groqKey = process.env.GROQ_API_KEY;
 
-if (!apiKey) throw new Error("GEMINI_API_KEY is required");
+if (!apiKey && !groqKey) throw new Error("GEMINI_API_KEY or GROQ_API_KEY is required");
 
-const ai = new GoogleGenAI({ apiKey });
+const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
 
 const slugify = (value: string) =>
   value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 90);
@@ -117,6 +118,55 @@ const schema = {
   required: ["mediaKey", "title", "description", "category", "product", "hook", "cta", "mediaAltText", "blocks", "sources", "linkedin", "newsletter", "video", "heroPrompt"]
 };
 
+async function generateBundleJson(prompt: string): Promise<string> {
+  if (groqKey) {
+    const model = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + groqKey,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.4,
+        response_format: { type: "json_object" },
+        messages: [
+          {
+            role: "system",
+            content:
+              "You return only a single JSON object. It must match this JSON schema exactly, with every required field present and no markdown fences: " +
+              JSON.stringify(schema)
+          },
+          { role: "user", content: prompt }
+        ]
+      })
+    });
+    if (!res.ok) throw new Error("Groq request failed: " + res.status + " " + (await res.text()));
+    const data = (await res.json()) as any;
+    const content = data?.choices?.[0]?.message?.content;
+    if (!content) throw new Error("Groq returned no content");
+    console.log("Text model: Groq " + model);
+    return content;
+  }
+
+  if (!ai) throw new Error("No text model key is configured");
+
+  const response = await ai.models.generateContent({
+    model: "gemini-3.8-flash",
+    contents: prompt,
+    config: {
+      tools: [{ googleSearch: {} }],
+      responseMimeType: "application/json",
+      responseSchema: schema as any
+    }
+  });
+
+  if (!response.text) throw new Error("Gemini returned no content");
+  console.log("Text model: Gemini gemini-3.8-flash");
+  return response.text;
+}
+
 async function createBundle(): Promise<Bundle> {
   const prompt =
     "You are the NahaLabs Content Intelligence Engine. " +
@@ -130,19 +180,9 @@ async function createBundle(): Promise<Bundle> {
     "Do not make legal-liability conclusions. Connect the topic to a real commercial consequence and a credible NahaLabs opportunity without making the article a sales pitch. " +
     "Return only JSON matching the supplied schema.";
 
-  const response = await ai.models.generateContent({
-    model: "gemini-3.8-flash",
-    contents: prompt,
-    config: {
-      tools: [{ googleSearch: {} }],
-      responseMimeType: "application/json",
-      responseSchema: schema as any
-    }
-  });
+  const text = await generateBundleJson(prompt);
 
-  if (!response.text) throw new Error("Gemini returned no content");
-
-  const parsed = JSON.parse(response.text) as Omit<Bundle, "slug" | "datePublished">;
+  const parsed = JSON.parse(text) as Omit<Bundle, "slug" | "datePublished">;
   return {
     ...parsed,
     mediaKey: slugify(parsed.mediaKey),
@@ -259,6 +299,7 @@ async function findDriveMedia(bundle: Bundle) {
 
 async function createHeroImage(bundle: Bundle) {
   mkdirSync(mediaDir, { recursive: true });
+  if (!ai) throw new Error("No image model key is configured");
 
   const response = await ai.models.generateContent({
     model: "gemini-3.1-flash-image",
@@ -382,15 +423,28 @@ async function main() {
   let mediaSource: "AI generated" | "User supplied" = driveMedia.source;
 
   if (!heroUrl) {
-    const imageFile = await createHeroImage(bundle);
-    heroUrl = "/content/media/" + bundle.slug + ".png";
+    try {
+      const imageFile = await createHeroImage(bundle);
+      heroUrl = "/content/media/" + bundle.slug + ".png";
 
-    if (!videoUrl) {
-      createVideo(bundle, imageFile);
-      videoUrl = "/content/media/" + bundle.slug + ".mp4";
+      if (!videoUrl) {
+        createVideo(bundle, imageFile);
+        videoUrl = "/content/media/" + bundle.slug + ".mp4";
+      }
+
+      if (!mediaSource) mediaSource = "AI generated";
+    } catch (error) {
+      const fallbackRel = "/assets/images/4-nahalabs_hero_1789398573439_opt.jpg";
+      const fallbackAbs = path.join(root, "public", "assets", "images", "4-nahalabs_hero_1789398573439_opt.jpg");
+      if (!existsSync(fallbackAbs)) throw error;
+      console.log("Hero image generation unavailable, using the site hero instead: " + (error as Error).message);
+      heroUrl = fallbackRel;
+      if (!videoUrl) {
+        createVideo(bundle, fallbackAbs);
+        videoUrl = "/content/media/" + bundle.slug + ".mp4";
+      }
+      if (!mediaSource) mediaSource = "User supplied";
     }
-
-    if (!mediaSource) mediaSource = "AI generated";
   } else if (!videoUrl) {
     const imageFile = driveMedia.localImageFile;
     if (imageFile && existsSync(imageFile)) {
